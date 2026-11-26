@@ -19,6 +19,7 @@ export interface RealtimeApp {
   android: number;
   ios: number;
   countries: NamedCount[];
+  perMinute: number[]; // index 0 = current minute
 }
 
 /** Index 0 = current minute … 29. Missing minutes are 0. */
@@ -43,24 +44,35 @@ export function topCounts(entries: Iterable<[string, number]>, top: number): Nam
     .slice(0, top);
 }
 
-/** Rows of a streamId × countryId report grouped into dashboard apps. */
-export function realtimeApps(res: ReportResponse, streams: Map<string, StreamApp>): RealtimeApp[] {
-  const apps = new Map<string, { name: string; android: number; ios: number; countries: Map<string, number> }>();
-  for (const r of res.rows ?? []) {
-    const streamId = dimension(r, 0);
+/**
+ * Rows of a streamId × countryId report (and optionally streamId × minutesAgo) grouped into dashboard apps.
+ * Android and iOS streams of one app are added up.
+ */
+export function realtimeApps(byCountry: ReportResponse, streams: Map<string, StreamApp>, byMinute: ReportResponse = {}): RealtimeApp[] {
+  type Acc = { name: string; android: number; ios: number; countries: Map<string, number>; perMinute: number[] };
+  const apps = new Map<string, Acc>();
+  const app = (streamId: string) => {
+    const s = streams.get(streamId) ?? { appId: `ga_${streamId}`, platform: 'web' as const, name: streamId };
+    const a = apps.get(s.appId) ?? { name: s.name, android: 0, ios: 0, countries: new Map(), perMinute: new Array<number>(MINUTES).fill(0) };
+    apps.set(s.appId, a);
+    return { s, a };
+  };
+  for (const r of byCountry.rows ?? []) {
+    const { s, a } = app(dimension(r, 0));
     const country = dimension(r, 1) || '(not set)';
     const n = metric(r);
-    const s = streams.get(streamId) ?? { appId: `ga_${streamId}`, platform: 'web' as const, name: streamId };
-    const a = apps.get(s.appId) ?? { name: s.name, android: 0, ios: 0, countries: new Map() };
     if (s.platform === 'android') a.android += n;
     if (s.platform === 'ios') a.ios += n;
     a.countries.set(country, (a.countries.get(country) ?? 0) + n);
-    apps.set(s.appId, a);
+  }
+  for (const r of byMinute.rows ?? []) {
+    const m = Number(dimension(r, 1));
+    if (Number.isInteger(m) && m >= 0 && m < MINUTES) app(dimension(r, 0)).a.perMinute[m] += metric(r);
   }
   return [...apps]
     .map(([appId, a]) => {
       const users = [...a.countries.values()].reduce((x, y) => x + y, 0);
-      return { appId, name: a.name, users, android: a.android, ios: a.ios, countries: topCounts(a.countries, 5) };
+      return { appId, name: a.name, users, android: a.android, ios: a.ios, countries: topCounts(a.countries, 10), perMinute: a.perMinute };
     })
     .filter((a) => a.users > 0)
     .sort((x, y) => y.users - x.users);
@@ -75,16 +87,17 @@ export interface RealtimeData {
 
 export async function fetchRealtime(propertyId: string, streams: Map<string, StreamApp>): Promise<RealtimeData> {
   const users = [{ name: 'activeUsers' }];
-  const [all, minutes, byStreamCountry, byCountry] = await Promise.all([
+  const [all, minutes, byStreamCountry, byCountry, byStreamMinute] = await Promise.all([
     runRealtimeReport(propertyId, { metrics: users }),
     runRealtimeReport(propertyId, { dimensions: [{ name: 'minutesAgo' }], metrics: users }),
     runRealtimeReport(propertyId, { dimensions: [{ name: 'streamId' }, { name: 'countryId' }], metrics: users, limit: '1000' }),
     runRealtimeReport(propertyId, { dimensions: [{ name: 'countryId' }], metrics: users, limit: '50' }),
+    runRealtimeReport(propertyId, { dimensions: [{ name: 'streamId' }, { name: 'minutesAgo' }], metrics: users, limit: '1000' }),
   ]);
   return {
     activeUsers: total(all),
     perMinute: perMinute(minutes),
-    apps: realtimeApps(byStreamCountry, streams),
+    apps: realtimeApps(byStreamCountry, streams, byStreamMinute),
     countries: (byCountry.rows ?? []).map((r) => [dimension(r) || '(not set)', metric(r)]),
   };
 }
@@ -96,7 +109,8 @@ export function mergeRealtime(parts: RealtimeData[]) {
   for (const p of parts) {
     for (const [c, n] of p.countries) countries.set(c, (countries.get(c) ?? 0) + n);
     for (const a of p.apps) {
-      const m = apps.get(a.appId) ?? { ...a, users: 0, android: 0, ios: 0, countries: [], all: new Map<string, number>() };
+      const m = apps.get(a.appId) ?? { ...a, users: 0, android: 0, ios: 0, countries: [], perMinute: new Array<number>(MINUTES).fill(0), all: new Map<string, number>() };
+      a.perMinute.forEach((n, i) => (m.perMinute[i] += n));
       m.users += a.users;
       m.android += a.android;
       m.ios += a.ios;
@@ -108,7 +122,7 @@ export function mergeRealtime(parts: RealtimeData[]) {
     activeUsers: parts.reduce((x, p) => x + p.activeUsers, 0),
     perMinute: Array.from({ length: MINUTES }, (_, i) => parts.reduce((x, p) => x + (p.perMinute[i] ?? 0), 0)),
     apps: [...apps.values()]
-      .map(({ all, ...a }) => ({ ...a, countries: topCounts(all, 5) }))
+      .map(({ all, ...a }) => ({ ...a, countries: topCounts(all, 10) }))
       .sort((x, y) => y.users - x.users),
     countries: topCounts(countries, 10),
   };

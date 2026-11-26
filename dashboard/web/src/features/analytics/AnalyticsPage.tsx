@@ -83,8 +83,6 @@ function Body({ realtime, daily, today }: { realtime: Realtime | null; daily: An
         </p>
       ))}
 
-      <RealtimeCard realtime={realtime} />
-
       <div className={s.filter} role="group" aria-label="앱 선택">
         {['all', ...appIds].map((id) => (
           <button key={id} type="button" className={s.filterBtn} aria-pressed={appId === id} onClick={() => setAppId(id)}>
@@ -93,6 +91,8 @@ function Body({ realtime, daily, today }: { realtime: Realtime | null; daily: An
           </button>
         ))}
       </div>
+
+      <RealtimeCard view={realtimeView(realtime, appId)} updatedAt={realtime?.updatedAt ?? null} appName={appId === 'all' ? null : nameOf(appId)} />
 
       <div className={s.kpis}>
         <Kpi label="DAU" sub={`${lastDay} 하루`} {...changeAt(series, lastDay, 'dau')} />
@@ -159,21 +159,34 @@ function Kpi({ label, sub, value, change }: { label: string; sub: string; value:
   );
 }
 
-function RealtimeCard({ realtime }: { realtime: Realtime | null }) {
-  const minutes = [...(realtime?.perMinute ?? new Array(30).fill(0))].reverse(); // oldest → now
+interface RealtimeView {
+  activeUsers: number;
+  perMinute: number[];
+  countries: NamedCount[];
+}
+
+/** The whole property set, or one app's slice of it. */
+function realtimeView(realtime: Realtime | null, appId: string): RealtimeView {
+  if (!realtime) return { activeUsers: 0, perMinute: new Array(30).fill(0), countries: [] };
+  if (appId === 'all') return realtime;
+  const a = realtime.apps.find((x) => x.appId === appId);
+  return a ? { activeUsers: a.users, perMinute: a.perMinute, countries: a.countries } : { activeUsers: 0, perMinute: new Array(30).fill(0), countries: [] };
+}
+
+function RealtimeCard({ view, updatedAt, appName }: { view: RealtimeView; updatedAt: Date | null; appName: string | null }) {
+  const minutes = [...view.perMinute].reverse(); // oldest → now
   const max = Math.max(1, ...minutes);
-  const countries = realtime?.countries ?? [];
-  const totalCountry = countries.reduce((a, c) => a + c.users, 0);
+  const totalCountry = view.countries.reduce((a, c) => a + c.users, 0);
   return (
     <section className={`card ${s.realtime}`} aria-labelledby="rt-title">
       <div className={s.rtMain}>
         <h2 id="rt-title" className="card-title">
           <span className={s.rtTitle}>
-            <span className={s.liveDot} aria-hidden /> 실시간 사용자
+            <span className={s.liveDot} aria-hidden /> 실시간 사용자{appName && <span className={s.rtApp}> · {appName}</span>}
           </span>
-          <span className="card-sub">{realtime?.updatedAt ? `${hhmm(realtime.updatedAt)} 기준 · 지난 30분` : '아직 받은 데이터가 없습니다'}</span>
+          <span className="card-sub">{updatedAt ? `${hhmm(updatedAt)} 기준 · 지난 30분` : '아직 받은 데이터가 없습니다'}</span>
         </h2>
-        <b className={`num ${s.rtValue}`}>{fmt(realtime?.activeUsers ?? 0)}</b>
+        <b className={`num ${s.rtValue}`}>{fmt(view.activeUsers)}</b>
         <div className={s.minutes} role="img" aria-label="분당 활성 사용자, 30분 전부터 지금까지">
           {minutes.map((n, i) => (
             <span key={i} style={{ height: `${Math.max(3, (n / max) * 100)}%` }} title={`${29 - i === 0 ? '지금' : `${29 - i}분 전`}: ${n}명`} />
@@ -186,7 +199,7 @@ function RealtimeCard({ realtime }: { realtime: Realtime | null }) {
       </div>
       <div className={s.rtSide}>
         <h3 className={s.subTitle}>국가별</h3>
-        {countries.length === 0 ? <p className={s.empty}>지금 접속한 사용자가 없습니다.</p> : <CountryMeters items={countries.slice(0, 6)} total={totalCountry} />}
+        {view.countries.length === 0 ? <p className={s.empty}>지금 접속한 사용자가 없습니다.</p> : <CountryMeters items={view.countries.slice(0, 6)} total={totalCountry} />}
       </div>
     </section>
   );
@@ -249,9 +262,13 @@ function AppUsersTable({ appIds, nameOf, realtime, daily, lastDay }: {
                       <span>{app.name}</span>
                     </span>
                   </th>
-                  <td className={`num ${s.r} ${rt?.users ? '' : s.zero}`}>
-                    {fmt(rt?.users ?? 0)}
-                    {rt && rt.android > 0 && rt.ios > 0 && <span className={s.split}> A {rt.android} · i {rt.ios}</span>}
+                  <td className={`${s.r} ${rt?.users ? '' : s.zero}`}>
+                    <span className="num">{fmt(rt?.users ?? 0)}</span>
+                    {rt && rt.android > 0 && rt.ios > 0 && (
+                      <span className={s.split}>
+                        Android <span className="num">{rt.android}</span> · iOS <span className="num">{rt.ios}</span>
+                      </span>
+                    )}
                   </td>
                   <td className={s.countries}>{rt?.countries.slice(0, 3).map((c) => `${countryName(c.name)} ${c.users}`).join(' · ') || '—'}</td>
                   <td className={`num ${s.r}`}>{fmt(dau.value)}</td>

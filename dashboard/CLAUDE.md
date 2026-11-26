@@ -98,7 +98,7 @@
 ### 3-5. Google Analytics 4 (사용자 화면)
 - Firebase Analytics가 쌓는 GA4 속성들을 서버가 읽는다. Firebase 프로젝트마다 속성이 하나라 여러 개일 수 있다 → `config/app.ga4PropertyIds`(배열) 또는 `ga4PropertyId`(쉼표 구분). 다른 Google 계정에 있어도 됨. 속성별로 받아 합친다(속성끼리는 사용자가 겹치지 않음). 구현: `functions/src/analytics/`
 - 인증: Functions 런타임 서비스 계정을 GA4 속성의 **뷰어**로 추가, 스코프 `analytics.readonly`. 대시보드 프로젝트에서 Analytics Data API·Analytics Admin API 사용 설정. 새 Secret 없음
-- 실시간: Data API `runRealtimeReport`(지난 30분) — 전체(차원 없음, 중복 제거), `minutesAgo`, `streamId × countryId`, `countryId` → `realtime/now`
+- 실시간: Data API `runRealtimeReport`(지난 30분) — 전체(차원 없음, 중복 제거), `minutesAgo`, `streamId × countryId`, `streamId × minutesAgo`, `countryId` → `realtime/now`
 - 일별: `runReport` 최근 60일 `date`(+`streamId`) × `activeUsers`(DAU)·`active28DayUsers`(MAU로 표시)·`newUsers` → `analytics/daily`. 날짜는 GA4 속성 시간대(`timeZone` 함께 저장)
 - 앱 매칭: Admin API `dataStreams.list`의 Android `packageName` / iOS `bundleId` → `apps.playPackage` / `apps.appStoreBundleId`. 매칭 안 된 스트림은 `ga_{streamId}`. 앱별 값은 Android·iOS 스트림의 합(전체 합계와 다를 수 있음)
 - 호출: 사용자 화면이 열려 있고 보이는 동안 1분마다 Callable `requestAnalytics`. 서버는 실시간 50초, 일별 30분 간격 이내면 건너뜀(스케줄 없음 — 아무도 안 볼 때 호출하지 않는다)
@@ -163,7 +163,7 @@ fx/{YYYY-MM-DD}
 
 realtime/now                        // GA4 지난 30분
   activeUsers, perMinute: number[30]  // [0] = 지금
-  apps: [{ appId, name, users, android, ios, countries: [{ name: ISO 국가 코드, users }] }]
+  apps: [{ appId, name, users, android, ios, countries: [{ name: ISO 국가 코드, users }], perMinute: number[30] }]
   countries: [{ name, users }], state: "ok"|"error", error, updatedAt
 
 analytics/daily                     // GA4 최근 60일
@@ -224,9 +224,10 @@ analytics/daily                     // GA4 최근 60일
 
 ### 6-3. 사용자 분석 `/analytics`
 - 헤더의 `수익 | 사용자` 메뉴로 수익 대시보드(`/`)와 오간다. 기간 토글·LIVE 동기화는 수익 화면에만
-- 실시간 사용자 카드(지난 30분 합계 + 분당 막대 + 국가별, 국가명은 `Intl.DisplayNames` 한국어)
-- 앱 선택(`전체` + 앱) → KPI 3개(DAU·MAU(28일)·신규, 어제 기준, 7일 전 같은 요일 대비 증감) + DAU·MAU·새 사용자 꺾은선 그래프 3개(최근 30일, 호버 시 값·전일 대비·7일 전 대비)
-- 앱별 표: 실시간(Android·iOS 나눔), 실시간 국가 상위 3, DAU·MAU와 증감, DAU 14일 스파크라인
+- 맨 위 앱 선택(`전체` + 앱)이 아래 전부를 바꾼다
+- 실시간 사용자 카드(지난 30분 합계 + 분당 막대 + 국가별, 국가명은 `Intl.DisplayNames` 한국어). 앱을 고르면 그 앱의 값
+- KPI 3개(DAU·MAU(28일)·신규, 어제 기준, 7일 전 같은 요일 대비 증감) + DAU·MAU·새 사용자 꺾은선 그래프 3개(최근 30일, 호버 시 값·전일 대비·7일 전 대비)
+- 앱별 표: 실시간(두 플랫폼 모두 있으면 아래에 "Android n · iOS n"), 실시간 국가 상위 3, DAU·MAU와 증감, DAU 14일 스파크라인
 
 ---
 

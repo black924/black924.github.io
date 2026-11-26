@@ -11,6 +11,8 @@
 
 .rtMain { min-width: 0; }
 
+.rtApp { color: var(--text-3); font-weight: 500; }
+
 .rtTitle {
   display: inline-flex;
   align-items: center;
@@ -288,6 +290,6 @@
   font-weight: 500;
 }
 
-.split { font-size: 11px; color: var(--text-faint); }
+.split { display: block; margin-top: 2px; font-size: 11px; color: var(--text-faint); }
 .countries { font-size: 13px; color: var(--text-3) !important; }
 .spark { display: block; }

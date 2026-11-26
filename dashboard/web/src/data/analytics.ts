@@ -18,6 +18,7 @@ export interface RealtimeApp {
   android: number;
   ios: number;
   countries: NamedCount[];
+  perMinute: number[]; // index 0 = current minute … 29
 }
 
 export interface Realtime {
@@ -64,15 +65,19 @@ const points = (v: unknown): DayPoint[] =>
     ? v.filter((p) => p && typeof p.date === 'string').map((p) => ({ date: p.date, dau: num(p.dau), mau: num(p.mau), newUsers: num(p.newUsers) }))
     : [];
 
+const minutes = (v: unknown) => {
+  const pm = Array.isArray(v) ? v : [];
+  return Array.from({ length: 30 }, (_, i) => num(pm[i]));
+};
+
 export function toRealtime(d: Record<string, unknown>): Realtime {
-  const pm = Array.isArray(d.perMinute) ? d.perMinute : [];
   return {
     activeUsers: num(d.activeUsers),
-    perMinute: Array.from({ length: 30 }, (_, i) => num(pm[i])),
+    perMinute: minutes(d.perMinute),
     apps: Array.isArray(d.apps)
       ? d.apps
           .filter((a) => a && typeof a.appId === 'string')
-          .map((a) => ({ appId: a.appId, name: str(a.name) ?? a.appId, users: num(a.users), android: num(a.android), ios: num(a.ios), countries: counts(a.countries) }))
+          .map((a) => ({ appId: a.appId, name: str(a.name) ?? a.appId, users: num(a.users), android: num(a.android), ios: num(a.ios), countries: counts(a.countries), perMinute: minutes(a.perMinute) }))
       : [],
     countries: counts(d.countries),
     updatedAt: when(d.updatedAt),
@@ -135,6 +140,8 @@ export function countryName(code: string): string {
 
 // ---------- Mock (no Firebase config) ----------
 
+const mockMinutes = (scale: number) => Array.from({ length: 30 }, (_, i) => Math.max(0, Math.round(scale * (1 + 0.4 * Math.sin(i / 2.5)) - i / 20)));
+
 function mockSeries(base: number, mauBase: number, seed: number, today: string): DayPoint[] {
   return Array.from({ length: 60 }, (_, i) => {
     const date = addDays(today, i - 59);
@@ -156,9 +163,9 @@ export function mockAnalytics(today: string): { realtime: Realtime; daily: Analy
       activeUsers: 41,
       perMinute: Array.from({ length: 30 }, (_, i) => Math.max(1, Math.round(7 + 3 * Math.sin(i / 2.5) - i / 12))),
       apps: [
-        { appId: 'noiselog', name: '층소일지', users: 29, android: 21, ios: 8, countries: [{ name: 'KR', users: 26 }, { name: 'US', users: 2 }, { name: 'JP', users: 1 }] },
-        { appId: 'defectchecker', name: '셀프사전점검', users: 9, android: 6, ios: 3, countries: [{ name: 'KR', users: 9 }] },
-        { appId: 'vinylwave', name: 'Vinyl Wave', users: 3, android: 0, ios: 3, countries: [{ name: 'JP', users: 2 }, { name: 'US', users: 1 }] },
+        { appId: 'noiselog', name: '층소일지', users: 29, android: 21, ios: 8, countries: [{ name: 'KR', users: 26 }, { name: 'US', users: 2 }, { name: 'JP', users: 1 }], perMinute: mockMinutes(5) },
+        { appId: 'defectchecker', name: '셀프사전점검', users: 9, android: 6, ios: 3, countries: [{ name: 'KR', users: 9 }], perMinute: mockMinutes(2) },
+        { appId: 'vinylwave', name: 'Vinyl Wave', users: 3, android: 0, ios: 3, countries: [{ name: 'JP', users: 2 }, { name: 'US', users: 1 }], perMinute: mockMinutes(1) },
       ],
       countries: [{ name: 'KR', users: 35 }, { name: 'JP', users: 3 }, { name: 'US', users: 3 }],
       updatedAt: new Date(),

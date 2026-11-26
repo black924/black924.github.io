@@ -65,11 +65,13 @@ describe('GA4 realtime parsing', () => {
     const apps = realtimeApps(
       { rows: [row(['11', 'South Korea'], 4), row(['22', 'South Korea'], 2), row(['22', 'Japan'], 1), row(['99', 'United States'], 3)] },
       streams,
+      { rows: [row(['11', '00'], 2), row(['22', '00'], 1), row(['22', '03'], 2)] },
     );
-    expect(apps[0]).toEqual({
+    expect(apps[0]).toMatchObject({
       appId: 'noiselog', name: 'Noise Android', users: 7, android: 4, ios: 3,
       countries: [{ name: 'South Korea', users: 6 }, { name: 'Japan', users: 1 }],
     });
+    expect(apps[0].perMinute.slice(0, 4)).toEqual([3, 0, 0, 2]);
     expect(apps[1].appId).toBe('ga_99');
   });
 });
@@ -104,8 +106,8 @@ describe('several GA4 properties', () => {
   });
 
   it('sums realtime parts', () => {
-    const a = { activeUsers: 2, perMinute: [1, 1], apps: [{ appId: 'x', name: 'X', users: 2, android: 2, ios: 0, countries: [{ name: 'KR', users: 2 }] }], countries: [['KR', 2]] as [string, number][] };
-    const b = { activeUsers: 3, perMinute: [0, 2], apps: [{ appId: 'y', name: 'Y', users: 3, android: 0, ios: 3, countries: [{ name: 'JP', users: 3 }] }], countries: [['KR', 1], ['JP', 2]] as [string, number][] };
+    const a = { activeUsers: 2, perMinute: [1, 1], apps: [{ appId: 'x', name: 'X', users: 2, android: 2, ios: 0, countries: [{ name: 'KR', users: 2 }], perMinute: [2] }], countries: [['KR', 2]] as [string, number][] };
+    const b = { activeUsers: 3, perMinute: [0, 2], apps: [{ appId: 'y', name: 'Y', users: 3, android: 0, ios: 3, countries: [{ name: 'JP', users: 3 }], perMinute: [0, 3] }], countries: [['KR', 1], ['JP', 2]] as [string, number][] };
     const m = mergeRealtime([a, b]);
     expect(m.activeUsers).toBe(5);
     expect(m.perMinute.slice(0, 2)).toEqual([1, 3]);
