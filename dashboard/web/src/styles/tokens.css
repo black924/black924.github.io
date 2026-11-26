@@ -16,6 +16,10 @@
   --paid: #3dd6c4;
   --other: #4a5468;
   --prev: #3a4150; /* comparison-period bars */
+  --android: #27a862; /* Android marks (validated with --ios on --surface) */
+  --ios: #5d7fe8;
+  --android-text: #5ccb8f; /* same hues, lighter for small text (4.5:1) */
+  --ios-text: #93adff;
 
   --up: #3fd68f;
   --up-bg: rgba(63, 214, 143, 0.12);

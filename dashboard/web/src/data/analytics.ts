@@ -19,11 +19,17 @@ export interface RealtimeApp {
   ios: number;
   countries: NamedCount[];
   perMinute: number[]; // index 0 = current minute … 29
+  perMinuteAndroid: number[];
+  perMinuteIos: number[];
 }
 
 export interface Realtime {
   activeUsers: number;
+  android: number;
+  ios: number;
   perMinute: number[]; // index 0 = current minute … 29
+  perMinuteAndroid: number[];
+  perMinuteIos: number[];
   apps: RealtimeApp[];
   countries: NamedCount[];
   updatedAt: Date | null;
@@ -37,10 +43,13 @@ export interface DayPoint {
   newUsers: number;
 }
 
+export type Platform = 'android' | 'ios';
+
 export interface AnalyticsDaily {
   timeZone: string | null;
   total: DayPoint[];
   apps: Record<string, DayPoint[]>;
+  platforms: Record<string, Partial<Record<Platform, DayPoint[]>>>;
   names: Record<string, string>;
   updatedAt: Date | null;
   error: string | null;
@@ -73,11 +82,15 @@ const minutes = (v: unknown) => {
 export function toRealtime(d: Record<string, unknown>): Realtime {
   return {
     activeUsers: num(d.activeUsers),
+    android: num(d.android),
+    ios: num(d.ios),
     perMinute: minutes(d.perMinute),
+    perMinuteAndroid: minutes(d.perMinuteAndroid),
+    perMinuteIos: minutes(d.perMinuteIos),
     apps: Array.isArray(d.apps)
       ? d.apps
           .filter((a) => a && typeof a.appId === 'string')
-          .map((a) => ({ appId: a.appId, name: str(a.name) ?? a.appId, users: num(a.users), android: num(a.android), ios: num(a.ios), countries: counts(a.countries), perMinute: minutes(a.perMinute) }))
+          .map((a) => ({ appId: a.appId, name: str(a.name) ?? a.appId, users: num(a.users), android: num(a.android), ios: num(a.ios), countries: counts(a.countries), perMinute: minutes(a.perMinute), perMinuteAndroid: minutes(a.perMinuteAndroid), perMinuteIos: minutes(a.perMinuteIos) }))
       : [],
     countries: counts(d.countries),
     updatedAt: when(d.updatedAt),
@@ -88,12 +101,19 @@ export function toRealtime(d: Record<string, unknown>): Realtime {
 export function toDaily(d: Record<string, unknown>): AnalyticsDaily {
   const apps: Record<string, DayPoint[]> = {};
   if (d.apps && typeof d.apps === 'object') for (const [k, v] of Object.entries(d.apps)) apps[k] = points(v);
+  const platforms: AnalyticsDaily['platforms'] = {};
+  if (d.platforms && typeof d.platforms === 'object') {
+    for (const [k, v] of Object.entries(d.platforms as Record<string, Record<string, unknown>>)) {
+      platforms[k] = { android: points(v?.android), ios: points(v?.ios) };
+    }
+  }
   const names: Record<string, string> = {};
   if (d.names && typeof d.names === 'object') for (const [k, v] of Object.entries(d.names)) if (typeof v === 'string') names[k] = v;
   return {
     timeZone: str(d.timeZone),
     total: points(d.total),
     apps,
+    platforms,
     names,
     updatedAt: when(d.updatedAt),
     error: d.state === 'error' ? str(d.error) ?? '일별 사용자 정보를 불러오지 못했습니다.' : null,
@@ -121,6 +141,23 @@ export function changeAt(series: DayPoint[], date: string, key: 'dau' | 'mau' | 
   return { value, base, change: base > 0 ? ((value - base) / base) * 100 : null };
 }
 
+/** One platform's series for an app, or summed over all apps for 'all'. */
+export function platformSeries(daily: AnalyticsDaily | null, appId: string, platform: Platform): DayPoint[] {
+  if (!daily) return [];
+  if (appId !== 'all') return daily.platforms[appId]?.[platform] ?? [];
+  const byDate = new Map<string, DayPoint>();
+  for (const p of Object.values(daily.platforms)) {
+    for (const d of p[platform] ?? []) {
+      const q = byDate.get(d.date) ?? { date: d.date, dau: 0, mau: 0, newUsers: 0 };
+      q.dau += d.dau;
+      q.mau += d.mau;
+      q.newUsers += d.newUsers;
+      byDate.set(d.date, q);
+    }
+  }
+  return [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
+}
+
 /** Korean country name from an ISO code ("KR" → "대한민국"); unknown codes stay as they are. */
 const regionNames = (() => {
   try {
@@ -140,7 +177,13 @@ export function countryName(code: string): string {
 
 // ---------- Mock (no Firebase config) ----------
 
+const split = (v: number[], share: number) => v.map((n) => Math.round(n * share));
 const mockMinutes = (scale: number) => Array.from({ length: 30 }, (_, i) => Math.max(0, Math.round(scale * (1 + 0.4 * Math.sin(i / 2.5)) - i / 20)));
+
+function mockApp(perMinute: number[], androidShare: number) {
+  const perMinuteAndroid = split(perMinute, androidShare);
+  return { perMinute, perMinuteAndroid, perMinuteIos: perMinute.map((n, i) => n - perMinuteAndroid[i]) };
+}
 
 function mockSeries(base: number, mauBase: number, seed: number, today: string): DayPoint[] {
   return Array.from({ length: 60 }, (_, i) => {
@@ -158,20 +201,40 @@ export function mockAnalytics(today: string): { realtime: Realtime; daily: Analy
     mau: p.mau + apps.defectchecker[i].mau + apps.vinylwave[i].mau,
     newUsers: p.newUsers + apps.defectchecker[i].newUsers + apps.vinylwave[i].newUsers,
   }));
+  const rtApps: RealtimeApp[] = [
+    { appId: 'noiselog', name: '층소일지', users: 29, android: 21, ios: 8, countries: [{ name: 'KR', users: 26 }, { name: 'US', users: 2 }, { name: 'JP', users: 1 }], ...mockApp(mockMinutes(5), 0.7) },
+    { appId: 'defectchecker', name: '셀프사전점검', users: 9, android: 6, ios: 3, countries: [{ name: 'KR', users: 9 }], ...mockApp(mockMinutes(2), 0.65) },
+    { appId: 'vinylwave', name: 'Vinyl Wave', users: 3, android: 0, ios: 3, countries: [{ name: 'JP', users: 2 }, { name: 'US', users: 1 }], ...mockApp(mockMinutes(1), 0) },
+  ];
+  const sum = (k: 'perMinute' | 'perMinuteAndroid' | 'perMinuteIos') => Array.from({ length: 30 }, (_, i) => rtApps.reduce((x, a) => x + a[k][i], 0));
+  const platformOf = (s: DayPoint[], share: number): DayPoint[] =>
+    s.map((p) => ({ date: p.date, dau: Math.round(p.dau * share), mau: Math.round(p.mau * share), newUsers: Math.round(p.newUsers * share) }));
   return {
     realtime: {
       activeUsers: 41,
-      perMinute: Array.from({ length: 30 }, (_, i) => Math.max(1, Math.round(7 + 3 * Math.sin(i / 2.5) - i / 12))),
-      apps: [
-        { appId: 'noiselog', name: '층소일지', users: 29, android: 21, ios: 8, countries: [{ name: 'KR', users: 26 }, { name: 'US', users: 2 }, { name: 'JP', users: 1 }], perMinute: mockMinutes(5) },
-        { appId: 'defectchecker', name: '셀프사전점검', users: 9, android: 6, ios: 3, countries: [{ name: 'KR', users: 9 }], perMinute: mockMinutes(2) },
-        { appId: 'vinylwave', name: 'Vinyl Wave', users: 3, android: 0, ios: 3, countries: [{ name: 'JP', users: 2 }, { name: 'US', users: 1 }], perMinute: mockMinutes(1) },
-      ],
+      android: 27,
+      ios: 14,
+      perMinute: sum('perMinute'),
+      perMinuteAndroid: sum('perMinuteAndroid'),
+      perMinuteIos: sum('perMinuteIos'),
+      apps: rtApps,
       countries: [{ name: 'KR', users: 35 }, { name: 'JP', users: 3 }, { name: 'US', users: 3 }],
       updatedAt: new Date(),
       error: null,
     },
-    daily: { timeZone: 'Asia/Seoul', total, apps, names: {}, updatedAt: new Date(), error: null },
+    daily: {
+      timeZone: 'Asia/Seoul',
+      total,
+      apps,
+      platforms: {
+        noiselog: { android: platformOf(apps.noiselog, 0.7), ios: platformOf(apps.noiselog, 0.3) },
+        defectchecker: { android: platformOf(apps.defectchecker, 0.65), ios: platformOf(apps.defectchecker, 0.35) },
+        vinylwave: { ios: apps.vinylwave },
+      },
+      names: {},
+      updatedAt: new Date(),
+      error: null,
+    },
   };
 }
 

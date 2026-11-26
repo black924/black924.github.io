@@ -163,11 +163,13 @@ fx/{YYYY-MM-DD}
 
 realtime/now                        // GA4 지난 30분
   activeUsers, perMinute: number[30]  // [0] = 지금
-  apps: [{ appId, name, users, android, ios, countries: [{ name: ISO 국가 코드, users }], perMinute: number[30] }]
+  android, ios, perMinuteAndroid, perMinuteIos     // 플랫폼별 (앱 스트림 합)
+  apps: [{ appId, name, users, android, ios, countries: [{ name: ISO 국가 코드, users }], perMinute, perMinuteAndroid, perMinuteIos }]
   countries: [{ name, users }], state: "ok"|"error", error, updatedAt
 
 analytics/daily                     // GA4 최근 60일
   timeZone, total: [{ date, dau, mau, newUsers }], apps: { [appId]: 같은 배열 }, names: { [appId]: 스트림 이름 }
+  platforms: { [appId]: { android?: 같은 배열, ios?: 같은 배열 } }
   streams: [{ propertyId, id, name, platform, appKey, appId }]   // 앱 매칭 확인용
   state, error, updatedAt
 ```
@@ -224,8 +226,9 @@ analytics/daily                     // GA4 최근 60일
 
 ### 6-3. 사용자 분석 `/analytics`
 - 헤더의 `수익 | 사용자` 메뉴로 수익 대시보드(`/`)와 오간다. 기간 토글·LIVE 동기화는 수익 화면에만
-- 맨 위 앱 선택(`전체` + 앱)이 아래 전부를 바꾼다
-- 실시간 사용자 카드(지난 30분 합계 + 분당 막대 + 국가별, 국가명은 `Intl.DisplayNames` 한국어). 앱을 고르면 그 앱의 값
+- 맨 위 앱 선택 드롭다운(`전체 앱` + 앱)이 아래 전부를 바꾼다
+- 실시간 사용자 카드: 지난 30분 합계 + Android·iOS 누적 분당 막대(범례 포함) + 오른쪽 `국가별 | 앱별` 탭(국가명은 `Intl.DisplayNames` 한국어, 앱별 행을 누르면 그 앱 선택). 앱을 고르면 그 앱의 값
+- 수치의 플랫폼 나눔은 `--android`/`--ios`(글자는 `--android-text`/`--ios-text`) 색으로 "Android n · iOS n" 표시
 - KPI 3개(DAU·MAU(28일)·신규, 어제 기준, 7일 전 같은 요일 대비 증감) + DAU·MAU·새 사용자 꺾은선 그래프 3개(최근 30일, 호버 시 값·전일 대비·7일 전 대비)
 - 앱별 표: 실시간(두 플랫폼 모두 있으면 아래에 "Android n · iOS n"), 실시간 국가 상위 3, DAU·MAU와 증감, DAU 14일 스파크라인
 

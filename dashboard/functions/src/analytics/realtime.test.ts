@@ -72,6 +72,8 @@ describe('GA4 realtime parsing', () => {
       countries: [{ name: 'South Korea', users: 6 }, { name: 'Japan', users: 1 }],
     });
     expect(apps[0].perMinute.slice(0, 4)).toEqual([3, 0, 0, 2]);
+    expect(apps[0].perMinuteAndroid.slice(0, 4)).toEqual([2, 0, 0, 0]);
+    expect(apps[0].perMinuteIos.slice(0, 4)).toEqual([1, 0, 0, 2]);
     expect(apps[1].appId).toBe('ga_99');
   });
 });
@@ -89,8 +91,10 @@ describe('GA4 daily parsing', () => {
   });
 
   it('sums an app\'s streams per day', () => {
-    const { series, names } = appSeries({ rows: [row(['20261125', '11'], 5, 50, 1), row(['20261125', '22'], 3, 20, 0)] }, streams);
+    const { series, platforms, names } = appSeries({ rows: [row(['20261125', '11'], 5, 50, 1), row(['20261125', '22'], 3, 20, 0)] }, streams);
     expect(series.noiselog).toEqual([{ date: '2026-11-25', dau: 8, mau: 70, newUsers: 1 }]);
+    expect(platforms.noiselog.android).toEqual([{ date: '2026-11-25', dau: 5, mau: 50, newUsers: 1 }]);
+    expect(platforms.noiselog.ios?.[0].dau).toBe(3);
     expect(names.noiselog).toBe('Noise Android');
   });
 });
@@ -106,23 +110,26 @@ describe('several GA4 properties', () => {
   });
 
   it('sums realtime parts', () => {
-    const a = { activeUsers: 2, perMinute: [1, 1], apps: [{ appId: 'x', name: 'X', users: 2, android: 2, ios: 0, countries: [{ name: 'KR', users: 2 }], perMinute: [2] }], countries: [['KR', 2]] as [string, number][] };
-    const b = { activeUsers: 3, perMinute: [0, 2], apps: [{ appId: 'y', name: 'Y', users: 3, android: 0, ios: 3, countries: [{ name: 'JP', users: 3 }], perMinute: [0, 3] }], countries: [['KR', 1], ['JP', 2]] as [string, number][] };
+    const a = { activeUsers: 2, perMinute: [1, 1], apps: [{ appId: 'x', name: 'X', users: 2, android: 2, ios: 0, countries: [{ name: 'KR', users: 2 }], perMinute: [2], perMinuteAndroid: [2], perMinuteIos: [0] }], countries: [['KR', 2]] as [string, number][] };
+    const b = { activeUsers: 3, perMinute: [0, 2], apps: [{ appId: 'y', name: 'Y', users: 3, android: 0, ios: 3, countries: [{ name: 'JP', users: 3 }], perMinute: [0, 3], perMinuteAndroid: [0, 0], perMinuteIos: [0, 3] }], countries: [['KR', 1], ['JP', 2]] as [string, number][] };
     const m = mergeRealtime([a, b]);
     expect(m.activeUsers).toBe(5);
     expect(m.perMinute.slice(0, 2)).toEqual([1, 3]);
     expect(m.apps.map((x) => x.appId)).toEqual(['y', 'x']);
     expect(m.countries).toEqual([{ name: 'KR', users: 3 }, { name: 'JP', users: 2 }]);
+    expect([m.android, m.ios]).toEqual([2, 3]);
+    expect(m.perMinuteIos.slice(0, 2)).toEqual([0, 3]);
   });
 
   it('sums daily totals per date', () => {
     const d = (date: string, dau: number) => ({ date, dau, mau: dau * 10, newUsers: 0 });
     const m = mergeDaily([
-      { timeZone: 'Asia/Seoul', total: [d('2026-11-25', 5)], series: { x: [d('2026-11-25', 5)] }, names: {} },
-      { timeZone: 'Asia/Seoul', total: [d('2026-11-24', 1), d('2026-11-25', 2)], series: { y: [d('2026-11-25', 2)] }, names: { y: 'Y' } },
+      { timeZone: 'Asia/Seoul', total: [d('2026-11-25', 5)], series: { x: [d('2026-11-25', 5)] }, platforms: { x: { android: [d('2026-11-25', 5)] } }, names: {} },
+      { timeZone: 'Asia/Seoul', total: [d('2026-11-24', 1), d('2026-11-25', 2)], series: { y: [d('2026-11-25', 2)] }, platforms: {}, names: { y: 'Y' } },
     ]);
     expect(m.total).toEqual([d('2026-11-24', 1), { date: '2026-11-25', dau: 7, mau: 70, newUsers: 0 }]);
     expect(Object.keys(m.apps)).toEqual(['x', 'y']);
     expect(m.timeZone).toBe('Asia/Seoul');
+    expect(m.platforms.x.android[0].dau).toBe(5);
   });
 });

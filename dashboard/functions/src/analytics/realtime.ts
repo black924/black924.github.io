@@ -20,6 +20,8 @@ export interface RealtimeApp {
   ios: number;
   countries: NamedCount[];
   perMinute: number[]; // index 0 = current minute
+  perMinuteAndroid: number[];
+  perMinuteIos: number[];
 }
 
 /** Index 0 = current minute … 29. Missing minutes are 0. */
@@ -49,11 +51,12 @@ export function topCounts(entries: Iterable<[string, number]>, top: number): Nam
  * Android and iOS streams of one app are added up.
  */
 export function realtimeApps(byCountry: ReportResponse, streams: Map<string, StreamApp>, byMinute: ReportResponse = {}): RealtimeApp[] {
-  type Acc = { name: string; android: number; ios: number; countries: Map<string, number>; perMinute: number[] };
+  type Acc = { name: string; android: number; ios: number; countries: Map<string, number>; perMinute: number[]; perMinuteAndroid: number[]; perMinuteIos: number[] };
+  const zeros = () => new Array<number>(MINUTES).fill(0);
   const apps = new Map<string, Acc>();
   const app = (streamId: string) => {
     const s = streams.get(streamId) ?? { appId: `ga_${streamId}`, platform: 'web' as const, name: streamId };
-    const a = apps.get(s.appId) ?? { name: s.name, android: 0, ios: 0, countries: new Map(), perMinute: new Array<number>(MINUTES).fill(0) };
+    const a = apps.get(s.appId) ?? { name: s.name, android: 0, ios: 0, countries: new Map(), perMinute: zeros(), perMinuteAndroid: zeros(), perMinuteIos: zeros() };
     apps.set(s.appId, a);
     return { s, a };
   };
@@ -67,12 +70,17 @@ export function realtimeApps(byCountry: ReportResponse, streams: Map<string, Str
   }
   for (const r of byMinute.rows ?? []) {
     const m = Number(dimension(r, 1));
-    if (Number.isInteger(m) && m >= 0 && m < MINUTES) app(dimension(r, 0)).a.perMinute[m] += metric(r);
+    if (!Number.isInteger(m) || m < 0 || m >= MINUTES) continue;
+    const { s, a } = app(dimension(r, 0));
+    const n = metric(r);
+    a.perMinute[m] += n;
+    if (s.platform === 'android') a.perMinuteAndroid[m] += n;
+    if (s.platform === 'ios') a.perMinuteIos[m] += n;
   }
   return [...apps]
     .map(([appId, a]) => {
       const users = [...a.countries.values()].reduce((x, y) => x + y, 0);
-      return { appId, name: a.name, users, android: a.android, ios: a.ios, countries: topCounts(a.countries, 10), perMinute: a.perMinute };
+      return { appId, name: a.name, users, android: a.android, ios: a.ios, countries: topCounts(a.countries, 10), perMinute: a.perMinute, perMinuteAndroid: a.perMinuteAndroid, perMinuteIos: a.perMinuteIos };
     })
     .filter((a) => a.users > 0)
     .sort((x, y) => y.users - x.users);
@@ -109,8 +117,11 @@ export function mergeRealtime(parts: RealtimeData[]) {
   for (const p of parts) {
     for (const [c, n] of p.countries) countries.set(c, (countries.get(c) ?? 0) + n);
     for (const a of p.apps) {
-      const m = apps.get(a.appId) ?? { ...a, users: 0, android: 0, ios: 0, countries: [], perMinute: new Array<number>(MINUTES).fill(0), all: new Map<string, number>() };
+      const z = () => new Array<number>(MINUTES).fill(0);
+      const m = apps.get(a.appId) ?? { ...a, users: 0, android: 0, ios: 0, countries: [], perMinute: z(), perMinuteAndroid: z(), perMinuteIos: z(), all: new Map<string, number>() };
       a.perMinute.forEach((n, i) => (m.perMinute[i] += n));
+      a.perMinuteAndroid.forEach((n, i) => (m.perMinuteAndroid[i] += n));
+      a.perMinuteIos.forEach((n, i) => (m.perMinuteIos[i] += n));
       m.users += a.users;
       m.android += a.android;
       m.ios += a.ios;
@@ -118,12 +129,17 @@ export function mergeRealtime(parts: RealtimeData[]) {
       apps.set(a.appId, m);
     }
   }
+  const merged = [...apps.values()].map(({ all, ...a }) => ({ ...a, countries: topCounts(all, 10) })).sort((x, y) => y.users - x.users);
+  const sumMinutes = (key: 'perMinuteAndroid' | 'perMinuteIos') => Array.from({ length: MINUTES }, (_, i) => merged.reduce((x, a) => x + a[key][i], 0));
   return {
     activeUsers: parts.reduce((x, p) => x + p.activeUsers, 0),
+    // Platform splits add up the apps' streams; the overall total is GA4's deduplicated count.
+    android: merged.reduce((x, a) => x + a.android, 0),
+    ios: merged.reduce((x, a) => x + a.ios, 0),
     perMinute: Array.from({ length: MINUTES }, (_, i) => parts.reduce((x, p) => x + (p.perMinute[i] ?? 0), 0)),
-    apps: [...apps.values()]
-      .map(({ all, ...a }) => ({ ...a, countries: topCounts(all, 10) }))
-      .sort((x, y) => y.users - x.users),
+    perMinuteAndroid: sumMinutes('perMinuteAndroid'),
+    perMinuteIos: sumMinutes('perMinuteIos'),
+    apps: merged,
     countries: topCounts(countries, 10),
   };
 }
