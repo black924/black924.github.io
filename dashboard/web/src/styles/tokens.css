@@ -15,7 +15,11 @@
   --inapp: #ffb547;
   --paid: #3dd6c4;
   --other: #4a5468;
-  --prev: #3a4150; /* comparison-period bars */
+  --prev: #3a4150; /* comparison-period bars without a per-type split */
+  /* Comparison-period bars per type: the series hues mixed 62% into --surface (validated: CVD ΔE ≥ 10). */
+  --ad-prev: #3754a7;
+  --inapp-prev: #a47735;
+  --paid-prev: #2c8c83;
   --android: #27a862; /* Android marks (validated with --ios on --surface) */
   --ios: #5d7fe8;
   --android-text: #5ccb8f; /* same hues, lighter for small text (4.5:1) */

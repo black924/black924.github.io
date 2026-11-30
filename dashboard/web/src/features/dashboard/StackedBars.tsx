@@ -4,9 +4,9 @@ import type { Bucket, Split } from '../../data/types';
 import s from './StackedBars.module.css';
 
 export const SERIES = [
-  { key: 'ad', label: '광고', color: 'var(--ad)' },
-  { key: 'inapp', label: '인앱·구독', color: 'var(--inapp)' },
-  { key: 'paid', label: '유료앱', color: 'var(--paid)' },
+  { key: 'ad', label: '광고', color: 'var(--ad)', prevColor: 'var(--ad-prev)' },
+  { key: 'inapp', label: '인앱·구독', color: 'var(--inapp)', prevColor: 'var(--inapp-prev)' },
+  { key: 'paid', label: '유료앱', color: 'var(--paid)', prevColor: 'var(--paid-prev)' },
 ] as const;
 export type SeriesKey = (typeof SERIES)[number]['key'];
 
@@ -25,7 +25,7 @@ interface Props {
   buckets: Bucket[];
   labelEvery: number;
   prevLabel: string; // "어제" | "이전 7일" | "지난달"
-  /** Revenue types to draw; the grey comparison bars sum the same types. */
+  /** Revenue types to draw; the toned-down comparison bars stack the same types. */
   visible: ReadonlySet<SeriesKey>;
 }
 
@@ -126,7 +126,17 @@ export function StackedBars({ buckets: all, labelEvery, prevLabel, visible }: Pr
                 >
                   <div className={s.slot}>
                     {hasPrev && (
-                      <div className={s.prevBar} style={{ height: b.prev ? `${(b.prev / max) * 100}%` : 0 }} />
+                      <div
+                        className={`${s.prevBar} ${b.prevSplit ? '' : s.prevPlain}`}
+                        style={{ height: b.prev ? `${(b.prev / max) * 100}%` : 0 }}
+                      >
+                        {b.prevSplit &&
+                          series.map((ser) =>
+                            b.prevSplit![ser.key] > 0 ? (
+                              <span key={ser.key} style={{ flexGrow: b.prevSplit![ser.key], background: ser.prevColor }} />
+                            ) : null,
+                          )}
+                      </div>
                     )}
                     <div
                       className={`${s.bar} ${b.partial ? s.barPartial : ''}`}
