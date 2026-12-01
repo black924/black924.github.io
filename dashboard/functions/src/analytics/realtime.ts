@@ -22,6 +22,27 @@ export interface RealtimeApp {
   perMinute: number[]; // index 0 = current minute
   perMinuteAndroid: number[];
   perMinuteIos: number[];
+  /** Users per country × platform (each GA4 stream is one platform), for the Fun screen's avatars. */
+  crowd: CrowdCount[];
+}
+
+export interface CrowdCount {
+  country: string;
+  platform: string; // android | ios | web
+  users: number;
+}
+
+const CROWD_LIMIT = 60;
+
+export function toCrowd(m: Map<string, number>): CrowdCount[] {
+  return [...m]
+    .filter(([, n]) => n > 0)
+    .map(([key, users]) => {
+      const [platform, country] = key.split('|');
+      return { country, platform, users };
+    })
+    .sort((a, b) => b.users - a.users || a.country.localeCompare(b.country) || a.platform.localeCompare(b.platform))
+    .slice(0, CROWD_LIMIT);
 }
 
 /** Index 0 = current minute … 29. Missing minutes are 0. */
@@ -51,12 +72,12 @@ export function topCounts(entries: Iterable<[string, number]>, top: number): Nam
  * Android and iOS streams of one app are added up.
  */
 export function realtimeApps(byCountry: ReportResponse, streams: Map<string, StreamApp>, byMinute: ReportResponse = {}): RealtimeApp[] {
-  type Acc = { name: string; android: number; ios: number; countries: Map<string, number>; perMinute: number[]; perMinuteAndroid: number[]; perMinuteIos: number[] };
+  type Acc = { name: string; android: number; ios: number; countries: Map<string, number>; crowd: Map<string, number>; perMinute: number[]; perMinuteAndroid: number[]; perMinuteIos: number[] };
   const zeros = () => new Array<number>(MINUTES).fill(0);
   const apps = new Map<string, Acc>();
   const app = (streamId: string) => {
     const s = streams.get(streamId) ?? { appId: `ga_${streamId}`, platform: 'web' as const, name: streamId };
-    const a = apps.get(s.appId) ?? { name: s.name, android: 0, ios: 0, countries: new Map(), perMinute: zeros(), perMinuteAndroid: zeros(), perMinuteIos: zeros() };
+    const a = apps.get(s.appId) ?? { name: s.name, android: 0, ios: 0, countries: new Map(), crowd: new Map(), perMinute: zeros(), perMinuteAndroid: zeros(), perMinuteIos: zeros() };
     apps.set(s.appId, a);
     return { s, a };
   };
@@ -67,6 +88,8 @@ export function realtimeApps(byCountry: ReportResponse, streams: Map<string, Str
     if (s.platform === 'android') a.android += n;
     if (s.platform === 'ios') a.ios += n;
     a.countries.set(country, (a.countries.get(country) ?? 0) + n);
+    const key = `${s.platform}|${country}`;
+    a.crowd.set(key, (a.crowd.get(key) ?? 0) + n);
   }
   for (const r of byMinute.rows ?? []) {
     const m = Number(dimension(r, 1));
@@ -80,7 +103,7 @@ export function realtimeApps(byCountry: ReportResponse, streams: Map<string, Str
   return [...apps]
     .map(([appId, a]) => {
       const users = [...a.countries.values()].reduce((x, y) => x + y, 0);
-      return { appId, name: a.name, users, android: a.android, ios: a.ios, countries: topCounts(a.countries, 10), perMinute: a.perMinute, perMinuteAndroid: a.perMinuteAndroid, perMinuteIos: a.perMinuteIos };
+      return { appId, name: a.name, users, android: a.android, ios: a.ios, countries: topCounts(a.countries, 10), perMinute: a.perMinute, perMinuteAndroid: a.perMinuteAndroid, perMinuteIos: a.perMinuteIos, crowd: toCrowd(a.crowd) };
     })
     .filter((a) => a.users > 0)
     .sort((x, y) => y.users - x.users);
@@ -113,12 +136,12 @@ export async function fetchRealtime(propertyId: string, streams: Map<string, Str
 /** Several GA4 properties (one per Firebase project) into one view. Different properties never share users. */
 export function mergeRealtime(parts: RealtimeData[]) {
   const countries = new Map<string, number>();
-  const apps = new Map<string, RealtimeApp & { all: Map<string, number> }>();
+  const apps = new Map<string, RealtimeApp & { all: Map<string, number>; people: Map<string, number> }>();
   for (const p of parts) {
     for (const [c, n] of p.countries) countries.set(c, (countries.get(c) ?? 0) + n);
     for (const a of p.apps) {
       const z = () => new Array<number>(MINUTES).fill(0);
-      const m = apps.get(a.appId) ?? { ...a, users: 0, android: 0, ios: 0, countries: [], perMinute: z(), perMinuteAndroid: z(), perMinuteIos: z(), all: new Map<string, number>() };
+      const m = apps.get(a.appId) ?? { ...a, users: 0, android: 0, ios: 0, countries: [], perMinute: z(), perMinuteAndroid: z(), perMinuteIos: z(), crowd: [], all: new Map<string, number>(), people: new Map<string, number>() };
       a.perMinute.forEach((n, i) => (m.perMinute[i] += n));
       a.perMinuteAndroid.forEach((n, i) => (m.perMinuteAndroid[i] += n));
       a.perMinuteIos.forEach((n, i) => (m.perMinuteIos[i] += n));
@@ -126,10 +149,14 @@ export function mergeRealtime(parts: RealtimeData[]) {
       m.android += a.android;
       m.ios += a.ios;
       for (const c of a.countries) m.all.set(c.name, (m.all.get(c.name) ?? 0) + c.users);
+      for (const c of a.crowd ?? []) {
+        const key = `${c.platform}|${c.country}`;
+        m.people.set(key, (m.people.get(key) ?? 0) + c.users);
+      }
       apps.set(a.appId, m);
     }
   }
-  const merged = [...apps.values()].map(({ all, ...a }) => ({ ...a, countries: topCounts(all, 10) })).sort((x, y) => y.users - x.users);
+  const merged = [...apps.values()].map(({ all, people, ...a }) => ({ ...a, countries: topCounts(all, 10), crowd: toCrowd(people) })).sort((x, y) => y.users - x.users);
   const sumMinutes = (key: 'perMinuteAndroid' | 'perMinuteIos') => Array.from({ length: MINUTES }, (_, i) => merged.reduce((x, a) => x + a[key][i], 0));
   return {
     activeUsers: parts.reduce((x, p) => x + p.activeUsers, 0),

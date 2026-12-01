@@ -219,7 +219,7 @@
   .account { grid-area: account; min-height: 38px; padding: 0 3px; border: 0; background: transparent; }
   .iconBtn { grid-area: logout; width: 38px; height: 38px; }
   .periods { grid-area: toggle; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .nav { grid-area: nav; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; }
+  .nav { grid-area: nav; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 0; }
   .nav .toggleBtn { justify-content: center; }
   .toggleBtn { min-height: 36px; padding: 0 8px; }
 

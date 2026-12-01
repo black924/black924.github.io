@@ -71,6 +71,11 @@ describe('GA4 realtime parsing', () => {
       appId: 'noiselog', name: 'Noise Android', users: 7, android: 4, ios: 3,
       countries: [{ name: 'South Korea', users: 6 }, { name: 'Japan', users: 1 }],
     });
+    expect(apps[0].crowd).toEqual([
+      { country: 'South Korea', platform: 'android', users: 4 },
+      { country: 'South Korea', platform: 'ios', users: 2 },
+      { country: 'Japan', platform: 'ios', users: 1 },
+    ]);
     expect(apps[0].perMinute.slice(0, 4)).toEqual([3, 0, 0, 2]);
     expect(apps[0].perMinuteAndroid.slice(0, 4)).toEqual([2, 0, 0, 0]);
     expect(apps[0].perMinuteIos.slice(0, 4)).toEqual([1, 0, 0, 2]);
@@ -110,8 +115,8 @@ describe('several GA4 properties', () => {
   });
 
   it('sums realtime parts', () => {
-    const a = { activeUsers: 2, perMinute: [1, 1], apps: [{ appId: 'x', name: 'X', users: 2, android: 2, ios: 0, countries: [{ name: 'KR', users: 2 }], perMinute: [2], perMinuteAndroid: [2], perMinuteIos: [0] }], countries: [['KR', 2]] as [string, number][] };
-    const b = { activeUsers: 3, perMinute: [0, 2], apps: [{ appId: 'y', name: 'Y', users: 3, android: 0, ios: 3, countries: [{ name: 'JP', users: 3 }], perMinute: [0, 3], perMinuteAndroid: [0, 0], perMinuteIos: [0, 3] }], countries: [['KR', 1], ['JP', 2]] as [string, number][] };
+    const a = { activeUsers: 2, perMinute: [1, 1], apps: [{ appId: 'x', name: 'X', users: 2, android: 2, ios: 0, countries: [{ name: 'KR', users: 2 }], perMinute: [2], perMinuteAndroid: [2], perMinuteIos: [0], crowd: [{ country: 'KR', platform: 'android', users: 2 }] }], countries: [['KR', 2]] as [string, number][] };
+    const b = { activeUsers: 3, perMinute: [0, 2], apps: [{ appId: 'y', name: 'Y', users: 3, android: 0, ios: 3, countries: [{ name: 'JP', users: 3 }], perMinute: [0, 3], perMinuteAndroid: [0, 0], perMinuteIos: [0, 3], crowd: [{ country: 'JP', platform: 'ios', users: 3 }] }], countries: [['KR', 1], ['JP', 2]] as [string, number][] };
     const m = mergeRealtime([a, b]);
     expect(m.activeUsers).toBe(5);
     expect(m.perMinute.slice(0, 2)).toEqual([1, 3]);
@@ -119,6 +124,7 @@ describe('several GA4 properties', () => {
     expect(m.countries).toEqual([{ name: 'KR', users: 3 }, { name: 'JP', users: 2 }]);
     expect([m.android, m.ios]).toEqual([2, 3]);
     expect(m.perMinuteIos.slice(0, 2)).toEqual([0, 3]);
+    expect(m.apps[0].crowd).toEqual([{ country: 'JP', platform: 'ios', users: 3 }]);
   });
 
   it('sums daily totals per date', () => {

@@ -13,11 +13,12 @@ const PERIODS: { id: Period; label: string }[] = [
   { id: 'month', label: '이번 달' },
 ];
 
-export type Screen = 'revenue' | 'analytics';
+export type Screen = 'revenue' | 'analytics' | 'fun';
 
 const SCREENS: { id: Screen; path: string; label: string; title: string }[] = [
   { id: 'revenue', path: '/', label: '수익', title: '수익 대시보드' },
   { id: 'analytics', path: '/analytics', label: '사용자', title: '사용자 분석' },
+  { id: 'fun', path: '/fun', label: 'Fun', title: '실시간 놀이터' },
 ];
 
 interface Props {

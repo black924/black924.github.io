@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { LoginPage } from '../features/auth/LoginPage';
 import { DashboardPage } from '../features/dashboard/DashboardPage';
 import { AnalyticsPage } from '../features/analytics/AnalyticsPage';
+import { FunPage } from '../features/fun/FunPage';
 import { AuthProvider, useAuth } from './auth';
 import { navigate, useLocation } from './router';
 
@@ -30,6 +31,7 @@ function AuthGuard() {
   }
   if (onLogin) return null;
   if (path === '/analytics') return <AnalyticsPage user={state.user} />;
+  if (path === '/fun') return <FunPage user={state.user} />;
   return <DashboardPage user={state.user} />;
 }
 

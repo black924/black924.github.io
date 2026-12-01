@@ -21,6 +21,14 @@ export interface RealtimeApp {
   perMinute: number[]; // index 0 = current minute … 29
   perMinuteAndroid: number[];
   perMinuteIos: number[];
+  /** Users per country × platform (Fun screen avatars). */
+  crowd: CrowdCount[];
+}
+
+export interface CrowdCount {
+  country: string; // ISO code, or "(not set)"
+  platform: 'android' | 'ios' | 'web';
+  users: number;
 }
 
 export interface Realtime {
@@ -74,6 +82,30 @@ const points = (v: unknown): DayPoint[] =>
     ? v.filter((p) => p && typeof p.date === 'string').map((p) => ({ date: p.date, dau: num(p.dau), mau: num(p.mau), newUsers: num(p.newUsers) }))
     : [];
 
+const crowd = (v: unknown): CrowdCount[] =>
+  Array.isArray(v)
+    ? v
+        .filter((c) => c && typeof c.country === 'string')
+        .map((c) => ({ country: c.country, platform: c.platform === 'android' || c.platform === 'ios' ? c.platform : 'web', users: num(c.users) }))
+    : [];
+
+/**
+ * Documents written before `crowd` existed: spread the app's top countries over its platform split.
+ * Only an approximation, used until the next realtime refresh (≤ 1 minute).
+ */
+export function crowdFallback(a: Pick<RealtimeApp, 'android' | 'ios' | 'countries'>): CrowdCount[] {
+  const total = a.countries.reduce((x, c) => x + c.users, 0);
+  if (!total) return [];
+  const iosShare = a.android + a.ios > 0 ? a.ios / (a.android + a.ios) : 0;
+  return a.countries.flatMap((c) => {
+    const ios = Math.round(c.users * iosShare);
+    return [
+      { country: c.name, platform: 'android' as const, users: c.users - ios },
+      { country: c.name, platform: 'ios' as const, users: ios },
+    ].filter((x) => x.users > 0);
+  });
+}
+
 const minutes = (v: unknown) => {
   const pm = Array.isArray(v) ? v : [];
   return Array.from({ length: 30 }, (_, i) => num(pm[i]));
@@ -90,7 +122,10 @@ export function toRealtime(d: Record<string, unknown>): Realtime {
     apps: Array.isArray(d.apps)
       ? d.apps
           .filter((a) => a && typeof a.appId === 'string')
-          .map((a) => ({ appId: a.appId, name: str(a.name) ?? a.appId, users: num(a.users), android: num(a.android), ios: num(a.ios), countries: counts(a.countries), perMinute: minutes(a.perMinute), perMinuteAndroid: minutes(a.perMinuteAndroid), perMinuteIos: minutes(a.perMinuteIos) }))
+          .map((a) => {
+            const base = { appId: a.appId, name: str(a.name) ?? a.appId, users: num(a.users), android: num(a.android), ios: num(a.ios), countries: counts(a.countries), perMinute: minutes(a.perMinute), perMinuteAndroid: minutes(a.perMinuteAndroid), perMinuteIos: minutes(a.perMinuteIos) };
+            return { ...base, crowd: Array.isArray(a.crowd) ? crowd(a.crowd) : crowdFallback(base) };
+          })
       : [],
     countries: counts(d.countries),
     updatedAt: when(d.updatedAt),
@@ -180,9 +215,12 @@ export function countryName(code: string): string {
 const split = (v: number[], share: number) => v.map((n) => Math.round(n * share));
 const mockMinutes = (scale: number) => Array.from({ length: 30 }, (_, i) => Math.max(0, Math.round(scale * (1 + 0.4 * Math.sin(i / 2.5)) - i / 20)));
 
-function mockApp(perMinute: number[], androidShare: number) {
+function mockApp(perMinute: number[], androidShare: number, crowd: [string, CrowdCount['platform'], number][]) {
   const perMinuteAndroid = split(perMinute, androidShare);
-  return { perMinute, perMinuteAndroid, perMinuteIos: perMinute.map((n, i) => n - perMinuteAndroid[i]) };
+  return {
+    perMinute, perMinuteAndroid, perMinuteIos: perMinute.map((n, i) => n - perMinuteAndroid[i]),
+    crowd: crowd.map(([country, platform, users]) => ({ country, platform, users })),
+  };
 }
 
 function mockSeries(base: number, mauBase: number, seed: number, today: string): DayPoint[] {
@@ -202,17 +240,20 @@ export function mockAnalytics(today: string): { realtime: Realtime; daily: Analy
     newUsers: p.newUsers + apps.defectchecker[i].newUsers + apps.vinylwave[i].newUsers,
   }));
   const rtApps: RealtimeApp[] = [
-    { appId: 'noiselog', name: '층소일지', users: 29, android: 21, ios: 8, countries: [{ name: 'KR', users: 26 }, { name: 'US', users: 2 }, { name: 'JP', users: 1 }], ...mockApp(mockMinutes(5), 0.7) },
-    { appId: 'defectchecker', name: '셀프사전점검', users: 9, android: 6, ios: 3, countries: [{ name: 'KR', users: 9 }], ...mockApp(mockMinutes(2), 0.65) },
-    { appId: 'vinylwave', name: 'Vinyl Wave', users: 3, android: 0, ios: 3, countries: [{ name: 'JP', users: 2 }, { name: 'US', users: 1 }], ...mockApp(mockMinutes(1), 0) },
+    { appId: 'noiselog', name: '층소일지', users: 29, android: 21, ios: 8, countries: [{ name: 'KR', users: 26 }, { name: 'US', users: 2 }, { name: 'JP', users: 1 }], ...mockApp(mockMinutes(5), 0.7, [['KR', 'android', 20], ['KR', 'ios', 6], ['US', 'ios', 2], ['JP', 'android', 1]]) },
+    { appId: 'defectchecker', name: '셀프사전점검', users: 9, android: 6, ios: 3, countries: [{ name: 'KR', users: 9 }], ...mockApp(mockMinutes(2), 0.65, [['KR', 'android', 6], ['KR', 'ios', 3]]) },
+    { appId: 'vinylwave', name: 'Vinyl Wave', users: 3, android: 0, ios: 3, countries: [{ name: 'JP', users: 2 }, { name: 'US', users: 1 }], ...mockApp(mockMinutes(1), 0, [['JP', 'ios', 2], ['US', 'ios', 1]]) },
+    { appId: 'bannyeo', name: '오늘도 반려', users: 6, android: 6, ios: 0, countries: [{ name: 'KR', users: 5 }, { name: 'VN', users: 1 }], ...mockApp(mockMinutes(1), 1, [['KR', 'android', 5], ['VN', 'android', 1]]) },
+    { appId: 'pockle', name: 'Pockle', users: 4, android: 4, ios: 0, countries: [{ name: 'KR', users: 2 }, { name: 'DE', users: 1 }, { name: 'BR', users: 1 }], ...mockApp(mockMinutes(1), 1, [['KR', 'android', 2], ['DE', 'android', 1], ['BR', 'android', 1]]) },
+    { appId: 'remit', name: 'Remit', users: 3, android: 3, ios: 0, countries: [{ name: 'KR', users: 2 }, { name: 'TW', users: 1 }], ...mockApp(mockMinutes(1), 1, [['KR', 'android', 2], ['TW', 'android', 1]]) },
   ];
   const sum = (k: 'perMinute' | 'perMinuteAndroid' | 'perMinuteIos') => Array.from({ length: 30 }, (_, i) => rtApps.reduce((x, a) => x + a[k][i], 0));
   const platformOf = (s: DayPoint[], share: number): DayPoint[] =>
     s.map((p) => ({ date: p.date, dau: Math.round(p.dau * share), mau: Math.round(p.mau * share), newUsers: Math.round(p.newUsers * share) }));
   return {
     realtime: {
-      activeUsers: 41,
-      android: 27,
+      activeUsers: 54,
+      android: 40,
       ios: 14,
       perMinute: sum('perMinute'),
       perMinuteAndroid: sum('perMinuteAndroid'),

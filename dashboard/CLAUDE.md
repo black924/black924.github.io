@@ -164,7 +164,8 @@ fx/{YYYY-MM-DD}
 realtime/now                        // GA4 지난 30분
   activeUsers, perMinute: number[30]  // [0] = 지금
   android, ios, perMinuteAndroid, perMinuteIos     // 플랫폼별 (앱 스트림 합)
-  apps: [{ appId, name, users, android, ios, countries: [{ name: ISO 국가 코드, users }], perMinute, perMinuteAndroid, perMinuteIos }]
+  apps: [{ appId, name, users, android, ios, countries: [{ name: ISO 국가 코드, users }], perMinute, perMinuteAndroid, perMinuteIos,
+          crowd: [{ country, platform: "android"|"ios"|"web", users }] }]   // 국가 × 플랫폼 (스트림별이라 정확), 최대 60개 — Fun 화면 아바타
   countries: [{ name, users }], state: "ok"|"error", error, updatedAt
 
 analytics/daily                     // GA4 최근 60일
@@ -231,6 +232,15 @@ analytics/daily                     // GA4 최근 60일
 - 수치의 플랫폼 나눔은 `--android`/`--ios`(글자는 `--android-text`/`--ios-text`) 색으로 "Android n · iOS n" 표시
 - KPI 3개(DAU·MAU(28일)·신규, 어제 기준, 7일 전 같은 요일 대비 증감) + DAU·MAU·새 사용자 꺾은선 그래프 3개(최근 30일, 호버 시 값·전일 대비·7일 전 대비)
 - 앱별 표: 실시간(두 플랫폼 모두 있으면 아래에 "Android n · iOS n"), 실시간 국가 상위 3, DAU·MAU와 증감, DAU 14일 스파크라인
+
+### 6-4. Fun `/fun` (실시간 놀이터)
+- 헤더 메뉴 `수익 | 사용자 | Fun`. 데이터는 사용자 화면과 같은 `realtime/now`(같은 1분 갱신)
+- 앱마다 카드 하나: 앱 특색에 맞춘 도트(픽셀) 장면 + 지난 30분 실시간 사용자 수만큼 아바타가 돌아다닌다. 앱 순서는 실시간 사용자 많은 순
+  - 장면은 `web/src/features/fun/scenes.ts`(192×108 논리 픽셀, 캔버스에 정수 배율 없이 스냅해서 확대). 새 앱은 여기 장면을 추가, 없으면 공원
+  - 아바타는 `crowd`(국가 × 플랫폼)대로 만들고 머리 위에 국기 + Apple/Android 도트 마크. 데이터가 바뀌면 기존 아바타는 남고 새 사람은 가장자리에서 걸어 들어오고, 줄어든 만큼 걸어 나간다(`sim.ts`)
+  - 카드당 아바타 최대 40명(넘으면 국가·플랫폼 비율대로 줄임). 국기는 이모지 국기 문자(이모지 아이콘 금지 규칙의 예외 — 데이터 표시), 지원 안 하는 OS에서는 국가 코드 글자로 보인다
+  - 화면 밖 카드는 애니메이션을 멈추고, `prefers-reduced-motion`이면 정지 화면만 그린다
+  - GA4 스트림이 없는 앱은 "Analytics 미연결"로 빈 장면만 보인다
 
 ---
 
