@@ -102,7 +102,9 @@ function Body({ realtime, daily, today }: { realtime: Realtime | null; daily: An
       const i = APPS.findIndex((a) => a.id === id);
       return i < 0 ? 999 : i;
     };
-    return [...ids].sort((a, b) => order(a) - order(b) || a.localeCompare(b));
+    const live = new Map((realtime?.apps ?? []).map((a) => [a.appId, a.users]));
+    // Most realtime users first; ties keep the apps.json order.
+    return [...ids].sort((a, b) => (live.get(b) ?? 0) - (live.get(a) ?? 0) || order(a) - order(b) || a.localeCompare(b));
   }, [daily, realtime]);
   const nameOf = (id: string) => appInfo(id, daily?.names[id] ?? realtime?.apps.find((a) => a.appId === id)?.name).name;
 
