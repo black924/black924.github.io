@@ -1,6 +1,7 @@
 // Turns raw Firestore documents into what the dashboard renders.
 // Pure function: same input → same output, so it is unit-tested and shared by mock + Firestore.
 import { addDays, kstDateKey, kstParts, kstStartOfDay, shortDay } from '../lib/kst';
+import { byAppOrder } from './appOrder';
 import type {
   AdUnitRow, AppInfo, AppRow, Bucket, DailyDoc, DashboardData, DataStatus, Period, RawData, Split, Store,
   StoreSummary, SyncInfo, SyncSource,
@@ -251,7 +252,7 @@ export function buildDashboard(raw: RawData, period: Period, now: Date): Dashboa
     prevUnitsByApp.set(d.appId, units);
   }
   for (const [appId, units] of prevUnitsByApp) rows.get(appId)!.prev!.adUnits = [...units.values()];
-  const appRows = [...rows.values()].sort((a, b) => sum(b) - sum(a) || a.app.name.localeCompare(b.app.name));
+  const appRows = [...rows.values()].sort((a, b) => byAppOrder(a.app.id, b.app.id));
 
   // Sync status: always list every source; missing docs mean "not connected yet".
   const syncBySource = new Map(raw.sync.map((s) => [s.source, s]));

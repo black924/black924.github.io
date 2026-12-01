@@ -120,6 +120,7 @@ config/app
 apps/{appId}
   name, platform: ("android"|"ios")[], admobAppIds?: string[], playPackage?, appStoreAppId?, appStoreBundleId?, iconColor, iconUrl?
   // 앱 목록 원본: web/src/data/apps.json → scripts/set-apps.mjs 로 반영. iconUrl은 hnh-labs.com/assets/apps/*.png
+  // apps.json 배열 순서 = 모든 화면의 앱 표시 순서(수익 앱 표, 사용자 드롭다운·막대·표, Fun). 금액·인원으로 재정렬하지 않는다 (data/appOrder.ts)
 
 daily/{YYYY-MM-DD}_{appId}
   date, appId
@@ -235,7 +236,7 @@ analytics/daily                     // GA4 최근 60일
 
 ### 6-4. Fun `/fun` (실시간 놀이터)
 - 헤더 메뉴 `수익 | 사용자 | Fun`. 데이터는 사용자 화면과 같은 `realtime/now`(같은 1분 갱신)
-- 앱마다 카드 하나: 앱 특색에 맞춘 도트(픽셀) 장면 + 지난 30분 실시간 사용자 수만큼 아바타가 돌아다닌다. 앱 순서는 실시간 사용자 많은 순
+- 앱마다 카드 하나: 앱 특색에 맞춘 도트(픽셀) 장면 + 지난 30분 실시간 사용자 수만큼 아바타가 돌아다닌다. 앱 순서는 apps.json 순서(고정)
   - 장면은 `web/src/features/fun/scenes.ts`(192×108 논리 픽셀, 캔버스에 정수 배율 없이 스냅해서 확대). 새 앱은 여기 장면을 추가, 없으면 공원
   - 아바타는 `crowd`(국가 × 플랫폼)대로 만들고 머리 위에 국기 + Apple/Android 도트 마크. 데이터가 바뀌면 기존 아바타는 남고 새 사람은 가장자리에서 걸어 들어오고, 줄어든 만큼 걸어 나간다(`sim.ts`)
   - 카드당 아바타 최대 40명(넘으면 국가·플랫폼 비율대로 줄임). 국기는 이모지 국기 문자(이모지 아이콘 금지 규칙의 예외 — 데이터 표시), 지원 안 하는 OS에서는 국가 코드 글자로 보인다

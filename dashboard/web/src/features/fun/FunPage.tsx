@@ -3,6 +3,7 @@ import { useAuth, type SessionUser } from '../../app/auth';
 import { kstDateKey } from '../../lib/kst';
 import appsJson from '../../data/apps.json';
 import type { AppInfo } from '../../data/types';
+import { byAppOrder } from '../../data/appOrder';
 import { useAnalytics, type RealtimeApp } from '../../data/analytics';
 import { AppIcon } from '../dashboard/AppIcon';
 import { Header } from '../dashboard/Header';
@@ -40,7 +41,7 @@ export function FunPage({ user }: { user: SessionUser }) {
       .map((a): AppInfo => ({ id: a.appId, name: a.name, platform: [], iconColor: '#4A5468' }));
     return [...APPS, ...extra]
       .map((app) => ({ app, live: live.get(app.id) ?? null, connected: known.has(app.id) }))
-      .sort((a, b) => (b.live?.users ?? 0) - (a.live?.users ?? 0) || Number(b.connected) - Number(a.connected));
+      .sort((a, b) => byAppOrder(a.app.id, b.app.id));
   }, [state.realtime, state.daily]);
 
   const total = state.realtime?.activeUsers ?? 0;

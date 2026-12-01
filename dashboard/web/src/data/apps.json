@@ -13,6 +13,29 @@
     "appStoreBundleId": "com.menew.noiseanalyzer"
   },
   {
+    "id": "vinylwave",
+    "name": "Vinyl Wave",
+    "platform": [
+      "android",
+      "ios"
+    ],
+    "iconColor": "#E0552E",
+    "appStoreAppId": "6838185268",
+    "iconUrl": "https://hnh-labs.com/assets/apps/vinylwave.png",
+    "appStoreBundleId": "com.hnh.vinylwave",
+    "playPackage": "com.hnh.vinylwave"
+  },
+  {
+    "id": "pockle",
+    "name": "Pockle",
+    "platform": [
+      "android"
+    ],
+    "iconColor": "#6B7AFF",
+    "playPackage": "com.hnh.pockle",
+    "iconUrl": "https://hnh-labs.com/assets/apps/pockle.png"
+  },
+  {
     "id": "defectchecker",
     "name": "셀프사전점검",
     "platform": [
@@ -26,16 +49,6 @@
     "appStoreBundleId": "com.hnh.defectchecker"
   },
   {
-    "id": "breeze",
-    "name": "Breeze",
-    "platform": [
-      "android"
-    ],
-    "iconColor": "#8EAEFF",
-    "playPackage": "com.hnh.breeze",
-    "iconUrl": "https://hnh-labs.com/assets/apps/breeze.png"
-  },
-  {
     "id": "remit",
     "name": "Remit",
     "platform": [
@@ -44,16 +57,6 @@
     "iconColor": "#FFB547",
     "playPackage": "com.hnh.timer",
     "iconUrl": "https://hnh-labs.com/assets/apps/remit.png"
-  },
-  {
-    "id": "schoolit",
-    "name": "스쿨릿",
-    "platform": [
-      "android"
-    ],
-    "iconColor": "#FF9F7A",
-    "playPackage": "com.hnh.timetable",
-    "iconUrl": "https://hnh-labs.com/assets/apps/schoolit.png"
   },
   {
     "id": "bannyeo",
@@ -69,17 +72,24 @@
     "playPackage": "com.hnh.requestdenied"
   },
   {
-    "id": "vinylwave",
-    "name": "Vinyl Wave",
+    "id": "breeze",
+    "name": "Breeze",
     "platform": [
-      "android",
-      "ios"
+      "android"
     ],
-    "iconColor": "#E0552E",
-    "appStoreAppId": "6838185268",
-    "iconUrl": "https://hnh-labs.com/assets/apps/vinylwave.png",
-    "appStoreBundleId": "com.hnh.vinylwave",
-    "playPackage": "com.hnh.vinylwave"
+    "iconColor": "#8EAEFF",
+    "playPackage": "com.hnh.breeze",
+    "iconUrl": "https://hnh-labs.com/assets/apps/breeze.png"
+  },
+  {
+    "id": "schoolit",
+    "name": "스쿨릿",
+    "platform": [
+      "android"
+    ],
+    "iconColor": "#FF9F7A",
+    "playPackage": "com.hnh.timetable",
+    "iconUrl": "https://hnh-labs.com/assets/apps/schoolit.png"
   },
   {
     "id": "liquidframe",
@@ -90,15 +100,5 @@
     "iconColor": "#1C8FD6",
     "playPackage": "com.hnh.liquidframe",
     "iconUrl": "https://hnh-labs.com/assets/apps/liquidframe.png"
-  },
-  {
-    "id": "pockle",
-    "name": "Pockle",
-    "platform": [
-      "android"
-    ],
-    "iconColor": "#6B7AFF",
-    "playPackage": "com.hnh.pockle",
-    "iconUrl": "https://hnh-labs.com/assets/apps/pockle.png"
   }
 ]

@@ -3,6 +3,7 @@ import { useAuth, type SessionUser } from '../../app/auth';
 import { dataMode } from '../../lib/firebase';
 import { addDays, hhmm, kstDateKey } from '../../lib/kst';
 import appsJson from '../../data/apps.json';
+import { byAppOrder } from '../../data/appOrder';
 import type { AppInfo } from '../../data/types';
 import {
   changeAt, countryName, fillDays, platformSeries, useAnalytics,
@@ -98,13 +99,7 @@ function Body({ realtime, daily, today }: { realtime: Realtime | null; daily: An
 
   const appIds = useMemo(() => {
     const ids = new Set<string>([...Object.keys(daily?.apps ?? {}), ...(realtime?.apps.map((a) => a.appId) ?? [])]);
-    const order = (id: string) => {
-      const i = APPS.findIndex((a) => a.id === id);
-      return i < 0 ? 999 : i;
-    };
-    const live = new Map((realtime?.apps ?? []).map((a) => [a.appId, a.users]));
-    // Most realtime users first; ties keep the apps.json order.
-    return [...ids].sort((a, b) => (live.get(b) ?? 0) - (live.get(a) ?? 0) || order(a) - order(b) || a.localeCompare(b));
+    return [...ids].sort(byAppOrder);
   }, [daily, realtime]);
   const nameOf = (id: string) => appInfo(id, daily?.names[id] ?? realtime?.apps.find((a) => a.appId === id)?.name).name;
 
@@ -347,7 +342,7 @@ function AppMeters({ apps, selected, nameOf, onPick }: { apps: RealtimeApp[]; se
   const max = Math.max(1, ...apps.map((a) => a.users));
   return (
     <ul className={s.meters}>
-      {apps.slice(0, 8).map((a) => (
+      {[...apps].sort((a, b) => byAppOrder(a.appId, b.appId)).slice(0, 8).map((a) => (
         <li key={a.appId}>
           <button type="button" className={`${s.meterBtn} ${selected === a.appId ? s.meterOn : ''}`} onClick={() => onPick(selected === a.appId ? 'all' : a.appId)} aria-pressed={selected === a.appId}>
             <span className={s.meterName}>
