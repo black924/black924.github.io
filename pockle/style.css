@@ -57,3 +57,16 @@ main.doc .sub{font-size:14px;color:var(--muted);margin:0 0 24px}
 main.doc a{text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
 main.doc .note{background:var(--bg2);border-radius:14px;padding:14px 18px;margin:18px 0}
 main.doc .note p{margin:0}
+
+/* 고객지원 */
+main.doc .cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:22px 0}
+main.doc .cta .pill{text-decoration:none;color:var(--invt);height:46px;font-size:15.5px}
+main.doc .cta .addr{font-size:15px;color:var(--muted)}
+main.doc .note ol{margin:8px 0 10px;padding-left:22px}main.doc .note p+p{margin-top:8px}
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:16px 2px;font-weight:700;font-size:16.5px;color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-weight:400;font-size:22px;line-height:1;color:var(--muted);flex:none}
+.faq details[open] summary::after{content:"−"}
+.faq details>p,.faq details>ul{margin:0 2px 16px}
