@@ -29,10 +29,12 @@
     "id": "pockle",
     "name": "Pockle",
     "platform": [
-      "android"
+      "android",
+      "ios"
     ],
     "iconColor": "#6B7AFF",
     "playPackage": "com.hnh.pockle",
+    "appStoreBundleId": "com.hnh.pockle",
     "iconUrl": "https://hnh-labs.com/assets/apps/pockle.png"
   },
   {
