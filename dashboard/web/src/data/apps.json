@@ -26,6 +26,19 @@
     "playPackage": "com.hnh.vinylwave"
   },
   {
+    "id": "brainypang",
+    "name": "Brainy Pang",
+    "platform": [
+      "android"
+    ],
+    "iconColor": "#FF6FAE",
+    "playPackage": "com.hnh.brainypang",
+    "admobAppIds": [
+      "ca-app-pub-3172089365303130~2896181409"
+    ],
+    "iconUrl": "https://hnh-labs.com/assets/apps/brainypang.png"
+  },
+  {
     "id": "pockle",
     "name": "Pockle",
     "platform": [
