@@ -77,5 +77,18 @@
     "appStoreAppId": "6838185268",
     "iconUrl": "https://hnh-labs.com/assets/apps/vinylwave.png",
     "appStoreBundleId": "com.hnh.vinylwave"
+  },
+  {
+    "id": "brainypang",
+    "name": "Brainy Pang",
+    "platform": [
+      "android"
+    ],
+    "iconColor": "#FF6FAE",
+    "playPackage": "com.hnh.brainypang",
+    "admobAppIds": [
+      "ca-app-pub-3172089365303130~2896181409"
+    ],
+    "iconUrl": "https://hnh-labs.com/assets/apps/brainypang.png"
   }
 ]
