@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ko" data-l="ko" data-title-ko="브레이니팡(Brainy Pang) - 줄의 합을 맞추는 숫자 카드 퍼즐" data-title-en="Brainy Pang - A number card puzzle where every line adds up">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>브레이니팡(Brainy Pang) - 줄의 합을 맞추는 숫자 카드 퍼즐</title>
+<meta name="description" content="숫자 카드를 놓아 가로줄과 세로줄의 합을 맞추는 두뇌 퍼즐. 5개 월드 200 스테이지와 매일 새로 열리는 오늘의 퍼즐.">
+<meta name="theme-color" content="#5EC4FF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="브레이니팡(Brainy Pang) - 줄의 합을 맞추는 숫자 카드 퍼즐">
+<meta property="og:description" content="숫자 카드를 놓아 가로줄과 세로줄의 합을 맞추는 두뇌 퍼즐. 5개 월드 200 스테이지와 매일 새로 열리는 오늘의 퍼즐.">
+<meta property="og:image" content="https://hnh-labs.com/assets/apps/brainypang.png">
+<link rel="icon" href="../assets/apps/brainypang.png">
+<link rel="apple-touch-icon" href="../assets/apps/brainypang.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="app.js"></script>
+<style>
+/* 게임 소개 페이지 전용: 게임 화면의 하늘·카드 색을 그대로 가져온다 */
+.bp{--jua:"Jua","Pretendard Variable",Pretendard,sans-serif;color:#263A78;background:#fff;color-scheme:light}
+.bp h1,.bp h2,.bp h3{font-family:var(--jua);font-weight:400;letter-spacing:-.01em}
+.bp .nav{background:color-mix(in srgb,#fff 82%,transparent);border-bottom-color:#dceefe}
+.bp .nav .home,.bp .nav .r a.l{color:#4E5F99}.bp .nav .brand{color:#263A78}
+.bp .nav .r a.l:hover{background:#EAF7FF;color:#263A78}
+.bp select{color:#263A78;background:#fff;border-color:#cfe6fb}
+.bp footer{background:#fff;border-top-color:#dceefe;color:#4E5F99}.bp footer a{color:#263A78}
+/* 히어로 */
+.hero2{position:relative;overflow:hidden;background:linear-gradient(180deg,#5EC4FF 0%,#8ED8FF 60%,#CDEFFF 100%);padding:56px 0 0}
+.hero2 .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:24px;align-items:end;position:relative;z-index:2}
+.hero2 .copy{padding-bottom:96px;color:#fff}
+.hero2 .eyebrow{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.22);border:1.5px solid rgba(255,255,255,.55);padding:6px 14px;border-radius:999px;font-weight:700;font-size:14px}
+.logo2{font-family:var(--jua);font-size:clamp(60px,8vw,108px);line-height:.95;margin:22px 0 6px;color:#fff;-webkit-text-stroke:3px #263A78;paint-order:stroke fill;text-shadow:0 6px 0 #263A78}
+.logo2 .pang{display:inline-block;background:#FF4F9A;padding:4px 24px 10px;border-radius:20px;transform:rotate(-3deg);box-shadow:0 6px 0 #263A78;border:3px solid #263A78;margin-top:10px;-webkit-text-stroke:0;text-shadow:0 4px 0 rgba(38,58,120,.35)}
+.hero2 h1.tag{font-size:clamp(24px,2.8vw,34px);line-height:1.3;margin:26px 0 10px;color:#fff;text-shadow:0 2px 0 rgba(38,58,120,.35)}
+.hero2 p.lead{color:#fff;font-size:17.5px;max-width:30em;margin:0 0 26px;text-shadow:0 1px 0 rgba(38,58,120,.2)}
+.btn3d{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 24px;border-radius:18px;font-family:var(--jua);font-size:20px;text-decoration:none;color:#263A78;background:#FFCE45;box-shadow:0 5px 0 #263A78;border:2.5px solid #263A78}
+.btn3d.soft{background:#fff}
+.btn3d small{font-family:var(--sans);font-size:13px;font-weight:800;opacity:.65}
+.phones{position:relative;height:clamp(440px,47vw,620px)}
+.phone{position:absolute;width:clamp(170px,17vw,240px);aspect-ratio:1280/2856;border-radius:34px;background:#1E2A55;padding:8px;box-shadow:0 30px 60px -20px rgba(30,42,85,.55)}
+.phone img,.phone video{display:block;width:100%;height:100%;object-fit:cover;border-radius:27px;background:#cfeeff}
+.phones .p1{left:0;bottom:-90px;transform:rotate(-8deg)}
+.phones .p2{left:50%;bottom:-30px;transform:translateX(-50%);z-index:2;width:clamp(200px,20vw,280px)}
+.phones .p3{right:0;bottom:-90px;transform:rotate(8deg)}
+.cloud{position:absolute;background:#fff;border-radius:999px;opacity:.9;z-index:1}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.c1{width:150px;height:42px;top:80px;left:-40px}.c1::before{width:62px;height:62px;left:24px;top:-30px}.c1::after{width:46px;height:46px;left:74px;top:-20px}
+.c2{width:110px;height:32px;top:120px;right:6%}.c2::before{width:48px;height:48px;left:18px;top:-22px}.c2::after{width:36px;height:36px;left:56px;top:-14px}
+.hill{position:relative;height:56px;background:#7ED957;z-index:3;border-radius:50% 50% 0 0/100% 100% 0 0;margin-top:-56px}
+.hill::after{content:"";position:absolute;left:0;right:0;bottom:0;height:20px;background:#5FCB45}
+@media(max-width:860px){.hero2 .wrap{grid-template-columns:1fr}.hero2 .copy{padding-bottom:10px}.phones{height:480px}.phones .p1,.phones .p3{width:150px}.phones .p2{width:200px}}
+/* 공통 섹션 */
+.sec{padding:88px 0}
+.kick{display:inline-block;font-family:var(--jua);font-size:17px;color:#fff;background:var(--c,#FF4F9A);padding:4px 14px 6px;border-radius:12px;transform:rotate(-2deg)}
+.sec h2{font-size:clamp(30px,4vw,48px);margin:16px 0 12px;line-height:1.2}
+.sec p.sub2{color:#4E5F99;font-size:17.5px;max-width:34em;margin:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media(max-width:860px){.split{grid-template-columns:1fr;gap:40px}}
+.sec .phone{position:relative;margin:0 auto;width:min(290px,70vw)}
+/* 플레이 영상 */
+.play{background:#FFF6DA}
+.play .phone{transform:rotate(2deg)}
+.steps2{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
+.steps2 li{display:flex;gap:14px;align-items:center;background:#fff;border:2.5px solid #263A78;border-radius:18px;padding:14px 16px;box-shadow:0 4px 0 #263A78}
+.steps2 b{flex:none;width:36px;height:36px;border-radius:12px;background:#FFCE45;display:grid;place-items:center;font-family:var(--jua);font-size:20px;font-weight:400;border:2px solid #263A78}
+.steps2 span{font-size:16px;color:#263A78;line-height:1.55}
+/* 숫자 카드 (게임 카드 모양) */
+.nc{flex:none;display:inline-grid;place-items:center;width:46px;height:54px;border-radius:14px;font-family:var(--jua);font-size:30px;color:#fff;background:var(--k);box-shadow:inset 0 -6px 0 rgba(0,0,0,.16),0 3px 0 rgba(38,58,120,.25);position:relative;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+.nc i{position:absolute;top:-9px;right:-10px;font-style:normal;font-size:13px;background:#263A78;color:#fff;border-radius:999px;padding:1px 7px 2px;font-family:var(--sans);font-weight:800;text-shadow:none}
+/* 규칙 */
+.rules{background:#EAF7FF}
+.rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+@media(max-width:960px){.rgrid{grid-template-columns:1fr 1fr}}@media(max-width:520px){.rgrid{grid-template-columns:1fr}}
+.rule{background:#fff;border-radius:24px;padding:22px;border:2.5px solid #263A78;box-shadow:0 5px 0 #263A78}
+.rule .demo{display:flex;flex-wrap:nowrap;white-space:nowrap;gap:7px;align-items:center;min-height:76px;font-family:var(--jua);font-size:24px;color:#263A78}
+.rule h3{font-size:22px;margin:10px 0 6px}
+.rule p{margin:0;font-size:15px;color:#4E5F99;line-height:1.6}
+.rule .lv{display:inline-block;font-size:12.5px;font-weight:800;color:#fff;background:#263A78;border-radius:999px;padding:2px 9px;margin-top:12px}
+/* 월드 */
+.wrow{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:40px}
+@media(max-width:960px){.wrow{grid-template-columns:repeat(3,1fr)}}@media(max-width:560px){.wrow{grid-template-columns:1fr 1fr}}
+.world{border-radius:24px;padding:18px 16px 20px;color:#fff;background:var(--w);box-shadow:inset 0 -8px 0 rgba(0,0,0,.12);position:relative;overflow:hidden;min-height:170px}
+.world .no{font-family:var(--jua);font-size:15px;opacity:.85}
+.world h3{font-size:25px;margin:6px 0 4px;line-height:1.2;text-shadow:0 2px 0 rgba(0,0,0,.12)}
+.world .lvs{font-size:14px;font-weight:800;opacity:.92}
+.world .size{position:absolute;right:14px;bottom:10px;font-family:var(--jua);font-size:40px;opacity:.3}
+/* 오늘의 퍼즐 */
+.daily{background:linear-gradient(180deg,#6B5BFF,#8C74FF)}
+.daily h2,.daily p.sub2{color:#fff}
+.daily .phone{transform:rotate(-2deg)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px;color:#fff}
+/* 갤러리 */
+.gallery{background:#FFF0F6}
+.strip{display:flex;gap:18px;overflow-x:auto;padding:36px 6px 24px;scroll-snap-type:x mandatory}
+.strip .phone{flex:none;width:210px;margin:0;scroll-snap-align:center;box-shadow:0 18px 34px -18px rgba(30,42,85,.5)}
+/* 하단 */
+.end{background:#5EC4FF;color:#fff;text-align:center;padding:72px 0 84px}
+.end img{width:120px;height:120px;border-radius:28px;margin:0 auto 18px;box-shadow:0 18px 40px -16px rgba(30,42,85,.6)}
+.end h2{color:#fff;font-size:clamp(32px,4vw,48px);margin:0 0 8px;text-shadow:0 3px 0 rgba(38,58,120,.35)}
+.end p{margin:0 0 26px;font-weight:700}
+.end .row{justify-content:center}
+</style>
+</head>
+<body class="bp">
+<header class="nav"><div class="wrap">
+<a class="home" href="../index.html">HNH Labs</a>
+<a class="brand" href="#top"><img src="../assets/apps/brainypang.png" alt="" width="28" height="28"><span>Brainy Pang</span></a>
+<div class="r">
+<a class="l" href="#rules"><span class="L" lang="ko">규칙</span><span class="L" lang="en">Rules</span></a>
+<a class="l" href="#daily"><span class="L" lang="ko">오늘의 퍼즐</span><span class="L" lang="en">Daily</span></a>
+<a class="l" href="support.html"><span class="L" lang="ko">고객지원</span><span class="L" lang="en">Support</span></a>
+<select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option></select>
+</div></div></header>
+
+<main id="top">
+<section class="hero2">
+<i class="cloud c1"></i><i class="cloud c2"></i>
+<div class="wrap">
+<div class="copy">
+<span class="eyebrow">🎮 <span class="L" lang="ko">숫자 카드 퍼즐 · Android 출시 예정</span><span class="L" lang="en">Number card puzzle · Coming to Android</span></span>
+<div class="logo2" aria-hidden="true">Brainy<br><span class="pang">PANG!</span></div>
+<h1 class="tag"><span class="L" lang="ko">카드를 놓고, 줄의 합을 맞추면 팡!</span><span class="L" lang="en">Place the cards. Make every line add up. Pang!</span></h1>
+<p class="lead"><span class="L" lang="ko">말랑한 모찌와 함께 5개 월드 200 스테이지를 지나고, 매일 열리는 오늘의 퍼즐로 시간 랭킹에 도전해 보세요.</span><span class="L" lang="en">Travel 5 worlds and 200 stages with Mochi, and race the clock on a new daily puzzle every day.</span></p>
+<div class="row">
+<span class="btn3d">▶ Google Play <small><span class="L" lang="ko">곧 출시</span><span class="L" lang="en">soon</span></small></span>
+<a class="btn3d soft" href="#play"><span class="L" lang="ko">플레이 보기</span><span class="L" lang="en">Watch it play</span></a>
+</div>
+</div>
+<div class="phones">
+<div class="phone p1"><img data-shot="title" alt=""></div>
+<div class="phone p2"><img data-shot="game" alt=""></div>
+<div class="phone p3"><img data-shot="map" alt=""></div>
+</div>
+</div>
+</section>
+<div class="hill" aria-hidden="true"></div>
+
+<section class="sec play" id="play"><div class="wrap split">
+<div>
+<span class="kick" style="--c:#FF9A3C">How to play</span>
+<h2><span class="L" lang="ko">규칙은 딱 하나</span><span class="L" lang="en">Just one rule</span></h2>
+<p class="sub2"><span class="L" lang="ko">아래 덱의 카드를 모두 보드에 놓아, 가로줄과 세로줄의 합이 끝에 적힌 숫자와 같아지면 클리어!</span><span class="L" lang="en">Put every card from the deck on the board. When each row and column matches the number at its end, you clear the stage!</span></p>
+<ol class="steps2">
+<li><b>1</b><span><span class="L" lang="ko">카드를 탭하거나 끌어서 빈칸에 놓아요.</span><span class="L" lang="en">Tap or drag a card onto an empty cell.</span></span></li>
+<li><b>2</b><span><span class="L" lang="ko">줄마다 얼마나 남았는지 알려 줘요. 길게 누르면 카드가 돌아와요.</span><span class="L" lang="en">Each line shows what's left. Long-press a card to send it back.</span></span></li>
+<li><b>3</b><span><span class="L" lang="ko">적게 움직일수록 별 3개! 막히면 힌트와 오답 빼기가 있어요.</span><span class="L" lang="en">Fewer moves earn 3 stars. Stuck? Use a hint or a fix.</span></span></li>
+</ol>
+</div>
+<div class="phone"><video data-video="play" autoplay muted loop playsinline preload="metadata"></video></div>
+</div></section>
+
+<section class="sec rules" id="rules"><div class="wrap">
+<span class="kick" style="--c:#3B9BFF">New rules</span>
+<h2><span class="L" lang="ko">익숙해질 즈음, 새 규칙이 하나씩</span><span class="L" lang="en">Just as you get comfy, a new rule</span></h2>
+<p class="sub2"><span class="L" lang="ko">덧셈으로 시작해서, 스테이지가 올라갈수록 생각할 거리가 늘어나요.</span><span class="L" lang="en">It starts with addition, and there's more to think about as you climb.</span></p>
+<div class="rgrid">
+<div class="rule"><div class="demo"><span class="nc" style="--k:#FFC21F">3<i>×2</i></span> → 6</div><h3><span class="L" lang="ko">×2 칸</span><span class="L" lang="en">×2 cell</span></h3><p><span class="L" lang="ko">노란 칸에 놓은 카드는 두 배로 더해져요.</span><span class="L" lang="en">A card on the yellow cell counts double.</span></p><span class="lv">Lv.7~</span></div>
+<div class="rule"><div class="demo"><span class="nc" style="--k:#3B9BFF">3<i>−</i></span> → −3</div><h3><span class="L" lang="ko">− 칸</span><span class="L" lang="en">− cell</span></h3><p><span class="L" lang="ko">파란 칸에 놓은 카드는 줄 합계에서 빠져요.</span><span class="L" lang="en">A card on the blue cell is subtracted from the line.</span></p><span class="lv">Lv.46~</span></div>
+<div class="rule"><div class="demo"><span class="nc" style="--k:#FF66C8">3</span>×<span class="nc" style="--k:#8C74FF">4</span> → 12</div><h3><span class="L" lang="ko">곱셈 연결</span><span class="L" lang="en">Multiply link</span></h3><p><span class="L" lang="ko">분홍 ×로 이어진 두 칸은 그 줄에서 곱해요.</span><span class="L" lang="en">Two cells joined by a pink × are multiplied in that line.</span></p><span class="lv">Lv.66~</span></div>
+<div class="rule"><div class="demo"><span class="nc" style="--k:#22C7AE">7</span>−<span class="nc" style="--k:#5FCB45">3</span> → 4</div><h3><span class="L" lang="ko">뺄셈 연결</span><span class="L" lang="en">Subtract link</span></h3><p><span class="L" lang="ko">민트 −로 이어진 두 칸은 그 줄에서 빼요.</span><span class="L" lang="en">Two cells joined by a mint − are subtracted in that line.</span></p><span class="lv">Lv.121~</span></div>
+</div>
+</div></section>
+
+<section class="sec worlds"><div class="wrap">
+<span class="kick" style="--c:#5FCB45">5 Worlds · 200 Stages</span>
+<h2><span class="L" lang="ko">보드가 커질수록 깊어지는 퍼즐</span><span class="L" lang="en">Bigger boards, deeper puzzles</span></h2>
+<p class="sub2"><span class="L" lang="ko">3×3에서 시작해 5×5 도전 스테이지까지. 후반엔 남은 숫자 대신 화살표, 마지막엔 ✓만 보여요.</span><span class="L" lang="en">From 3×3 up to 5×5 challenge stages. Later the totals turn into arrows, and finally only a ✓.</span></p>
+<div class="wrow">
+<div class="world" style="--w:#FF6F9C"><div class="no">WORLD 1</div><h3><span class="L" lang="ko">딸기 마을</span><span class="L" lang="en">Strawberry Town</span></h3><div class="lvs">Lv.1–40</div><div class="size">3×3</div></div>
+<div class="world" style="--w:#2EC4A0"><div class="no">WORLD 2</div><h3><span class="L" lang="ko">민트 숲</span><span class="L" lang="en">Mint Forest</span></h3><div class="lvs">Lv.41–80</div><div class="size">4×4</div></div>
+<div class="world" style="--w:#4FB3F6"><div class="no">WORLD 3</div><h3><span class="L" lang="ko">구름 다리</span><span class="L" lang="en">Cloud Bridge</span></h3><div class="lvs">Lv.81–120</div><div class="size">4×5</div></div>
+<div class="world" style="--w:#6B5BFF"><div class="no">WORLD 4</div><h3><span class="L" lang="ko">별사탕 은하</span><span class="L" lang="en">Candy Galaxy</span></h3><div class="lvs">Lv.121–160</div><div class="size">5×5</div></div>
+<div class="world" style="--w:linear-gradient(135deg,#FF5C7A,#FF9A3C 35%,#FFC21F 55%,#5FCB45 75%,#3B9BFF)"><div class="no">WORLD 5</div><h3><span class="L" lang="ko">무지개 성</span><span class="L" lang="en">Rainbow Castle</span></h3><div class="lvs">Lv.161–200</div><div class="size">5×5</div></div>
+</div>
+</div></section>
+
+<section class="sec daily" id="daily"><div class="wrap split">
+<div class="phone"><img data-shot="daily" alt="" loading="lazy"></div>
+<div>
+<span class="kick" style="--c:#FFCE45;color:#263A78">Daily puzzle</span>
+<h2><span class="L" lang="ko">매일 새 퍼즐, 오늘의 랭킹</span><span class="L" lang="en">A new puzzle every day</span></h2>
+<p class="sub2"><span class="L" lang="ko">하루에 하나 열리는 오늘의 퍼즐. 힌트 없이 푼 첫 판의 시간이 기록이 되고, Google Play 게임즈 랭킹에서 전 세계 플레이어와 겨뤄요.</span><span class="L" lang="en">One puzzle a day. Your first, no-help run sets your time, and you compete with players worldwide on Google Play Games.</span></p>
+<div class="chips">
+<span class="chip">⏱ <span class="L" lang="ko">시간 랭킹</span><span class="L" lang="en">Time ranking</span></span>
+<span class="chip">🔥 <span class="L" lang="ko">연속 기록</span><span class="L" lang="en">Streaks</span></span>
+<span class="chip">🏆 <span class="L" lang="ko">총점 랭킹</span><span class="L" lang="en">Total score board</span></span>
+<span class="chip">☁️ <span class="L" lang="ko">기록 백업</span><span class="L" lang="en">Cloud save</span></span>
+</div>
+</div>
+</div></section>
+
+<section class="sec gallery"><div class="wrap">
+<span class="kick" style="--c:#FF4F9A">Screenshots</span>
+<h2><span class="L" lang="ko">게임 화면</span><span class="L" lang="en">In the game</span></h2>
+<div class="strip">
+<div class="phone"><img data-shot="title" alt="" loading="lazy"></div>
+<div class="phone"><img data-shot="map" alt="" loading="lazy"></div>
+<div class="phone"><img data-shot="game" alt="" loading="lazy"></div>
+<div class="phone"><img data-shot="clear" alt="" loading="lazy"></div>
+<div class="phone"><img data-shot="5x5" alt="" loading="lazy"></div>
+<div class="phone"><img data-shot="daily" alt="" loading="lazy"></div>
+</div>
+</div></section>
+
+<section class="end"><div class="wrap">
+<img src="../assets/apps/brainypang.png" alt="Brainy Pang" width="120" height="120">
+<h2><span class="L" lang="ko">곧 만나요!</span><span class="L" lang="en">See you soon!</span></h2>
+<p><span class="L" lang="ko">무료 · 결제 없음 · 15개 언어 지원</span><span class="L" lang="en">Free · No purchases · 15 languages</span></p>
+<div class="row"><span class="btn3d">▶ Google Play <small><span class="L" lang="ko">곧 출시</span><span class="L" lang="en">soon</span></small></span></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div>© 2026 HNH Labs · <a href="mailto:support@hnh-labs.com">support@hnh-labs.com</a></div>
+<nav>
+<a href="privacy.html"><span class="L" lang="ko">개인정보처리방침</span><span class="L" lang="en">Privacy Policy</span></a>
+<a href="terms.html"><span class="L" lang="ko">이용약관</span><span class="L" lang="en">Terms of Use</span></a>
+<a href="support.html"><span class="L" lang="ko">고객지원</span><span class="L" lang="en">Support</span></a>
+<a href="../index.html">HNH Labs</a>
+</nav></div></footer>
+<script>
+// 게임 화면은 언어별로 따로 찍어 둔다: shots/ko_game.png, shots/en_game.png …
+(function(){var r=document.documentElement;
+function load(){var l=r.dataset.l==='ko'?'ko':'en';
+document.querySelectorAll('[data-shot]').forEach(function(i){var s='shots/'+l+'_'+i.dataset.shot+'.png';if(i.getAttribute('src')!==s)i.src=s});
+document.querySelectorAll('[data-video]').forEach(function(v){var s='shots/'+v.dataset.video+'.mp4';if(v.getAttribute('src')!==s){v.poster='shots/'+l+'_game.png';v.src=s}})}
+load();new MutationObserver(load).observe(r,{attributes:true,attributeFilter:['data-l']})})();
+</script>
+</body></html>
