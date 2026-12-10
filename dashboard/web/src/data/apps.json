@@ -29,14 +29,17 @@
     "id": "brainypang",
     "name": "Brainy Pang",
     "platform": [
-      "android"
+      "android",
+      "ios"
     ],
     "iconColor": "#FF6FAE",
     "playPackage": "com.hnh.brainypang",
     "admobAppIds": [
-      "ca-app-pub-3172089365303130~2896181409"
+      "ca-app-pub-3172089365303130~2896181409",
+      "ca-app-pub-3172089365303130~1202810453"
     ],
-    "iconUrl": "https://hnh-labs.com/assets/apps/brainypang.png"
+    "iconUrl": "https://hnh-labs.com/assets/apps/brainypang.png",
+    "appStoreBundleId": "com.hnh.brainypang"
   },
   {
     "id": "pockle",
