@@ -52,7 +52,11 @@
     "playPackage": "com.hnh.pockle",
     "appStoreBundleId": "com.hnh.pockle",
     "appStoreAppId": "6839487083",
-    "iconUrl": "https://hnh-labs.com/assets/apps/pockle.png"
+    "iconUrl": "https://hnh-labs.com/assets/apps/pockle.png",
+    "admobAppIds": [
+      "ca-app-pub-3172089365303130~1084053665",
+      "ca-app-pub-3172089365303130~7206608884"
+    ]
   },
   {
     "id": "defectchecker",
