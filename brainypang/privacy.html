@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-l="ko" data-title-ko="브레이니팡(Brainy Pang) 개인정보처리방침" data-title-en="Brainy Pang Privacy Policy">
+<html lang="ko" data-l="ko" data-title-ko="브레이니팡(Brainy Pang) 개인정보처리방침" data-title-en="Brainy Pang Privacy Policy" data-title-ja="Brainy Pang プライバシーポリシー" data-title-zh-TW="Brainy Pang 隱私權政策">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -19,117 +19,240 @@
 <body>
 <header class="nav"><div class="wrap">
 <a class="home" href="../index.html">HNH Labs</a>
-<a class="brand" href="index.html"><img src="../assets/apps/brainypang.png" alt="" width="28" height="28"><span>Brainy Pang</span></a>
+<a class="brand" href="index.html" data-keep-lang><img src="../assets/apps/brainypang.png" alt="" width="28" height="28"><span>Brainy Pang</span></a>
 <div class="r">
-<a class="l" href="index.html#features"><span class="L" lang="ko">게임 소개</span><span class="L" lang="en">The game</span></a>
-<a class="l" href="support.html"><span class="L" lang="ko">고객지원</span><span class="L" lang="en">Support</span></a>
-<select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option></select>
+<a class="l" href="index.html#rules" data-keep-lang><span class="L" lang="ko">게임 소개</span><span class="L" lang="en">The game</span><span class="L" lang="ja">ゲーム紹介</span><span class="L" lang="zh-TW">遊戲介紹</span></a>
+<a class="l" href="support.html" data-keep-lang><span class="L" lang="ko">고객지원</span><span class="L" lang="en">Support</span><span class="L" lang="ja">サポート</span><span class="L" lang="zh-TW">客戶支援</span></a>
+<select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh-TW">繁體中文</option></select>
 </div></div></header>
-<main class="doc"><div class="L" lang="ko"><h1>브레이니팡(Brainy Pang) 개인정보처리방침</h1>
-<p class="sub">시행일: 2026년 12월 9일 · 개발·운영: HNH Labs(에이치앤에이치랩스)</p>
-<p>브레이니팡(이하 “게임”)은 숫자 카드를 보드에 놓아 가로줄과 세로줄의 합을 맞추는 퍼즐 게임입니다. 게임에는 회원 가입과 자체 서버가 없으며, 진행 기록은 이용자의 기기에 저장됩니다. 이 방침은 게임이 어떤 정보를 다루고, 어떤 외부 서비스로 보내는지 설명합니다.</p>
-<div class="note"><p><strong>요약</strong> 게임은 무료이며 광고(Google AdMob)로 운영합니다. 광고를 보여 주려고 광고 식별자 등 기기 정보가 Google에 전달됩니다. 게임 개선을 위해 오류 정보와 플레이 통계를 Google Firebase로 보냅니다. Google Play 게임즈에 로그인하면 점수가 랭킹에 올라가고 진행 기록이 저장된 게임으로 백업됩니다. 이름·이메일·전화번호·위치·연락처는 개발자가 수집하지 않습니다.</p></div>
+<main class="doc">
+<div class="L" lang="ko">
+<h1>브레이니팡(Brainy Pang) 개인정보처리방침</h1>
+<p class="sub">시행일: 2026년 12월 10일 · 개발·운영: HNH Labs(에이치앤에이치랩스)</p>
+<p>브레이니팡(이하 “게임”)은 숫자 카드를 보드에 놓아 가로줄과 세로줄의 합을 맞추는 퍼즐 게임입니다. 게임에는 회원 가입이 없고, 이름·이메일·전화번호를 묻지 않습니다. 이 방침은 게임이 어떤 정보를 다루고, 어떤 외부 서비스로 보내는지 설명합니다.</p>
+<div class="note"><p><strong>요약</strong> 게임은 무료이며 광고(Google AdMob, Unity Ads 미디에이션 포함)로 운영합니다. 광고를 위해 광고 식별자 등 기기 정보가 Google과 Unity에 전달되며, 필요한 지역에서는 먼저 동의를 받습니다. 랭킹은 자동으로 만든 닉네임과 점수만 Google Firebase에 저장하고, 진행 기록은 Google Play 게임즈 저장 공간에 백업합니다. 설정의 <strong>진행 초기화</strong>로 기기·클라우드 저장·랭킹 기록을 한 번에 지울 수 있습니다.</p></div>
 
-<h2>1. 기기 안에 저장되는 정보</h2>
-<p>아래 정보는 게임이 동작하려고 이용자의 기기에 저장합니다. Play 게임즈 저장(3항)을 제외하면 기기 밖으로 보내지 않습니다.</p>
-<ul><li>스테이지별 클리어 여부, 별 개수, 최고 점수, 힌트·오답 빼기 사용 기록</li><li>오늘의 퍼즐 완료 기록과 연속 일수, 본 튜토리얼</li><li>배경음악·효과음 설정과 언어 설정</li></ul>
+<h2>1. 기기에 저장되는 정보</h2>
+<ul><li>스테이지별 클리어 여부, 별 개수, 최고 점수, 힌트·오답 빼기 사용 기록</li><li>오늘의 퍼즐 기록과 연속 일수, 본 튜토리얼, 닉네임</li><li>배경음악·효과음·언어 설정</li></ul>
+<p>이 정보는 기기 안에 저장되며, 아래 3·4항에서 설명한 백업과 랭킹에 필요한 부분만 전송됩니다. 기기 백업(Android 자동 백업)에는 포함하지 않습니다.</p>
 
-<h2>2. 광고 (Google AdMob)</h2>
-<p>게임은 스테이지 사이의 전면 광고와, 이용자가 힌트·오답 빼기를 받으려고 직접 고르는 보상형 광고를 보여 줍니다. 광고를 보여 주고 광고 성과를 측정하려고 Google AdMob SDK가 아래 정보를 Google로 보냅니다.</p>
-<ul><li>광고 식별자(Android 광고 ID, iOS에서는 이용자가 허용한 경우의 IDFA)</li><li>IP 주소, 기기 모델·OS 버전·언어 등 기기 정보</li><li>광고 노출·클릭 등 광고와의 상호작용</li></ul>
-<p>Google은 이 정보로 맞춤형 광고를 보여 줄 수 있습니다. Android에서는 <strong>설정 &gt; 개인정보 보호 &gt; 광고</strong>(기기마다 메뉴 이름이 다를 수 있음)에서 광고 ID를 재설정하거나 삭제할 수 있고, iOS에서는 <strong>설정 &gt; 개인정보 보호 및 보안 &gt; 추적</strong>에서 추적을 거부할 수 있습니다. 자세한 내용은 <a href="https://policies.google.com/technologies/ads">Google 광고 정책</a>을 참고해 주세요.</p>
+<h2>2. 광고 (Google AdMob, Unity Ads)</h2>
+<p>게임은 Lv.10 이후 스테이지 사이에 전면 광고를 보여 주고, 이용자가 힌트·오답 빼기를 받으려고 직접 고르는 보상형 광고를 보여 줍니다. 광고는 Google AdMob이 제공하며, AdMob 미디에이션을 통해 Unity Ads의 광고가 나올 수도 있습니다. 광고를 보여 주고 성과를 측정하려고 각 SDK가 아래 정보를 Google 또는 Unity로 보냅니다.</p>
+<ul><li>광고 식별자(Android 광고 ID)</li><li>IP 주소, 기기 모델·OS 버전·언어 등 기기 정보</li><li>광고 노출·클릭 등 광고와의 상호작용</li></ul>
+<p><strong>동의:</strong> 유럽경제지역(EEA)·영국·스위스 등 법이 요구하는 지역에서는 Google의 동의 관리 도구(UMP)로 광고 전에 먼저 동의를 묻고, 동의한 범위 안에서만 맞춤형 광고를 보여 줍니다. 해당 지역에서는 설정 &gt; <strong>개인정보 옵션</strong>에서 언제든 선택을 바꿀 수 있습니다.</p>
+<p>Android에서는 <strong>설정 &gt; 개인정보 보호 &gt; 광고</strong>(기기마다 메뉴 이름이 다를 수 있음)에서 광고 ID를 재설정하거나 삭제할 수 있습니다. 자세한 내용은 <a href="https://policies.google.com/technologies/ads">Google 광고 정책</a>과 <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity 개인정보 보호정책</a>을 참고해 주세요.</p>
 
-<h2>3. Google Play 게임즈 (랭킹·저장된 게임)</h2>
-<p>Android에서 이용자가 Google Play 게임즈에 로그인한 경우에만 아래 기능이 동작합니다. 로그인하지 않아도 게임은 모두 즐길 수 있습니다.</p>
-<ul><li><strong>리더보드(랭킹):</strong> 총점(최고 스테이지·별 개수 표시 포함)과 오늘의 퍼즐 완료 시간을 Google Play 게임즈 리더보드에 올립니다. 랭킹에는 이용자의 Play 게임즈 닉네임·프로필 이미지가 함께 표시되며, 공개 범위는 Play 게임즈 프로필 설정을 따릅니다.</li><li><strong>저장된 게임:</strong> 1항의 진행 기록(소리 설정 제외)을 이용자의 Play 게임즈 저장 공간에 백업해, 다시 설치하거나 기기를 바꿔도 이어서 할 수 있게 합니다.</li></ul>
-<p>이 정보는 Google이 <a href="https://policies.google.com/privacy">Google 개인정보처리방침</a>에 따라 보관합니다. 개발자는 Play 게임즈 계정의 이메일이나 실명을 받지 않습니다. iOS 버전의 랭킹·저장 기능은 출시 시 이 방침에 추가합니다.</p>
+<h2>3. 랭킹 (Google Firebase)</h2>
+<p>게임의 랭킹(전체·주간 스테이지 랭킹, 오늘의 퍼즐 시간 랭킹)은 Google Firebase(Cloud Firestore)에 저장됩니다.</p>
+<ul><li><strong>식별자:</strong> 랭킹을 처음 열거나 기록을 올릴 때 Firebase 인증이 이름 없는 익명 계정을 만듭니다. Google Play 게임즈에 로그인되어 있으면 이 계정을 Play 게임즈 계정과 연결해, 다시 설치해도 같은 랭킹 기록을 이어 갑니다. 개발자는 Play 게임즈 계정의 이름이나 이메일을 받지 않습니다.</li><li><strong>저장 항목:</strong> 자동으로 만든 닉네임, 총점·최고 스테이지·별 개수, 주간 오늘의 퍼즐 점수, 그날 처음 푼 오늘의 퍼즐 시간, 갱신 시각. 국가·기기 식별자·실명은 저장하지 않습니다.</li><li><strong>닉네임:</strong> “용감한 토끼 #0421”처럼 정해진 단어 목록에서 고른 형용사·명사와 네 자리 번호로만 만들어지며, 자유롭게 글자를 입력할 수 없습니다. 설정에서 단어를 바꿀 수 있습니다.</li><li><strong>공개 범위:</strong> 게임을 하는 다른 이용자에게 닉네임과 점수·스테이지·별·시간이 보입니다.</li><li><strong>보안:</strong> Firebase App Check(Google Play Integrity)로 정식 게임 앱에서 온 요청만 받습니다. 이때 기기와 앱의 무결성 정보가 Google에서 확인됩니다.</li></ul>
 
-<h2>4. 오류·플레이 통계 (Google Firebase)</h2>
-<p>게임을 고치고 난이도를 다듬으려고 Google Firebase Analytics와 Crashlytics를 사용합니다.</p>
-<ul><li><strong>Firebase Analytics:</strong> 앱 설치별 식별자, 기기 모델·OS 버전·언어·대략적인 국가, 그리고 스테이지 시작·클리어·중단, 점수·별·걸린 시간·이동 횟수, 힌트·오답 빼기 사용, 광고 시청 여부, 오늘의 퍼즐 기록 같은 게임 이벤트. 광고 ID를 사용할 수 있는 기기에서는 광고 ID가 함께 수집될 수 있습니다.</li><li><strong>Firebase Crashlytics:</strong> 게임이 멈추거나 오류가 났을 때의 오류 기록, 기기 상태(모델, OS 버전, 메모리 등), 설치별 식별자, 당시 플레이 중이던 스테이지 번호.</li></ul>
-<p>이 정보로 이용자 개인을 식별하지 않으며, 게임 개선 외의 목적으로 쓰지 않습니다.</p>
+<h2>4. Google Play 게임즈 (로그인·저장된 게임)</h2>
+<p>Google Play 게임즈에 자동 로그인되면 1항의 진행 기록(소리 설정 제외)을 이용자의 Play 게임즈 저장 공간에 백업해, 다시 설치하거나 기기를 바꿔도 이어서 할 수 있게 합니다. 이 데이터는 Google이 <a href="https://policies.google.com/privacy">Google 개인정보처리방침</a>에 따라 보관합니다. 로그인하지 않아도 게임은 모두 즐길 수 있습니다.</p>
 
-<h2>5. 접근 권한</h2>
-<p>게임은 인터넷(광고·랭킹·통계)과 진동(효과) 권한만 사용합니다. 위치, 카메라, 마이크, 연락처, 사진 권한은 요청하지 않습니다.</p>
+<h2>5. 오류·플레이 통계 (Google Firebase)</h2>
+<ul><li><strong>Firebase Analytics:</strong> 앱 설치별 식별자, 기기 모델·OS 버전·언어·대략적인 국가, 그리고 스테이지 시작·클리어·중단, 점수·별·걸린 시간·이동 횟수, 힌트·오답 빼기 사용, 광고 시청, 오늘의 퍼즐 기록 같은 게임 이벤트. 광고 ID를 쓸 수 있는 기기에서는 광고 ID가 함께 수집될 수 있습니다.</li><li><strong>Firebase Crashlytics:</strong> 게임이 멈추거나 오류가 났을 때의 오류 기록, 기기 상태, 설치별 식별자, 당시 플레이 중이던 스테이지 번호.</li><li><strong>Firebase Remote Config:</strong> 앱 설정값(광고 설정 등)을 내려받으며, 이때 설치별 식별자가 쓰입니다.</li></ul>
+<p>이 정보로 이용자 개인을 식별하지 않으며, 게임 운영과 개선 외의 목적으로 쓰지 않습니다.</p>
 
-<h2>6. 보관과 삭제</h2>
-<ul><li>기기에 저장된 기록은 게임을 삭제하거나 앱 데이터를 지우면 함께 삭제됩니다.</li><li>랭킹 점수와 저장된 게임은 Google 계정의 Play 게임즈 설정에서 삭제할 수 있습니다(Play 게임즈 계정 및 데이터 삭제).</li><li>Crashlytics 오류 기록은 Google 정책에 따라 최대 90일간 보관됩니다. Analytics 데이터는 Firebase 설정에 정한 기간 동안 보관된 뒤 삭제됩니다.</li><li>이미 전송된 통계의 삭제를 원하시면 아래 문의처로 요청해 주세요.</li></ul>
+<h2>6. 리뷰 요청</h2>
+<p>일정 스테이지를 별 3개로 클리어하면 Google Play 인앱 리뷰 창이 최대 3번 나타날 수 있습니다. 리뷰 작성 여부와 내용은 Google Play가 처리하며 개발자에게 전달되지 않습니다.</p>
 
-<h2>7. 제3자 제공·국외 이전</h2>
-<p>개발자는 이용자의 정보를 판매하지 않습니다. 2~4항의 정보는 아래와 같이 국외로 이전되어 처리됩니다.</p>
-<ul><li>이전받는 자: Google LLC (AdMob, Firebase, Google Play 게임즈) · <a href="https://policies.google.com/privacy">policies.google.com/privacy</a> · <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a></li><li>이전 국가: 미국 등 Google 데이터센터 소재 국가</li><li>이전 일시 및 방법: 게임을 이용할 때 수시로, 네트워크를 통해 암호화하여 전송</li><li>이전 목적: 광고 제공·측정, 랭킹·저장된 게임, 오류 분석과 이용 통계</li><li>보유 기간: 6항과 같음</li></ul>
-<p>국외 이전을 원하지 않으면 게임을 삭제하고 아래 문의처로 이미 보낸 데이터의 삭제를 요청하세요.</p>
+<h2>7. 접근 권한</h2>
+<p>게임은 인터넷과 진동 권한, 그리고 광고 SDK가 사용하는 광고 ID 권한만 사용합니다. 위치, 카메라, 마이크, 연락처, 사진 권한은 요청하지 않습니다.</p>
 
-<h2>8. 아동의 개인정보</h2>
-<p>게임은 만 14세 미만 아동을 주된 대상으로 하지 않으며, 아동의 정보를 알면서 따로 수집하지 않습니다. 보호자께서 아동의 정보가 전송되었다고 생각하시면 아래로 연락해 주세요.</p>
+<h2>8. 보관과 삭제</h2>
+<ul><li><strong>진행 초기화:</strong> 설정 &gt; 진행 초기화를 누르면 기기의 진행 기록, Play 게임즈 저장된 게임, 그리고 이용자가 랭킹에 올린 모든 기록(지난 주·지난 날 기록 포함)이 삭제됩니다. 오프라인이면 연결될 때 삭제를 마칩니다.</li><li>랭킹 기록은 이용자가 진행 초기화로 지울 때까지 보관됩니다.</li><li>게임을 삭제하면 기기의 기록은 지워지지만, 랭킹 기록과 Play 게임즈 저장 데이터는 남습니다. 삭제를 원하시면 게임을 지우기 전에 진행 초기화를 하거나 아래 문의처로 요청해 주세요. Play 게임즈 데이터는 Google 계정의 Play 게임즈 설정에서도 지울 수 있습니다.</li><li>Crashlytics 오류 기록은 최대 90일 보관되며, Analytics 데이터는 Firebase 설정에 정한 기간이 지나면 삭제됩니다.</li></ul>
 
-<h2>9. 유료 결제</h2>
+<h2>9. 제3자 제공·국외 이전</h2>
+<p>개발자는 이용자의 정보를 판매하지 않습니다. 2~6항의 정보는 아래와 같이 국외로 이전되어 처리됩니다.</p>
+<ul><li>이전받는 자: Google LLC (AdMob, Firebase, Google Play 게임즈) · <a href="https://policies.google.com/privacy">policies.google.com/privacy</a> / Unity Technologies (Unity Ads) · <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">unity.com/legal</a></li><li>이전 국가: 미국 등 각 회사의 데이터센터 소재 국가</li><li>이전 일시 및 방법: 게임을 이용할 때 수시로, 네트워크를 통해 암호화하여 전송</li><li>이전 목적: 광고 제공·측정, 랭킹, 진행 기록 백업, 오류 분석과 이용 통계</li><li>보유 기간: 8항과 같음</li></ul>
+
+<h2>10. 아동의 개인정보</h2>
+<p>게임은 만 13세 이상을 대상으로 하며, 아동을 대상으로 하지 않습니다. 아동의 정보를 알면서 따로 수집하지 않으며, 보호자께서 아동의 정보가 전송되었다고 생각하시면 아래로 연락해 주세요.</p>
+
+<h2>11. 유료 결제</h2>
 <p>게임에는 인앱 결제가 없습니다.</p>
 
-<h2>10. 방침의 변경</h2>
+<h2>12. 방침의 변경</h2>
 <p>방침이 바뀌면 이 페이지에 시행일과 함께 게시합니다. 수집 항목이 늘어나는 변경은 적용 전에 먼저 알립니다.</p>
 
-<h2>11. 문의</h2>
+<h2>13. 문의</h2>
 <p>개인정보 보호책임자: HNH Labs · <a href="mailto:support@hnh-labs.com">support@hnh-labs.com</a></p>
 
 <h2>변경 이력</h2>
-<ul><li>2026-12-09: 최초 게시</li></ul></div>
-
-<div class="L" lang="en"><h1>Brainy Pang Privacy Policy</h1>
-<p class="sub">Effective date: December 9, 2026 · Developed and operated by HNH Labs</p>
-<p>Brainy Pang (“the game”) is a puzzle game where you place number cards on a board so every row and column adds up to its target. The game has no accounts and no servers of its own, and your progress is stored on your device. This policy explains what information the game handles and which outside services it is sent to.</p>
-<div class="note"><p><strong>In short:</strong> the game is free and supported by ads (Google AdMob). To show ads, device information including the advertising ID is sent to Google. To improve the game, crash information and gameplay statistics are sent to Google Firebase. If you sign in to Google Play Games, your scores go on the leaderboards and your progress is backed up as a saved game. The developer does not collect your name, email, phone number, location or contacts.</p></div>
+<ul><li>2026-12-10: 랭킹을 Firebase로 옮김(익명 인증·자동 닉네임·App Check), Unity Ads 미디에이션·광고 동의(UMP)·Remote Config·인앱 리뷰·진행 초기화 내용 추가, 일본어·번체 중국어 추가</li><li>2026-12-09: 최초 게시</li></ul>
+</div>
+<div class="L" lang="en">
+<h1>Brainy Pang Privacy Policy</h1>
+<p class="sub">Effective date: December 10, 2026 · Developed and operated by HNH Labs</p>
+<p>Brainy Pang (“the game”) is a puzzle game where you place number cards so every row and column adds up to its target. The game has no sign-up and never asks for your name, email or phone number. This policy explains what information the game handles and which outside services it is sent to.</p>
+<div class="note"><p><strong>In short:</strong> the game is free and supported by ads (Google AdMob, including Unity Ads through mediation). For ads, device information including the advertising ID is sent to Google and Unity, and where the law requires it we ask for your consent first. Rankings store only an automatically generated nickname and your scores in Google Firebase, and your progress is backed up to Google Play Games. <strong>Reset progress</strong> in Settings deletes your device data, cloud save and ranking entries in one step.</p></div>
 
 <h2>1. Information stored on your device</h2>
-<p>The following is stored on your device so the game can work. Except for the Play Games saved game (section 3), it does not leave your device.</p>
-<ul><li>Stages cleared, stars, best scores, and hint and fix usage per stage</li><li>Daily puzzle results and streak, and tutorials you have seen</li><li>Music, sound effect and language settings</li></ul>
+<ul><li>Stages cleared, stars, best scores, and hint and fix usage per stage</li><li>Daily puzzle results and streak, tutorials seen, and your nickname</li><li>Music, sound effect and language settings</li></ul>
+<p>This stays on your device. Only the parts needed for the backup and rankings described in sections 3 and 4 are sent. It is not included in Android device backups.</p>
 
-<h2>2. Advertising (Google AdMob)</h2>
-<p>The game shows interstitial ads between stages, and rewarded ads that you choose to watch to get a hint or a fix. To serve and measure ads, the Google AdMob SDK sends the following to Google:</p>
-<ul><li>Advertising ID (the Android advertising ID, or the IDFA on iOS if you allow it)</li><li>IP address and device information such as model, OS version and language</li><li>Interactions with ads, such as impressions and taps</li></ul>
-<p>Google may use this to show personalized ads. On Android you can reset or delete your advertising ID under <strong>Settings &gt; Privacy &gt; Ads</strong> (menu names vary by device). On iOS you can decline tracking under <strong>Settings &gt; Privacy &amp; Security &gt; Tracking</strong>. See <a href="https://policies.google.com/technologies/ads">how Google uses information from ads</a>.</p>
+<h2>2. Advertising (Google AdMob, Unity Ads)</h2>
+<p>From Lv.10 the game shows interstitial ads between stages, and rewarded ads that you choose to watch to get a hint or a fix. Ads are served by Google AdMob, and through AdMob mediation some ads may come from Unity Ads. To serve and measure ads, each SDK sends the following to Google or Unity:</p>
+<ul><li>Advertising ID (the Android advertising ID)</li><li>IP address and device information such as model, OS version and language</li><li>Interactions with ads, such as impressions and taps</li></ul>
+<p><strong>Consent:</strong> in regions where the law requires it, such as the EEA, the UK and Switzerland, the game asks for your consent through Google’s consent tool (UMP) before any ad, and shows personalized ads only as far as you agree. In those regions you can change your choice at any time in Settings &gt; <strong>Privacy options</strong>.</p>
+<p>On Android you can reset or delete your advertising ID under <strong>Settings &gt; Privacy &gt; Ads</strong> (menu names vary by device). See <a href="https://policies.google.com/technologies/ads">how Google uses information from ads</a> and the <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity privacy policy</a>.</p>
 
-<h2>3. Google Play Games (leaderboards and saved games)</h2>
-<p>These features work only if you sign in to Google Play Games on Android. You can play the whole game without signing in.</p>
-<ul><li><strong>Leaderboards:</strong> your total score (tagged with your furthest stage and stars) and your daily puzzle time are posted to Google Play Games leaderboards. Rankings show your Play Games nickname and profile picture, visible according to your Play Games profile settings.</li><li><strong>Saved games:</strong> the progress in section 1 (except sound settings) is backed up to your Play Games saved game storage, so you can pick up where you left off after reinstalling or on a new phone.</li></ul>
-<p>Google keeps this data under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. The developer does not receive the email address or real name of your Play Games account. Leaderboards and saved games for the iOS version will be added to this policy when it launches.</p>
+<h2>3. Rankings (Google Firebase)</h2>
+<p>The game’s rankings (all-time and weekly stage rankings, and the daily puzzle time ranking) are stored in Google Firebase (Cloud Firestore).</p>
+<ul><li><strong>Identifier:</strong> the first time you open a ranking or post a result, Firebase Authentication creates a nameless anonymous account. If you are signed in to Google Play Games, that account is linked to your Play Games account, so you keep the same ranking entry after reinstalling. The developer does not receive the name or email of your Play Games account.</li><li><strong>What is stored:</strong> your automatically generated nickname; total score, furthest stage and stars; weekly daily-puzzle points; your first daily puzzle time of each day; and when each entry was updated. No country, device identifier or real name is stored.</li><li><strong>Nicknames:</strong> made only from an adjective and a noun picked from fixed word lists plus a 4-digit number, like “Brave Rabbit #0421”. Free text cannot be entered. You can change the words in Settings.</li><li><strong>Visibility:</strong> other players see your nickname, score, stage, stars and times.</li><li><strong>Security:</strong> Firebase App Check (Google Play Integrity) makes sure requests come from the genuine game app. Google checks device and app integrity information for this.</li></ul>
 
-<h2>4. Crash reports and gameplay statistics (Google Firebase)</h2>
-<p>We use Google Firebase Analytics and Crashlytics to fix problems and tune the difficulty.</p>
-<ul><li><strong>Firebase Analytics:</strong> a per-install identifier; device model, OS version, language and approximate country; and game events such as stage start, clear and quit, score, stars, time and moves, hint and fix usage, ad views, and daily puzzle results. On devices where it is available, the advertising ID may also be collected.</li><li><strong>Firebase Crashlytics:</strong> crash and error logs, device state (model, OS version, memory and so on), a per-install identifier, and the stage being played at the time.</li></ul>
-<p>We do not use this to identify you personally, and we use it only to improve the game.</p>
+<h2>4. Google Play Games (sign-in and saved games)</h2>
+<p>When you are signed in to Google Play Games automatically, the progress in section 1 (except sound settings) is backed up to your Play Games saved game storage, so you can continue after reinstalling or on a new phone. Google keeps this data under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. You can play the whole game without signing in.</p>
 
-<h2>5. Permissions</h2>
-<p>The game uses only internet access (ads, leaderboards, statistics) and vibration (effects). It does not request location, camera, microphone, contacts or photos.</p>
+<h2>5. Crash reports and gameplay statistics (Google Firebase)</h2>
+<ul><li><strong>Firebase Analytics:</strong> a per-install identifier; device model, OS version, language and approximate country; and game events such as stage start, clear and quit, score, stars, time and moves, hint and fix usage, ad views, and daily puzzle results. On devices where it is available, the advertising ID may also be collected.</li><li><strong>Firebase Crashlytics:</strong> crash and error logs, device state, a per-install identifier, and the stage being played at the time.</li><li><strong>Firebase Remote Config:</strong> downloads app settings (such as ad settings), using a per-install identifier.</li></ul>
+<p>We do not use this to identify you personally, and we use it only to run and improve the game.</p>
 
-<h2>6. Retention and deletion</h2>
-<ul><li>Data stored on your device is deleted when you uninstall the game or clear its app data.</li><li>Leaderboard scores and saved games can be deleted in your Google account’s Play Games settings (delete Play Games account and data).</li><li>Crashlytics crash logs are kept for up to 90 days under Google’s policy. Analytics data is kept for the period set in Firebase and then deleted.</li><li>To have statistics that were already sent deleted, contact us below.</li></ul>
+<h2>6. Review prompts</h2>
+<p>After you clear certain stages with 3 stars, the Google Play in-app review window may appear, at most 3 times. Whether and what you review is handled by Google Play and is not shared with the developer.</p>
 
-<h2>7. Third parties and transfers abroad</h2>
-<p>The developer does not sell your information. The data in sections 2 to 4 is transferred abroad and processed as follows.</p>
-<ul><li>Recipient: Google LLC (AdMob, Firebase, Google Play Games) · <a href="https://policies.google.com/privacy">policies.google.com/privacy</a> · <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a></li><li>Countries: the United States and other countries with Google data centers</li><li>When and how: from time to time while you play, sent encrypted over the network</li><li>Purpose: serving and measuring ads, leaderboards and saved games, crash analysis and usage statistics</li><li>Retention: as in section 6</li></ul>
-<p>If you do not want this transfer, uninstall the game and email us to request deletion of data already sent.</p>
+<h2>7. Permissions</h2>
+<p>The game uses only internet access, vibration, and the advertising ID permission used by the ad SDKs. It does not request location, camera, microphone, contacts or photos.</p>
 
-<h2>8. Children</h2>
-<p>The game is not primarily directed at children under 13 (under 14 in Korea) and does not knowingly collect their information. If you are a parent and believe your child’s information was sent, please contact us.</p>
+<h2>8. Retention and deletion</h2>
+<ul><li><strong>Reset progress:</strong> Settings &gt; Reset progress deletes your progress on the device, your Play Games saved game, and every ranking entry you have posted (including past weeks and days). If you are offline, the deletion finishes when you reconnect.</li><li>Ranking entries are kept until you delete them with Reset progress.</li><li>Uninstalling the game deletes data on the device, but ranking entries and Play Games saved data remain. To delete them, use Reset progress before uninstalling, or contact us below. Play Games data can also be deleted in your Google account’s Play Games settings.</li><li>Crashlytics crash logs are kept for up to 90 days, and Analytics data is deleted after the period set in Firebase.</li></ul>
 
-<h2>9. Purchases</h2>
+<h2>9. Third parties and transfers abroad</h2>
+<p>The developer does not sell your information. The data in sections 2 to 6 is transferred abroad and processed as follows.</p>
+<ul><li>Recipients: Google LLC (AdMob, Firebase, Google Play Games) · <a href="https://policies.google.com/privacy">policies.google.com/privacy</a> / Unity Technologies (Unity Ads) · <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">unity.com/legal</a></li><li>Countries: the United States and other countries where these companies have data centers</li><li>When and how: from time to time while you play, sent encrypted over the network</li><li>Purpose: serving and measuring ads, rankings, progress backup, crash analysis and usage statistics</li><li>Retention: as in section 8</li></ul>
+
+<h2>10. Children</h2>
+<p>The game is intended for players aged 13 and over and is not directed at children. We do not knowingly collect children’s information. If you are a parent and believe your child’s information was sent, please contact us.</p>
+
+<h2>11. Purchases</h2>
 <p>The game has no in-app purchases.</p>
 
-<h2>10. Changes</h2>
+<h2>12. Changes</h2>
 <p>If this policy changes, the new version is posted here with its effective date. Changes that add collected data will be announced before they apply.</p>
 
-<h2>11. Contact</h2>
+<h2>13. Contact</h2>
 <p>Privacy contact: HNH Labs · <a href="mailto:support@hnh-labs.com">support@hnh-labs.com</a></p>
 
 <h2>Revision history</h2>
-<ul><li>2026-12-09: First published</li></ul></div></main>
+<ul><li>2026-12-10: Rankings moved to Firebase (anonymous sign-in, generated nicknames, App Check); added Unity Ads mediation, ad consent (UMP), Remote Config, in-app review and Reset progress; added Japanese and Traditional Chinese</li><li>2026-12-09: First published</li></ul>
+</div>
+<div class="L" lang="ja">
+<h1>Brainy Pang（ブレイニーパン）プライバシーポリシー</h1>
+<p class="sub">施行日：2026年12月10日 · 開発・運営：HNH Labs</p>
+<p>Brainy Pang（以下「本ゲーム」）は、数字カードをボードに置いて、たて・よこの合計をそろえるパズルゲームです。本ゲームには会員登録がなく、氏名・メールアドレス・電話番号をお聞きすることはありません。本ポリシーでは、本ゲームが扱う情報と、送信先の外部サービスについて説明します。</p>
+<div class="note"><p><strong>要約</strong> 本ゲームは無料で、広告（Google AdMob、メディエーションによるUnity Adsを含む）で運営しています。広告のため、広告IDなどの端末情報がGoogleとUnityに送信され、法律で必要な地域では事前に同意をいただきます。ランキングには自動生成のニックネームとスコアのみをGoogle Firebaseに保存し、進行データはGoogle Playゲームにバックアップします。設定の<strong>進行のリセット</strong>で、端末・クラウドセーブ・ランキングの記録をまとめて削除できます。</p></div>
+
+<h2>1. 端末に保存される情報</h2>
+<ul><li>ステージごとのクリア状況、星の数、ベストスコア、ヒント・まちがい消しの使用記録</li><li>今日のパズルの記録と連続日数、表示したチュートリアル、ニックネーム</li><li>BGM・効果音・言語の設定</li></ul>
+<p>これらは端末内に保存され、3・4項で説明するバックアップとランキングに必要な部分のみ送信されます。Androidの端末バックアップには含まれません。</p>
+
+<h2>2. 広告（Google AdMob、Unity Ads）</h2>
+<p>本ゲームはLv.10以降、ステージの合間にインタースティシャル広告を表示し、ヒントやまちがい消しを受け取るためにお客様が選んで視聴するリワード広告を表示します。広告はGoogle AdMobが配信し、AdMobメディエーションを通じてUnity Adsの広告が表示されることもあります。広告の配信と効果測定のため、各SDKが次の情報をGoogleまたはUnityに送信します。</p>
+<ul><li>広告ID（Androidの広告ID）</li><li>IPアドレス、端末のモデル・OSバージョン・言語などの端末情報</li><li>広告の表示・タップなどの広告とのやり取り</li></ul>
+<p><strong>同意：</strong>欧州経済領域（EEA）・英国・スイスなど法律で必要な地域では、Googleの同意管理ツール（UMP）で広告の前に同意をお聞きし、同意いただいた範囲でのみパーソナライズ広告を表示します。これらの地域では、設定 &gt; <strong>プライバシーオプション</strong>からいつでも選択を変更できます。</p>
+<p>Androidでは<strong>設定 &gt; プライバシー &gt; 広告</strong>（端末によりメニュー名が異なります）から広告IDをリセット・削除できます。詳しくは<a href="https://policies.google.com/technologies/ads">Googleの広告ポリシー</a>と<a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unityのプライバシーポリシー</a>をご覧ください。</p>
+
+<h2>3. ランキング（Google Firebase）</h2>
+<p>本ゲームのランキング（総合・週間のステージランキング、今日のパズルのタイムランキング）はGoogle Firebase（Cloud Firestore）に保存されます。</p>
+<ul><li><strong>識別子：</strong>はじめてランキングを開くか記録を送るとき、Firebase認証が名前のない匿名アカウントを作成します。Google Playゲームにログインしている場合は、このアカウントをPlayゲームのアカウントと連携し、再インストール後も同じランキング記録を引き継ぎます。開発者がPlayゲームのアカウント名やメールアドレスを受け取ることはありません。</li><li><strong>保存する項目：</strong>自動生成のニックネーム、総合スコア・最高ステージ・星の数、週間の今日のパズルポイント、その日はじめて解いた今日のパズルのタイム、更新日時。国・端末識別子・実名は保存しません。</li><li><strong>ニックネーム：</strong>「勇敢なウサギ #0421」のように、決められた単語リストから選んだ形容詞・名詞と4桁の番号だけで作られ、自由に文字を入力することはできません。設定で単語を変更できます。</li><li><strong>公開範囲：</strong>ほかのプレイヤーに、ニックネームとスコア・ステージ・星・タイムが表示されます。</li><li><strong>セキュリティ：</strong>Firebase App Check（Google Play Integrity）で、正規のゲームアプリからのリクエストのみを受け付けます。このとき端末とアプリの完全性情報がGoogleで確認されます。</li></ul>
+
+<h2>4. Google Playゲーム（ログイン・保存済みゲーム）</h2>
+<p>Google Playゲームに自動ログインすると、1項の進行データ（サウンド設定を除く）をお客様のPlayゲームの保存領域にバックアップし、再インストールや機種変更の後も続きから遊べるようにします。このデータはGoogleが<a href="https://policies.google.com/privacy">Googleプライバシーポリシー</a>に従って保管します。ログインしなくても本ゲームはすべて遊べます。</p>
+
+<h2>5. エラー情報・プレイ統計（Google Firebase）</h2>
+<ul><li><strong>Firebase Analytics：</strong>インストールごとの識別子、端末のモデル・OSバージョン・言語・おおよその国、そしてステージの開始・クリア・中断、スコア・星・タイム・移動回数、ヒント・まちがい消しの使用、広告の視聴、今日のパズルの記録などのゲームイベント。広告IDが利用できる端末では広告IDも収集される場合があります。</li><li><strong>Firebase Crashlytics：</strong>ゲームが停止したりエラーが起きたりしたときのエラー記録、端末の状態、インストールごとの識別子、そのときプレイしていたステージ番号。</li><li><strong>Firebase Remote Config：</strong>アプリの設定値（広告設定など）をダウンロードし、その際にインストールごとの識別子を使用します。</li></ul>
+<p>これらの情報でお客様個人を特定することはなく、ゲームの運営と改善以外の目的には使用しません。</p>
+
+<h2>6. レビューのお願い</h2>
+<p>一定のステージを星3つでクリアすると、Google Playのアプリ内レビュー画面が最大3回表示されることがあります。レビューの有無と内容はGoogle Playが処理し、開発者には伝わりません。</p>
+
+<h2>7. アクセス権限</h2>
+<p>本ゲームが使用するのは、インターネット・バイブレーション、そして広告SDKが使用する広告IDの権限のみです。位置情報、カメラ、マイク、連絡先、写真の権限は求めません。</p>
+
+<h2>8. 保管と削除</h2>
+<ul><li><strong>進行のリセット：</strong>設定 &gt; 進行のリセットを押すと、端末の進行データ、Playゲームの保存済みゲーム、そしてお客様がランキングに送ったすべての記録（過去の週・日の記録を含む）が削除されます。オフラインの場合は、接続したときに削除を完了します。</li><li>ランキングの記録は、お客様が進行のリセットで削除するまで保管されます。</li><li>ゲームを削除すると端末の記録は消えますが、ランキングの記録とPlayゲームの保存データは残ります。削除をご希望の場合は、ゲームを削除する前に進行のリセットを行うか、下記までご連絡ください。PlayゲームのデータはGoogleアカウントのPlayゲーム設定からも削除できます。</li><li>Crashlyticsのエラー記録は最大90日間保管され、Analyticsのデータは Firebaseで設定した期間が過ぎると削除されます。</li></ul>
+
+<h2>9. 第三者提供・国外移転</h2>
+<p>開発者はお客様の情報を販売しません。2〜6項の情報は、次のとおり国外に移転されて処理されます。</p>
+<ul><li>移転先：Google LLC（AdMob、Firebase、Google Playゲーム） · <a href="https://policies.google.com/privacy">policies.google.com/privacy</a> / Unity Technologies（Unity Ads） · <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">unity.com/legal</a></li><li>移転先の国：米国など各社のデータセンター所在国</li><li>移転の時期と方法：ゲームのご利用中に随時、ネットワーク経由で暗号化して送信</li><li>移転の目的：広告の配信・測定、ランキング、進行データのバックアップ、エラー分析と利用統計</li><li>保管期間：8項のとおり</li></ul>
+
+<h2>10. お子様の個人情報</h2>
+<p>本ゲームは13歳以上を対象としており、お子様を対象としていません。お子様の情報を知りながら収集することはありません。保護者の方で、お子様の情報が送信されたとお考えの場合は、下記までご連絡ください。</p>
+
+<h2>11. 有料課金</h2>
+<p>本ゲームにアプリ内課金はありません。</p>
+
+<h2>12. 本ポリシーの変更</h2>
+<p>本ポリシーを変更する場合は、施行日とともにこのページに掲載します。収集項目が増える変更は、適用前にお知らせします。</p>
+
+<h2>13. お問い合わせ</h2>
+<p>個人情報保護責任者：HNH Labs · <a href="mailto:support@hnh-labs.com">support@hnh-labs.com</a></p>
+
+<h2>変更履歴</h2>
+<ul><li>2026-12-10：ランキングをFirebaseへ移行（匿名認証・自動ニックネーム・App Check）、Unity Adsメディエーション・広告の同意（UMP）・Remote Config・アプリ内レビュー・進行のリセットを追記、日本語・繁体字中国語を追加</li><li>2026-12-09：初版公開</li></ul>
+</div>
+<div class="L" lang="zh-TW">
+<h1>Brainy Pang 隱私權政策</h1>
+<p class="sub">生效日期：2026 年 12 月 10 日 · 開發與營運：HNH Labs</p>
+<p>Brainy Pang（以下稱「本遊戲」）是一款把數字卡片放到棋盤上、讓每一行和每一列的和等於目標數字的益智遊戲。本遊戲不需要註冊，也不會詢問您的姓名、電子郵件或電話號碼。本政策說明本遊戲處理哪些資訊，以及會傳送到哪些外部服務。</p>
+<div class="note"><p><strong>摘要</strong> 本遊戲免費，靠廣告（Google AdMob，含透過中介服務提供的 Unity Ads）營運。為了廣告，廣告 ID 等裝置資訊會傳送給 Google 與 Unity；在法律要求的地區，我們會先徵求您的同意。排行榜只會把自動產生的暱稱與分數儲存在 Google Firebase，遊戲進度則備份到 Google Play 遊戲。在設定中按下<strong>重設進度</strong>，即可一次刪除裝置、雲端存檔與排行榜紀錄。</p></div>
+
+<h2>1. 儲存在裝置上的資訊</h2>
+<ul><li>各關卡的過關狀態、星星數、最高分，以及提示、清除錯誤的使用紀錄</li><li>每日謎題的紀錄與連續天數、看過的教學、暱稱</li><li>背景音樂、音效與語言設定</li></ul>
+<p>這些資訊儲存在裝置內，只有第 3、4 項所述的備份與排行榜所需的部分會被傳送。這些資訊不包含在 Android 裝置備份中。</p>
+
+<h2>2. 廣告（Google AdMob、Unity Ads）</h2>
+<p>從 Lv.10 起，本遊戲會在關卡之間顯示插頁式廣告，並提供您為了取得提示或清除錯誤而自行選擇觀看的獎勵廣告。廣告由 Google AdMob 提供，也可能透過 AdMob 中介服務顯示 Unity Ads 的廣告。為了提供廣告並衡量成效，各 SDK 會將下列資訊傳送給 Google 或 Unity：</p>
+<ul><li>廣告 ID（Android 廣告 ID）</li><li>IP 位址，以及裝置型號、作業系統版本、語言等裝置資訊</li><li>廣告的曝光、點擊等互動</li></ul>
+<p><strong>同意：</strong>在歐洲經濟區（EEA）、英國、瑞士等法律要求的地區，本遊戲會在顯示廣告前透過 Google 的同意管理工具（UMP）徵求您的同意，並只在您同意的範圍內顯示個人化廣告。在這些地區，您可以隨時在設定 &gt; <strong>隱私權選項</strong>中變更選擇。</p>
+<p>在 Android 上，您可以在<strong>設定 &gt; 隱私權 &gt; 廣告</strong>（選單名稱依裝置而異）重設或刪除廣告 ID。詳情請參閱 <a href="https://policies.google.com/technologies/ads">Google 廣告政策</a>與 <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity 隱私權政策</a>。</p>
+
+<h2>3. 排行榜（Google Firebase）</h2>
+<p>本遊戲的排行榜（總排行與每週關卡排行、每日謎題時間排行）儲存在 Google Firebase（Cloud Firestore）。</p>
+<ul><li><strong>識別碼：</strong>第一次開啟排行榜或上傳紀錄時，Firebase 驗證會建立一個沒有名稱的匿名帳戶。若您已登入 Google Play 遊戲，此帳戶會與您的 Play 遊戲帳戶連結，重新安裝後也能沿用同一筆排行紀錄。開發者不會取得您 Play 遊戲帳戶的名稱或電子郵件。</li><li><strong>儲存項目：</strong>自動產生的暱稱；總分、最高關卡與星星數；每週的每日謎題積分；每天第一次解開每日謎題的時間；以及更新時間。不會儲存國家、裝置識別碼或真實姓名。</li><li><strong>暱稱：</strong>只由固定字詞清單中的形容詞、名詞與 4 位數號碼組成，例如「勇敢的兔子 #0421」，無法自由輸入文字。您可以在設定中更換字詞。</li><li><strong>公開範圍：</strong>其他玩家可以看到您的暱稱，以及分數、關卡、星星數與時間。</li><li><strong>安全性：</strong>透過 Firebase App Check（Google Play Integrity）只接受來自正版遊戲 App 的請求，此時 Google 會確認裝置與 App 的完整性資訊。</li></ul>
+
+<h2>4. Google Play 遊戲（登入與遊戲存檔）</h2>
+<p>自動登入 Google Play 遊戲後，第 1 項的遊戲進度（音效設定除外）會備份到您的 Play 遊戲存檔空間，重新安裝或更換手機後也能接續遊玩。這些資料由 Google 依 <a href="https://policies.google.com/privacy">Google 隱私權政策</a>保存。不登入也能完整遊玩本遊戲。</p>
+
+<h2>5. 錯誤報告與遊玩統計（Google Firebase）</h2>
+<ul><li><strong>Firebase Analytics：</strong>每次安裝的識別碼；裝置型號、作業系統版本、語言、大致的國家；以及關卡開始、過關、中途離開、分數、星星、時間、移動次數、提示與清除錯誤的使用、廣告觀看、每日謎題紀錄等遊戲事件。在可使用廣告 ID 的裝置上，也可能一併收集廣告 ID。</li><li><strong>Firebase Crashlytics：</strong>遊戲停止或發生錯誤時的錯誤紀錄、裝置狀態、每次安裝的識別碼，以及當時遊玩的關卡編號。</li><li><strong>Firebase Remote Config：</strong>下載 App 設定值（例如廣告設定），此時會使用每次安裝的識別碼。</li></ul>
+<p>我們不會用這些資訊識別您個人，也只用於營運與改善遊戲。</p>
+
+<h2>6. 評分邀請</h2>
+<p>以三顆星通過特定關卡後，可能會出現 Google Play 的應用程式內評論視窗，最多 3 次。是否評論及評論內容由 Google Play 處理，不會提供給開發者。</p>
+
+<h2>7. 存取權限</h2>
+<p>本遊戲只使用網路、震動，以及廣告 SDK 使用的廣告 ID 權限。不會要求位置、相機、麥克風、聯絡人或相片權限。</p>
+
+<h2>8. 保存與刪除</h2>
+<ul><li><strong>重設進度：</strong>在設定 &gt; 重設進度中，會刪除裝置上的遊戲進度、Play 遊戲存檔，以及您上傳到排行榜的所有紀錄（包含過去各週、各天的紀錄）。若處於離線狀態，會在連線後完成刪除。</li><li>排行榜紀錄會保存到您以重設進度刪除為止。</li><li>刪除遊戲會清除裝置上的紀錄，但排行榜紀錄與 Play 遊戲存檔仍會保留。若要刪除，請在刪除遊戲前先重設進度，或透過下方聯絡方式提出要求。Play 遊戲資料也可以在 Google 帳戶的 Play 遊戲設定中刪除。</li><li>Crashlytics 錯誤紀錄最多保存 90 天，Analytics 資料會在 Firebase 設定的期間過後刪除。</li></ul>
+
+<h2>9. 第三方提供與跨境傳輸</h2>
+<p>開發者不會出售您的資訊。第 2 至 6 項的資訊會依下列方式傳輸至境外處理：</p>
+<ul><li>接收者：Google LLC（AdMob、Firebase、Google Play 遊戲） · <a href="https://policies.google.com/privacy">policies.google.com/privacy</a> / Unity Technologies（Unity Ads） · <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">unity.com/legal</a></li><li>傳輸國家：美國及各公司資料中心所在國家</li><li>傳輸時間與方式：遊玩期間不定時，透過網路加密傳送</li><li>傳輸目的：提供與衡量廣告、排行榜、進度備份、錯誤分析與使用統計</li><li>保存期間：同第 8 項</li></ul>
+
+<h2>10. 兒童隱私</h2>
+<p>本遊戲適合 13 歲以上的玩家，並非以兒童為對象，也不會在知情的情況下收集兒童的資訊。若您是家長並認為孩子的資訊已被傳送，請與我們聯絡。</p>
+
+<h2>11. 付費</h2>
+<p>本遊戲沒有應用程式內購買。</p>
+
+<h2>12. 政策變更</h2>
+<p>本政策變更時，會連同生效日期公告於此頁面。增加收集項目的變更會在適用前事先通知。</p>
+
+<h2>13. 聯絡我們</h2>
+<p>個人資料保護負責人：HNH Labs · <a href="mailto:support@hnh-labs.com">support@hnh-labs.com</a></p>
+
+<h2>變更紀錄</h2>
+<ul><li>2026-12-10：排行榜改用 Firebase（匿名驗證、自動暱稱、App Check），新增 Unity Ads 中介、廣告同意（UMP）、Remote Config、應用程式內評論與重設進度的說明，新增日文與繁體中文</li><li>2026-12-09：首次公告</li></ul>
+</div>
+</main>
 <footer><div class="wrap">
 <div>© 2026 HNH Labs · <a href="mailto:support@hnh-labs.com">support@hnh-labs.com</a></div>
 <nav>
-<a href="privacy.html"><span class="L" lang="ko">개인정보처리방침</span><span class="L" lang="en">Privacy Policy</span></a>
-<a href="terms.html"><span class="L" lang="ko">이용약관</span><span class="L" lang="en">Terms of Use</span></a>
-<a href="support.html"><span class="L" lang="ko">고객지원</span><span class="L" lang="en">Support</span></a>
+<a href="privacy.html" data-keep-lang><span class="L" lang="ko">개인정보처리방침</span><span class="L" lang="en">Privacy Policy</span><span class="L" lang="ja">プライバシーポリシー</span><span class="L" lang="zh-TW">隱私權政策</span></a>
+<a href="terms.html" data-keep-lang><span class="L" lang="ko">이용약관</span><span class="L" lang="en">Terms of Use</span><span class="L" lang="ja">利用規約</span><span class="L" lang="zh-TW">使用條款</span></a>
+<a href="support.html" data-keep-lang><span class="L" lang="ko">고객지원</span><span class="L" lang="en">Support</span><span class="L" lang="ja">サポート</span><span class="L" lang="zh-TW">客戶支援</span></a>
 <a href="../index.html">HNH Labs</a>
 </nav></div></footer>
 </body></html>

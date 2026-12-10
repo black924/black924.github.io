@@ -7,8 +7,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 var(--sans);wo
 html[data-l=ja] body{word-break:normal;line-break:strict}
 a{color:inherit}img{display:block;max-width:100%}
 .wrap{max-width:1040px;margin:0 auto;padding:0 var(--gut)}
-.L{display:none}html[data-l=ko] .L[lang=ko],html[data-l=en] .L[lang=en],html[data-l=ja] .L[lang=ja]{display:block}
-html[data-l=ko] span.L[lang=ko],html[data-l=en] span.L[lang=en],html[data-l=ja] span.L[lang=ja]{display:inline}
+.L{display:none}html[data-l=ko] .L[lang=ko],html[data-l=en] .L[lang=en],html[data-l=ja] .L[lang=ja],html[data-l="zh-TW"] .L[lang="zh-TW"]{display:block}
+html[data-l=ko] span.L[lang=ko],html[data-l=en] span.L[lang=en],html[data-l=ja] span.L[lang=ja],html[data-l="zh-TW"] span.L[lang="zh-TW"]{display:inline}
+html[data-l="zh-TW"] body{word-break:normal;line-break:strict;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
 h1,h2,h3{margin:0;letter-spacing:-.03em;line-height:1.2}
 .mono{font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}

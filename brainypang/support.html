@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-l="ko" data-title-ko="브레이니팡(Brainy Pang) 고객지원" data-title-en="Brainy Pang Support">
+<html lang="ko" data-l="ko" data-title-ko="브레이니팡(Brainy Pang) 고객지원" data-title-en="Brainy Pang Support" data-title-ja="Brainy Pang サポート" data-title-zh-TW="Brainy Pang 客戶支援">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -19,14 +19,13 @@
 <body>
 <header class="nav"><div class="wrap">
 <a class="home" href="../index.html">HNH Labs</a>
-<a class="brand" href="index.html"><img src="../assets/apps/brainypang.png" alt="" width="28" height="28"><span>Brainy Pang</span></a>
+<a class="brand" href="index.html" data-keep-lang><img src="../assets/apps/brainypang.png" alt="" width="28" height="28"><span>Brainy Pang</span></a>
 <div class="r">
-<a class="l" href="index.html#features"><span class="L" lang="ko">게임 소개</span><span class="L" lang="en">The game</span></a>
-<a class="l" href="privacy.html"><span class="L" lang="ko">개인정보</span><span class="L" lang="en">Privacy</span></a>
-<select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option></select>
+<a class="l" href="index.html#rules" data-keep-lang><span class="L" lang="ko">게임 소개</span><span class="L" lang="en">The game</span><span class="L" lang="ja">ゲーム紹介</span><span class="L" lang="zh-TW">遊戲介紹</span></a>
+<a class="l" href="privacy.html" data-keep-lang><span class="L" lang="ko">개인정보</span><span class="L" lang="en">Privacy</span><span class="L" lang="ja">プライバシー</span><span class="L" lang="zh-TW">隱私權</span></a>
+<select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh-TW">繁體中文</option></select>
 </div></div></header>
 <main class="doc">
-
 <div class="L" lang="ko">
 <h1>고객지원</h1>
 <p class="sub">브레이니팡(Brainy Pang) · HNH Labs(에이치앤에이치랩스)</p>
@@ -36,8 +35,9 @@
 <p><strong>문의할 때 알려 주시면 좋아요</strong></p>
 <ol>
 <li>사용 중인 기기와 OS 버전 (예: Galaxy S25, Android 16)</li>
-<li>게임 버전 (Google Play의 앱 정보에서 확인)</li>
+<li>게임 버전 (설정 맨 아래에 표시돼요)</li>
 <li>문제가 생긴 스테이지 번호(Lv.)나 오늘의 퍼즐 날짜, 그리고 그때 상황</li>
+<li>랭킹 문의라면 내 닉네임(예: 용감한 토끼 #0421)</li>
 <li>가능하면 스크린샷이나 화면 녹화</li>
 </ol>
 </div>
@@ -45,7 +45,7 @@
 <h2>자주 묻는 질문</h2>
 <div class="faq">
 <details><summary>어떻게 하는 게임인가요?</summary>
-<p>아래 덱에 있는 숫자 카드를 모두 보드에 놓아, 가로줄과 세로줄의 합이 줄 끝에 적힌 숫자와 같아지게 만들면 클리어예요. 놓은 카드를 길게 누르면 덱으로 돌아가요. 스테이지가 올라가면 ×2 칸, − 칸, 곱셈·뺄셈 연결 같은 새 규칙이 하나씩 등장하고, 처음 나올 때 설명이 떠요.</p></details>
+<p>덱에 있는 숫자 카드를 모두 보드에 놓아, 가로줄과 세로줄의 합이 줄 끝에 적힌 숫자와 같아지게 만들면 클리어예요. 놓은 카드를 탭하면 덱으로 돌아가고, 길게 누르거나 끌면 다른 칸으로 옮길 수 있어요. 스테이지가 올라가면 ×2 칸, − 칸, 곱셈·뺄셈 연결 같은 새 규칙이 하나씩 등장하고, 처음 나올 때 설명이 떠요.</p></details>
 
 <details><summary>힌트와 오답 빼기는 몇 번 쓸 수 있나요?</summary>
 <p>스테이지마다 횟수가 정해져 있어요. 힌트는 보드 크기에 따라 2~4번, 오답 빼기는 2번이고, 남은 횟수는 버튼에 표시돼요. 각각 첫 번째는 무료이고, 그다음은 짧은 광고를 끝까지 보면 쓸 수 있어요. 다시하기를 누르면 무료 횟수가 다시 채워져요. 되돌리기는 광고 없이 언제든 쓸 수 있어요.</p></details>
@@ -53,32 +53,40 @@
 <details><summary>광고를 봤는데 힌트를 받지 못했어요.</summary>
 <p>보상형 광고는 끝까지 봐야 보상이 지급돼요. 광고를 불러오는 중이라는 안내가 나오면 잠시 후 다시 눌러 주세요. 인터넷 연결이 불안정하면 광고를 불러오지 못할 수 있어요. 계속 문제가 생기면 기기 정보와 스테이지 번호를 메일로 보내 주세요.</p></details>
 
-<details><summary>오늘의 퍼즐은 언제 바뀌나요?</summary>
-<p>Lv.5를 클리어하면 열려요. 새 퍼즐은 매일 한국 시간 오후 4시(전 세계 공통으로 UTC−7 자정)에 바뀌어요. Google Play 게임즈의 일일 랭킹이 바뀌는 시각에 맞춘 거예요. 게임 화면에 다음 퍼즐까지 남은 시간이 표시돼요.</p></details>
+<details><summary>광고를 없앨 수 있나요?</summary>
+<p>브레이니팡은 무료 게임이라 광고로 운영하고, 광고 제거 상품은 없어요. 전면 광고는 Lv.10부터, 몇 판을 클리어할 때마다 한 번씩만 나오고 광고 사이에는 최소 3분의 간격을 두고 있어요.</p></details>
 
-<details><summary>오늘의 퍼즐 랭킹에 기록이 안 올라가요.</summary>
-<p>랭킹에는 그날 처음 푼 기록만 올라가고, 오늘의 퍼즐에서는 힌트와 오답 빼기를 쓸 수 없어요. 첫 판에서 다시하기를 하거나 나갔다 와도 시간은 이어져요. 랭킹을 보려면 Google Play 게임즈에 로그인되어 있어야 하고, 반영까지 조금 걸릴 수 있어요.</p></details>
+<details><summary>랭킹은 어떻게 올라가나요? 로그인이 필요한가요?</summary>
+<p>로그인하지 않아도 랭킹에 참여할 수 있어요. 스테이지를 클리어하면 총점·최고 스테이지·별이 전체 랭킹과 주간 랭킹에, 오늘의 퍼즐을 힌트 없이 처음 푼 시간이 그날의 랭킹에 올라가요. 화면에는 상위 20명과 내 순위가 보여요. Google Play 게임즈에 로그인되어 있으면 다시 설치해도 같은 랭킹 기록을 이어 가요.</p></details>
+
+<details><summary>닉네임을 바꾸고 싶어요.</summary>
+<p>설정 &gt; 닉네임에서 형용사와 명사를 고르거나 🎲로 무작위로 바꿀 수 있어요. 바꾼 닉네임은 지금 올라가 있는 랭킹 기록에도 반영돼요. 안전을 위해 닉네임은 정해진 단어로만 만들 수 있고, 다른 사람에게는 각자의 언어로 보여요.</p></details>
+
+<details><summary>오늘의 퍼즐은 언제 바뀌나요?</summary>
+<p>Lv.5를 클리어하면 열려요. 새 퍼즐은 매일 한국 시간 오후 4시(전 세계 공통으로 UTC−7 자정)에 바뀌고, 게임 화면에 다음 퍼즐까지 남은 시간이 표시돼요. 기록은 그날 처음 푼 판만 남고, 오늘의 퍼즐에서는 힌트와 오답 빼기를 쓸 수 없어요.</p></details>
 
 <details><summary>휴대폰을 바꿔요. 기록을 옮길 수 있나요?</summary>
-<p>Google Play 게임즈에 로그인해 두면 진행 기록이 저장된 게임으로 자동 백업돼요. 새 기기에서 같은 Google 계정으로 Play 게임즈에 로그인하고 게임을 열면 이어서 할 수 있어요. 로그인하지 않았다면 기록은 기기에만 있어서 옮기거나 복구해 드릴 수 없어요.</p></details>
+<p>Google Play 게임즈에 로그인되어 있으면 진행 기록이 자동으로 백업돼요. 새 기기에서 같은 Google 계정으로 Play 게임즈에 로그인하고 게임을 열면 이어서 할 수 있어요. 로그인하지 않았다면 기록은 기기에만 있어서 옮기거나 복구해 드릴 수 없어요.</p></details>
+
+<details><summary>처음부터 다시 하고 싶어요. 내 기록을 지울 수 있나요?</summary>
+<p>설정 &gt; 진행 초기화를 누르면 기기의 진행 기록, Play 게임즈에 백업된 기록, 랭킹에 올라간 내 기록이 모두 지워져요. 되돌릴 수 없으니 신중하게 눌러 주세요. 게임을 삭제하는 것만으로는 랭킹 기록이 지워지지 않아요.</p></details>
+
+<details><summary>광고 개인정보 선택을 바꾸고 싶어요.</summary>
+<p>유럽 등 동의가 필요한 지역에서는 설정 &gt; 개인정보 옵션에서 언제든 바꿀 수 있어요. 그 밖의 지역에서는 기기 설정의 광고 메뉴에서 광고 ID를 재설정하거나 삭제할 수 있어요.</p></details>
 
 <details><summary>소리나 진동을 끄고 싶어요.</summary>
-<p>첫 화면의 소리 메뉴에서 배경음악과 효과음을 따로 끌 수 있어요.</p></details>
-
-<details><summary>광고를 없앨 수 있나요?</summary>
-<p>브레이니팡은 무료 게임이라 광고로 운영하고, 지금은 광고 제거 상품이 없어요. 전면 광고는 스테이지를 몇 번 클리어할 때마다 한 번, 초반 스테이지에서는 나오지 않게 간격을 두고 있어요.</p></details>
+<p>설정에서 배경음악과 효과음을 따로 끌 수 있어요.</p></details>
 
 <details><summary>어떤 언어를 지원하나요?</summary>
-<p>한국어, 영어, 일본어, 중국어(간체·번체), 스페인어, 프랑스어, 독일어, 이탈리아어, 포르투갈어, 러시아어, 터키어, 인도네시아어, 태국어, 베트남어까지 15개 언어를 지원해요. 기기 언어를 따라가며, Android 13 이상에서는 기기 설정 &gt; 앱 &gt; 브레이니팡 &gt; 언어에서 게임만 다른 언어로 바꿀 수 있어요.</p></details>
+<p>한국어, 영어, 일본어, 중국어(간체·번체), 스페인어, 프랑스어, 독일어, 이탈리아어, 포르투갈어, 러시아어, 터키어, 인도네시아어, 태국어, 베트남어까지 15개 언어를 지원해요. 설정 &gt; 언어에서 바꿀 수 있어요.</p></details>
 
 <details><summary>iPhone에서도 할 수 있나요?</summary>
 <p>지금은 Android를 먼저 준비하고 있고, iOS 버전도 이어서 출시할 예정이에요.</p></details>
 
 <details><summary>어떤 정보를 수집하나요?</summary>
-<p>광고(Google AdMob)를 위해 광고 식별자 등 기기 정보가 Google에 전달되고, 게임 개선을 위해 오류 정보와 플레이 통계를 Google Firebase로 보내요. 이름·이메일·위치는 수집하지 않아요. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>을 확인해 주세요.</p></details>
+<p>광고(Google AdMob·Unity Ads)를 위해 광고 식별자 등 기기 정보가 전달되고, 랭킹에는 자동 닉네임과 점수만 저장되며, 게임 개선을 위해 오류 정보와 플레이 통계를 Google Firebase로 보내요. 이름·이메일·위치는 수집하지 않아요. 자세한 내용은 <a href="privacy.html?lang=ko">개인정보처리방침</a>을 확인해 주세요.</p></details>
 </div>
 </div>
-
 <div class="L" lang="en">
 <h1>Support</h1>
 <p class="sub">Brainy Pang · HNH Labs</p>
@@ -88,8 +96,9 @@
 <p><strong>Helpful to include</strong></p>
 <ol>
 <li>Your device and OS version (e.g. Galaxy S25, Android 16)</li>
-<li>Game version (shown on the game’s page in Google Play)</li>
+<li>Game version (shown at the bottom of Settings)</li>
 <li>The stage number (Lv.) or daily puzzle date, and what happened</li>
+<li>For ranking questions, your nickname (e.g. Brave Rabbit #0421)</li>
 <li>A screenshot or screen recording if you can</li>
 </ol>
 </div>
@@ -97,7 +106,7 @@
 <h2>Frequently asked questions</h2>
 <div class="faq">
 <details><summary>How do I play?</summary>
-<p>Place every number card from the deck on the board so each row and column adds up to the number at its end. Long-press a placed card to send it back to the deck. As you go, new rules such as ×2 cells, − cells and multiply or subtract links appear one at a time, each with a short explanation the first time.</p></details>
+<p>Place every number card from the deck on the board so each row and column adds up to the number at its end. Tap a placed card to send it back to the deck, or long-press or drag it to move it. As you go, new rules such as ×2 cells, − cells and multiply or subtract links appear one at a time, each with a short explanation the first time.</p></details>
 
 <details><summary>How many hints and fixes do I get?</summary>
 <p>Each stage has a set number: 2 to 4 hints depending on the board size, and 2 fixes. The buttons show how many are left. The first of each is free, and after that you can watch a short ad to use one. Retry refills the free ones. Undo is always available, with no ads.</p></details>
@@ -105,39 +114,169 @@
 <details><summary>I watched an ad but didn’t get the hint.</summary>
 <p>Rewarded ads give the reward only when watched to the end. If the game says an ad is loading, wait a moment and tap again. A weak internet connection can stop ads from loading. If it keeps happening, email us your device and the stage number.</p></details>
 
-<details><summary>When does the daily puzzle change?</summary>
-<p>It unlocks after you clear Lv.5. A new puzzle starts every day at midnight UTC−7 for everyone (4 PM in Korea), matching when Google Play Games resets its daily leaderboards. The game shows how long until the next puzzle.</p></details>
+<details><summary>Can I remove ads?</summary>
+<p>Brainy Pang is free and supported by ads, and there is no ad removal option. Interstitial ads start at Lv.10, appear only once every few clears, and are at least 3 minutes apart.</p></details>
 
-<details><summary>My daily puzzle time isn’t on the leaderboard.</summary>
-<p>Only your first solve of the day counts, and hints and fixes are off in the daily puzzle. If you retry or leave during that first run, the clock keeps going. You need to be signed in to Google Play Games, and results can take a moment to show up.</p></details>
+<details><summary>How do rankings work? Do I need to sign in?</summary>
+<p>You can join the rankings without signing in. When you clear a stage, your total score, furthest stage and stars go on the all-time and weekly rankings, and your first no-help time on the daily puzzle goes on that day’s ranking. The screens show the top 20 and your own place. If you are signed in to Google Play Games, you keep the same ranking entry after reinstalling.</p></details>
+
+<details><summary>How do I change my nickname?</summary>
+<p>In Settings, open the nickname option and pick an adjective and a noun, or tap 🎲 for a random one. The new nickname is also applied to your current ranking entries. For everyone’s safety, nicknames can only be made from fixed words, and other players see them in their own language.</p></details>
+
+<details><summary>When does the daily puzzle change?</summary>
+<p>It unlocks after you clear Lv.5. A new puzzle starts every day at midnight UTC−7 for everyone (4 PM in Korea), and the game shows how long until the next one. Only your first run of the day counts, and hints and fixes are off in the daily puzzle.</p></details>
 
 <details><summary>I’m switching phones. Can I keep my progress?</summary>
-<p>If you are signed in to Google Play Games, your progress is backed up automatically as a saved game. Sign in to Play Games with the same Google account on the new phone and open the game to continue. If you weren’t signed in, progress lives only on the old device and we can’t move or restore it.</p></details>
+<p>If you are signed in to Google Play Games, your progress is backed up automatically. Sign in to Play Games with the same Google account on the new phone and open the game to continue. If you weren’t signed in, progress lives only on the old device and we can’t move or restore it.</p></details>
+
+<details><summary>I want to start over. Can I delete my data?</summary>
+<p>Use the reset progress option in Settings. It deletes your progress on the device, your Play Games backup and all your ranking entries. This can’t be undone. Uninstalling the game alone does not remove your ranking entries.</p></details>
+
+<details><summary>How do I change my ad privacy choices?</summary>
+<p>In regions that require consent, such as Europe, use Privacy options in Settings at any time. Elsewhere, you can reset or delete your advertising ID in your device’s ad settings.</p></details>
 
 <details><summary>How do I turn off sound or music?</summary>
-<p>On the title screen, the sound menu lets you turn off music and sound effects separately.</p></details>
-
-<details><summary>Can I remove ads?</summary>
-<p>Brainy Pang is free and supported by ads, and there is no ad removal option right now. Interstitial ads appear only once every few clears, and not in the first stages.</p></details>
+<p>In Settings you can turn off music and sound effects separately.</p></details>
 
 <details><summary>Which languages are supported?</summary>
-<p>15 languages: Korean, English, Japanese, Chinese (Simplified and Traditional), Spanish, French, German, Italian, Portuguese, Russian, Turkish, Indonesian, Thai and Vietnamese. The game follows your device language. On Android 13 and later you can pick a different language for the game alone under Settings &gt; Apps &gt; Brainy Pang &gt; Language.</p></details>
+<p>15 languages: Korean, English, Japanese, Chinese (Simplified and Traditional), Spanish, French, German, Italian, Portuguese, Russian, Turkish, Indonesian, Thai and Vietnamese. You can change it under Settings &gt; Language.</p></details>
 
 <details><summary>Is it on iPhone?</summary>
 <p>Android comes first, and an iOS version is planned to follow.</p></details>
 
 <details><summary>What information does the game collect?</summary>
-<p>For ads (Google AdMob), device information including the advertising ID is sent to Google, and crash information and gameplay statistics are sent to Google Firebase to improve the game. We don’t collect your name, email or location. See the <a href="privacy.html">Privacy Policy</a> for details.</p></details>
+<p>For ads (Google AdMob and Unity Ads), device information including the advertising ID is shared; rankings store only your generated nickname and scores; and crash information and gameplay statistics are sent to Google Firebase to improve the game. We don’t collect your name, email or location. See the <a href="privacy.html?lang=en">Privacy Policy</a> for details.</p></details>
 </div>
+</div>
+<div class="L" lang="ja">
+<h1>サポート</h1>
+<p class="sub">Brainy Pang · HNH Labs</p>
+<p>Brainy Pangで困ったことや分からないことがあれば、メールでお知らせください。通常、2〜3営業日以内にお返事します。難しいステージの報告や新しいアイデアも歓迎です。</p>
+<p class="cta"><a class="pill fill" href="mailto:support@hnh-labs.com?subject=%5BBrainy%20Pang%5D%20">メールで問い合わせる</a> <span class="addr">support@hnh-labs.com</span></p>
+<div class="note">
+<p><strong>お問い合わせの際にお知らせください</strong></p>
+<ol>
+<li>お使いの端末とOSのバージョン（例：Galaxy S25、Android 16）</li>
+<li>ゲームのバージョン（設定のいちばん下に表示されます）</li>
+<li>問題が起きたステージ番号（Lv.）または今日のパズルの日付と、そのときの状況</li>
+<li>ランキングに関するお問い合わせの場合は、ご自身のニックネーム（例：勇敢なウサギ #0421）</li>
+<li>可能であればスクリーンショットや画面収録</li>
+</ol>
 </div>
 
+<h2>よくある質問</h2>
+<div class="faq">
+<details><summary>どんなゲームですか？</summary>
+<p>デッキの数字カードを全部ボードに置いて、たて・よこの合計を列のはしの数字にそろえるとクリアです。置いたカードはタップでデッキに戻り、長押しかドラッグでほかのマスに動かせます。ステージが進むと、×2マス、−マス、かけ算・ひき算のつながりなどの新しいルールがひとつずつ登場し、はじめて出てきたときに説明が表示されます。</p></details>
+
+<details><summary>ヒントとまちがい消しは何回使えますか？</summary>
+<p>ステージごとに回数が決まっています。ヒントはボードの大きさに応じて2〜4回、まちがい消しは2回で、残り回数はボタンに表示されます。それぞれ1回目は無料で、それ以降は短い広告を最後まで視聴すると使えます。やり直すを押すと無料の回数が戻ります。戻すは広告なしでいつでも使えます。</p></details>
+
+<details><summary>広告を見たのにヒントがもらえませんでした。</summary>
+<p>リワード広告は最後まで視聴すると報酬が付与されます。広告を読み込み中と表示された場合は、少し待ってからもう一度押してください。インターネット接続が不安定だと広告を読み込めないことがあります。問題が続く場合は、端末の情報とステージ番号をメールでお送りください。</p></details>
+
+<details><summary>広告を消せますか？</summary>
+<p>Brainy Pangは無料ゲームのため広告で運営しており、広告を消す商品はありません。インタースティシャル広告はLv.10から、何回かクリアするごとに1回だけ表示され、広告と広告の間は3分以上あけています。</p></details>
+
+<details><summary>ランキングはどうやって登録されますか？ログインは必要ですか？</summary>
+<p>ログインしなくてもランキングに参加できます。ステージをクリアすると、総合スコア・最高ステージ・星が総合ランキングと週間ランキングに、今日のパズルをヒントなしで最初に解いたタイムがその日のランキングに登録されます。画面には上位20人とご自身の順位が表示されます。Google Playゲームにログインしていれば、再インストール後も同じランキング記録を引き継げます。</p></details>
+
+<details><summary>ニックネームを変えたいです。</summary>
+<p>設定のニックネームから形容詞と名詞を選ぶか、🎲でランダムに変更できます。変更したニックネームは、いま登録されているランキング記録にも反映されます。安全のため、ニックネームは決められた単語でのみ作られ、ほかのプレイヤーにはそれぞれの言語で表示されます。</p></details>
+
+<details><summary>今日のパズルはいつ変わりますか？</summary>
+<p>Lv.5をクリアすると開きます。新しいパズルは毎日、全世界共通でUTC−7の午前0時（日本時間の午後4時）に切り替わり、次のパズルまでの残り時間がゲーム画面に表示されます。記録はその日最初に解いた1回のみで、今日のパズルではヒントとまちがい消しは使えません。</p></details>
+
+<details><summary>機種変更します。記録を引き継げますか？</summary>
+<p>Google Playゲームにログインしていれば、進行データは自動でバックアップされます。新しい端末で同じGoogleアカウントでPlayゲームにログインし、ゲームを開くと続きから遊べます。ログインしていなかった場合、記録は端末にしかないため、移行や復元はできません。</p></details>
+
+<details><summary>最初からやり直したいです。自分の記録を消せますか？</summary>
+<p>設定の進行のリセットを押すと、端末の進行データ、Playゲームにバックアップされた記録、ランキングに登録されたご自身の記録がすべて削除されます。元に戻せないのでご注意ください。ゲームを削除するだけではランキングの記録は消えません。</p></details>
+
+<details><summary>広告のプライバシー設定を変えたいです。</summary>
+<p>ヨーロッパなど同意が必要な地域では、設定のプライバシーオプションからいつでも変更できます。それ以外の地域では、端末の広告設定から広告IDをリセット・削除できます。</p></details>
+
+<details><summary>音や振動を消したいです。</summary>
+<p>設定でBGMと効果音を別々にオフにできます。</p></details>
+
+<details><summary>対応言語は？</summary>
+<p>韓国語、英語、日本語、中国語（簡体字・繁体字）、スペイン語、フランス語、ドイツ語、イタリア語、ポルトガル語、ロシア語、トルコ語、インドネシア語、タイ語、ベトナム語の15言語に対応しています。設定 &gt; 言語から変更できます。</p></details>
+
+<details><summary>iPhoneでも遊べますか？</summary>
+<p>現在はAndroid版を先に準備しており、iOS版も続けてリリースする予定です。</p></details>
+
+<details><summary>どんな情報を収集しますか？</summary>
+<p>広告（Google AdMob・Unity Ads）のために広告IDなどの端末情報が送信され、ランキングには自動生成のニックネームとスコアのみが保存されます。また、ゲーム改善のためにエラー情報とプレイ統計をGoogle Firebaseに送信します。氏名・メールアドレス・位置情報は収集しません。詳しくは<a href="privacy.html?lang=ja">プライバシーポリシー</a>をご覧ください。</p></details>
+</div>
+</div>
+<div class="L" lang="zh-TW">
+<h1>客戶支援</h1>
+<p class="sub">Brainy Pang · HNH Labs</p>
+<p>遊玩 Brainy Pang 時若有任何問題或疑問，歡迎寄信告訴我們。我們通常會在 2～3 個工作天內回覆。也歡迎回報卡關的關卡或提供新點子。</p>
+<p class="cta"><a class="pill fill" href="mailto:support@hnh-labs.com?subject=%5BBrainy%20Pang%5D%20">寄信聯絡我們</a> <span class="addr">support@hnh-labs.com</span></p>
+<div class="note">
+<p><strong>聯絡時請提供</strong></p>
+<ol>
+<li>使用的裝置與作業系統版本（例如：Galaxy S25、Android 16）</li>
+<li>遊戲版本（顯示在設定的最下方）</li>
+<li>發生問題的關卡編號（Lv.）或每日謎題的日期，以及當時的情況</li>
+<li>若是排行榜相關問題，請提供您的暱稱（例如：勇敢的兔子 #0421）</li>
+<li>如果可以，請附上螢幕截圖或螢幕錄影</li>
+</ol>
+</div>
+
+<h2>常見問題</h2>
+<div class="faq">
+<details><summary>這是什麼樣的遊戲？</summary>
+<p>把牌組中的數字卡片全部放到棋盤上，讓每一行、每一列的和等於末端的數字，就能過關。點一下已放的卡片可收回牌組，長按或拖曳可移到其他格子。隨著關卡推進，×2 格、− 格、乘法與減法連結等新規則會一個一個出現，第一次出現時會顯示說明。</p></details>
+
+<details><summary>提示和清除錯誤可以用幾次？</summary>
+<p>每個關卡有固定次數。提示依棋盤大小可用 2～4 次，清除錯誤可用 2 次，剩餘次數會顯示在按鈕上。兩者第一次都免費，之後看完一段短廣告即可使用。按下重來會補回免費次數。復原不需要看廣告，隨時都能使用。</p></details>
+
+<details><summary>看了廣告卻沒拿到提示。</summary>
+<p>獎勵廣告需要完整看完才會發放獎勵。若出現廣告載入中的訊息，請稍候再按一次。網路連線不穩定時可能無法載入廣告。若問題持續發生，請把裝置資訊和關卡編號寄給我們。</p></details>
+
+<details><summary>可以移除廣告嗎？</summary>
+<p>Brainy Pang 是免費遊戲，靠廣告營運，沒有移除廣告的商品。插頁式廣告從 Lv.10 開始，每過幾關才出現一次，且兩次廣告之間至少相隔 3 分鐘。</p></details>
+
+<details><summary>排行榜如何登錄？需要登入嗎？</summary>
+<p>不登入也能參加排行榜。過關後，總分、最高關卡與星星數會登錄到總排行與每週排行；每日謎題不使用提示第一次解開的時間，會登錄到當天的排行榜。畫面上會顯示前 20 名與您的名次。若已登入 Google Play 遊戲，重新安裝後也能沿用同一筆排行紀錄。</p></details>
+
+<details><summary>我想更改暱稱。</summary>
+<p>在設定的暱稱選項中選擇形容詞和名詞，或按 🎲 隨機更換。更改後的暱稱也會套用到目前已登錄的排行紀錄。為了安全，暱稱只能由固定的字詞組成，其他玩家會以各自的語言看到。</p></details>
+
+<details><summary>每日謎題什麼時候更新？</summary>
+<p>通過 Lv.5 後開放。新謎題每天在全球統一的 UTC−7 午夜（台灣時間下午 3 點）更新，遊戲畫面會顯示距離下一個謎題的剩餘時間。紀錄只採計當天第一次解題，每日謎題中無法使用提示與清除錯誤。</p></details>
+
+<details><summary>我要換手機，紀錄可以轉移嗎？</summary>
+<p>若已登入 Google Play 遊戲，遊戲進度會自動備份。在新手機上用同一個 Google 帳戶登入 Play 遊戲並開啟遊戲，就能接續遊玩。若沒有登入，紀錄只存在舊裝置上，我們無法協助轉移或還原。</p></details>
+
+<details><summary>我想從頭開始，可以刪除我的紀錄嗎？</summary>
+<p>在設定中按下重設進度，就會刪除裝置上的遊戲進度、備份到 Play 遊戲的紀錄，以及您登錄在排行榜上的所有紀錄。此操作無法復原，請謹慎使用。只刪除遊戲並不會刪除排行榜紀錄。</p></details>
+
+<details><summary>我想變更廣告的隱私權選擇。</summary>
+<p>在歐洲等需要同意的地區，可隨時在設定的隱私權選項中變更。其他地區可在裝置的廣告設定中重設或刪除廣告 ID。</p></details>
+
+<details><summary>我想關掉聲音或震動。</summary>
+<p>在設定中可以分別關閉背景音樂與音效。</p></details>
+
+<details><summary>支援哪些語言？</summary>
+<p>支援韓文、英文、日文、中文（簡體與繁體）、西班牙文、法文、德文、義大利文、葡萄牙文、俄文、土耳其文、印尼文、泰文、越南文共 15 種語言。可在設定 &gt; 語言中變更。</p></details>
+
+<details><summary>iPhone 也能玩嗎？</summary>
+<p>目前優先準備 Android 版本，iOS 版本也預計接著推出。</p></details>
+
+<details><summary>會收集哪些資訊？</summary>
+<p>為了廣告（Google AdMob、Unity Ads），會傳送廣告 ID 等裝置資訊；排行榜只儲存自動產生的暱稱與分數；為了改善遊戲，會將錯誤資訊與遊玩統計傳送到 Google Firebase。我們不收集您的姓名、電子郵件或位置。詳情請參閱<a href="privacy.html?lang=zh-TW">隱私權政策</a>。</p></details>
+</div>
+</div>
 </main>
 <footer><div class="wrap">
 <div>© 2026 HNH Labs · <a href="mailto:support@hnh-labs.com">support@hnh-labs.com</a></div>
 <nav>
-<a href="privacy.html"><span class="L" lang="ko">개인정보처리방침</span><span class="L" lang="en">Privacy Policy</span></a>
-<a href="terms.html"><span class="L" lang="ko">이용약관</span><span class="L" lang="en">Terms of Use</span></a>
-<a href="support.html"><span class="L" lang="ko">고객지원</span><span class="L" lang="en">Support</span></a>
+<a href="privacy.html" data-keep-lang><span class="L" lang="ko">개인정보처리방침</span><span class="L" lang="en">Privacy Policy</span><span class="L" lang="ja">プライバシーポリシー</span><span class="L" lang="zh-TW">隱私權政策</span></a>
+<a href="terms.html" data-keep-lang><span class="L" lang="ko">이용약관</span><span class="L" lang="en">Terms of Use</span><span class="L" lang="ja">利用規約</span><span class="L" lang="zh-TW">使用條款</span></a>
+<a href="support.html" data-keep-lang><span class="L" lang="ko">고객지원</span><span class="L" lang="en">Support</span><span class="L" lang="ja">サポート</span><span class="L" lang="zh-TW">客戶支援</span></a>
 <a href="../index.html">HNH Labs</a>
 </nav></div></footer>
 </body></html>
