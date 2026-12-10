@@ -223,7 +223,7 @@
 <script>
 // 게임 화면은 언어별로 따로 찍어 둔다: shots/ko_game.png, shots/en_game.png …
 (function(){var r=document.documentElement;
-function load(){var l=r.dataset.l==='ko'?'ko':'en';
+function load(){var l=['ko','en','ja','zh-TW'].indexOf(r.dataset.l)>-1?r.dataset.l:'en';
 document.querySelectorAll('[data-shot]').forEach(function(i){var s='shots/'+l+'_'+i.dataset.shot+'.png';if(i.getAttribute('src')!==s)i.src=s});
 document.querySelectorAll('[data-video]').forEach(function(v){var s='shots/'+v.dataset.video+'.mp4';if(v.getAttribute('src')!==s){v.poster='shots/'+l+'_game.png';v.src=s}})}
 load();new MutationObserver(load).observe(r,{attributes:true,attributeFilter:['data-l']})})();
