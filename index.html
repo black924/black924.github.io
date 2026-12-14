@@ -507,6 +507,23 @@ try { var t = localStorage.getItem('hnh-theme'); if (t) document.documentElement
           </div>
         </article>
 
+        <article class="card reveal" id="app-subwaytour" data-app="subwaytour" data-tags="soon global" style="--accent:#EF7C1C; --d:.06s">
+          <div class="card-top">
+            <img class="card-icon" src="assets/apps/subwaytour.png" alt="" width="76" height="76">
+            <div class="tags"><span class="tag soon" data-i18n="t.soon">출시 예정</span></div>
+          </div>
+          <div>
+            <h3><span data-i18n="subwaytour.name">지하철관광지도</span> <small data-i18n="subwaytour.sub">Subway Tour Map</small></h3>
+            <p class="tagline" data-i18n="subwaytour.tag">역을 고르면 주변 관광지가 보이는 노선도</p>
+          </div>
+          <p class="desc" data-i18n="subwaytour.desc">노선도에서 역을 누르면 걸어갈 수 있는 관광지와 나갈 출구를 알려줘요. 가고 싶은 곳을 찜해 하루 동선으로 잇고, 다녀온 역에는 도장을 찍어요. 서울, 부산과 대만 세 도시를 볼 수 있어요.</p>
+          <div class="platforms"><span><svg><use href="#i-android"/></svg>Android</span></div>
+          <div class="actions">
+            <span class="store off"><svg><use href="#i-play"/></svg><small>Google Play · <span data-i18n="soonShort">곧 출시</span></small></span>
+            <a class="more" href="subwaytour/index.html?lang=ko" data-detail="subwaytour/index.html?lang={lang3}"><span data-i18n="more">상세 보기</span> <i aria-hidden="true">→</i></a>
+          </div>
+        </article>
+
         <article class="card reveal" id="app-liquidframe" data-app="liquidframe" data-tags="soon global" style="--accent:#1C8FD6; --d:.12s">
           <div class="card-top">
             <img class="card-icon" src="assets/apps/liquidframe.png" alt="" width="76" height="76">
@@ -591,6 +608,7 @@ try { var t = localStorage.getItem('hnh-theme'); if (t) document.documentElement
         <li><a href="remit_privacy_policy.html">Remit</a></li>
         <li><a href="pockle/privacy.html">Pockle</a> · <a href="pockle/terms.html">Terms</a></li>
         <li><a href="brainypang/privacy.html">Brainy Pang</a> · <a href="brainypang/terms.html">Terms</a></li>
+        <li><a href="subwaytour/privacy.html"><span data-i18n="subwaytour.name">지하철관광지도</span></a></li>
         <li><a href="liquidframe/privacy.html">Liquid Frame</a> · <a href="liquidframe/terms.html">Terms</a></li>
         <li data-region="kr"><a href="today_school_privacy_policy.html">스쿨릿</a></li>
       </ul>
@@ -626,6 +644,10 @@ try { var t = localStorage.getItem('hnh-theme'); if (t) document.documentElement
       'pockle.desc': '링크·글·사진·파일을 공유하면 날짜별 타임라인에 모여요. 사진 속 글자는 기기에서 읽고, 서버도 계정도 없어요.',
       'brainypang.tag': '줄의 합을 맞추는 숫자 카드 퍼즐',
       'brainypang.desc': '숫자 카드를 놓아 가로줄과 세로줄의 합을 맞춰요. 모찌와 함께 5개 월드 200 스테이지를 지나고, 매일 열리는 오늘의 퍼즐로 시간 랭킹에 도전하세요.',
+      'subwaytour.name': '지하철관광지도',
+      'subwaytour.sub': 'Subway Tour Map',
+      'subwaytour.tag': '역을 고르면 주변 관광지가 보이는 노선도',
+      'subwaytour.desc': '노선도에서 역을 누르면 걸어갈 수 있는 관광지와 나갈 출구를 알려줘요. 가고 싶은 곳을 찜해 하루 동선으로 잇고, 다녀온 역에는 도장을 찍어요. 서울, 부산과 대만 세 도시를 볼 수 있어요.',
       'liquidframe.tag': '기울이면 출렁이는 물 배경화면',
       'liquidframe.desc': '폰을 기울이고 흔들면 화면 속 물이 진짜처럼 출렁여요. 러버덕·진주, 내 사진으로 만든 아크릴 참이 물 위를 떠다니는 라이브 배경화면.',
       'about.title': '작고 단단한 앱을<br>만드는 팀',
@@ -661,6 +683,10 @@ try { var t = localStorage.getItem('hnh-theme'); if (t) document.documentElement
       'pockle.desc': 'Share links, text, photos and files and they gather on a daily timeline. Text in photos is read on-device — no server, no account.',
       'brainypang.tag': 'A number card puzzle where every line adds up',
       'brainypang.desc': 'Place number cards so every row and column hits its total. Travel 5 worlds and 200 stages with Mochi, and race the clock on a new daily puzzle every day.',
+      'subwaytour.name': 'Subway Tour Map',
+      'subwaytour.sub': '지하철관광지도',
+      'subwaytour.tag': 'A subway map that shows what’s around each station',
+      'subwaytour.desc': 'Tap a station to see places within walking distance and which exit to take. Save the ones you like, join them into a day’s route, and stamp each station you visit. Covers Seoul, Busan and three cities in Taiwan.',
       'liquidframe.tag': 'A live wallpaper of sloshing water',
       'liquidframe.desc': 'Tilt and shake your phone and the water sloshes like the real thing. Rubber ducks, pearls and acrylic charms made from your own photos float along.',
       'about.title': 'A small team building<br>small, solid apps',
@@ -696,6 +722,10 @@ try { var t = localStorage.getItem('hnh-theme'); if (t) document.documentElement
       'pockle.desc': 'リンク・テキスト・写真・ファイルを共有すると日付ごとのタイムラインに集まります。写真の文字は端末内で読み取り、サーバーもアカウントもありません。',
       'brainypang.tag': '列の合計をそろえる数字カードパズル',
       'brainypang.desc': '数字カードを置いて、横と縦の列の合計をそろえよう。モチと一緒に5つのワールド・200ステージを進み、毎日の「今日のパズル」でタイムランキングに挑戦。',
+      'subwaytour.name': 'Subway Tour Map',
+      'subwaytour.sub': '지하철관광지도',
+      'subwaytour.tag': '駅を選ぶと周辺の観光地が見える路線図',
+      'subwaytour.desc': '路線図で駅をタップすると、歩いて行ける観光地と最寄りの出口がわかります。行きたい場所を保存して1日のルートにつなぎ、訪れた駅にはスタンプを。ソウル、釜山と台湾の3都市に対応。',
       'liquidframe.tag': '傾けると揺れる水のライブ壁紙',
       'liquidframe.desc': 'スマホを傾けたり振ったりすると、画面の水が本物のように揺れます。ラバーダックや真珠、自分の写真で作ったアクリルチャームが水に浮かびます。',
       'about.title': '小さくて頼れる<br>アプリをつくる<br>チーム',
@@ -731,6 +761,10 @@ try { var t = localStorage.getItem('hnh-theme'); if (t) document.documentElement
       'pockle.desc': 'Teile Links, Texte, Fotos und Dateien – sie sammeln sich auf einer Tages-Timeline. Text in Fotos wird auf dem Gerät gelesen, ohne Server und Konto.',
       'brainypang.tag': 'Ein Zahlenkarten-Rätsel, bei dem jede Reihe aufgeht',
       'brainypang.desc': 'Leg Zahlenkarten so, dass jede Zeile und Spalte ihre Summe trifft. Reise mit Mochi durch 5 Welten und 200 Level und kämpf jeden Tag im Tagesrätsel gegen die Uhr.',
+      'subwaytour.name': 'Subway Tour Map',
+      'subwaytour.sub': '지하철관광지도',
+      'subwaytour.tag': 'Der U-Bahn-Plan, der zeigt, was rund um jede Station liegt',
+      'subwaytour.desc': 'Tipp auf eine Station und sieh, was du zu Fuß erreichst und welchen Ausgang du nimmst. Speichere Orte, verbinde sie zu einer Tagesroute und stemple besuchte Stationen. Für Seoul, Busan und drei Städte in Taiwan.',
       'liquidframe.tag': 'Live-Hintergrund mit schwappendem Wasser',
       'liquidframe.desc': 'Neige und schüttle dein Handy – das Wasser schwappt wie echtes. Quietscheentchen, Perlen und Acryl-Anhänger aus deinen Fotos treiben darin.',
       'about.title': 'Ein kleines Team<br>für solide Apps',
@@ -746,11 +780,11 @@ try { var t = localStorage.getItem('hnh-theme'); if (t) document.documentElement
   // 궤도·띠에 쓰는 앱 순서. 바깥 고리를 먼저 채운다.
   var APPS = {
     noiselog: 'assets/apps/noiselog.png', vinylwave: 'assets/apps/vinylwave.png', bannyeo: 'assets/apps/bannyeo.png',
-    schoolit: 'assets/apps/schoolit.png', defectchecker: 'assets/apps/defectchecker.png', breeze: 'assets/apps/breeze.png', remit: 'assets/apps/remit.png', pockle: 'assets/apps/pockle.png', brainypang: 'assets/apps/brainypang.png',
+    schoolit: 'assets/apps/schoolit.png', defectchecker: 'assets/apps/defectchecker.png', breeze: 'assets/apps/breeze.png', remit: 'assets/apps/remit.png', pockle: 'assets/apps/pockle.png', brainypang: 'assets/apps/brainypang.png', subwaytour: 'assets/apps/subwaytour.png',
     chaeum: 'assets/apps/chaeum.png', liquidframe: 'assets/apps/liquidframe.png'
   };
-  var ORBIT_ORDER = ['noiselog', 'vinylwave', 'liquidframe', 'bannyeo', 'brainypang', 'schoolit', 'chaeum', 'defectchecker', 'breeze', 'pockle', 'remit'];
-  var MARQUEE_ORDER = ['noiselog', 'defectchecker', 'breeze', 'bannyeo', 'vinylwave', 'brainypang', 'liquidframe', 'chaeum', 'pockle', 'remit', 'schoolit'];
+  var ORBIT_ORDER = ['noiselog', 'vinylwave', 'liquidframe', 'bannyeo', 'brainypang', 'schoolit', 'chaeum', 'defectchecker', 'breeze', 'subwaytour', 'pockle', 'remit'];
+  var MARQUEE_ORDER = ['noiselog', 'defectchecker', 'breeze', 'bannyeo', 'vinylwave', 'brainypang', 'subwaytour', 'liquidframe', 'chaeum', 'pockle', 'remit', 'schoolit'];
   var KR_ONLY = { defectchecker: 1, breeze: 1, schoolit: 1 };
   var NAMES_FIXED = { defectchecker: '셀프사전점검', breeze: 'Breeze', vinylwave: 'Vinyl Wave', remit: 'Remit', pockle: 'Pockle', brainypang: 'Brainy Pang', liquidframe: 'Liquid Frame', schoolit: '스쿨릿' };
 
