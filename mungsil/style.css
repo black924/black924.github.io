@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Huninn&family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap');
 /* 색은 앱의 설정 판에서 가져왔다. 첫 화면에서 털색을 고르면 페이지도 같은 색을 입는다(data-fur) */
 :root{--panel:#FFF0DB;--deep:#FBE3C6;--ink:#4E3324;--soft:#7B5A46;--pink:#F0808B;--on:#4A1D22;--line:rgba(78,51,36,.16);color-scheme:light;
 --disp:"Jua","Apple SD Gothic Neo",sans-serif;--sans:"Gowun Dodum","Apple SD Gothic Neo",system-ui,sans-serif;--gut:max(22px,env(safe-area-inset-left,0px))}
@@ -10,8 +11,14 @@ body{margin:0;background:var(--panel);color:var(--ink);font:18px/1.75 var(--sans
 a{color:inherit}img,video{display:block;max-width:100%;height:auto}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:10px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 var(--gut)}
-.L{display:none}html[data-l=ko] .L[lang=ko],html[data-l=en] .L[lang=en]{display:block}
-html[data-l=ko] span.L[lang=ko],html[data-l=en] span.L[lang=en]{display:inline}
+.L{display:none}html[data-l=ko] .L[lang=ko],html[data-l=en] .L[lang=en],html[data-l=ja] .L[lang=ja],html[data-l=zh-Hans] .L[lang=zh-Hans],html[data-l=zh-Hant] .L[lang=zh-Hant]{display:block}
+html[data-l=ko] span.L[lang=ko],html[data-l=en] span.L[lang=en],html[data-l=ja] span.L[lang=ja],html[data-l=zh-Hans] span.L[lang=zh-Hans],html[data-l=zh-Hant] span.L[lang=zh-Hant]{display:inline}
+/* 일본어, 중국어: 둥근 글꼴. 라틴 글자는 Jua 그대로 */
+html[data-l=ja]{--disp:"Jua","Zen Maru Gothic",sans-serif;--sans:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
+html[data-l=zh-Hans]{--disp:"Jua","ZCOOL KuaiLe",sans-serif;--sans:"Noto Sans SC","PingFang SC",sans-serif}
+html[data-l=zh-Hant]{--disp:"Jua","Huninn",sans-serif;--sans:"Noto Sans TC","PingFang TC",sans-serif}
+html[data-l=ja] h1,html[data-l=ja] h2,html[data-l=ja] h3,html[data-l=ja] .btn,html[data-l=ja] summary{font-weight:700}
+html[data-l=ja] body,html[data-l=zh-Hans] body,html[data-l=zh-Hant] body{word-break:normal;line-break:strict}
 h1,h2,h3{margin:0;font-family:var(--disp);font-weight:400;line-height:1.22;text-wrap:balance}
 strong{font-weight:700}
 .fringe{display:block;width:100%;height:46px;color:var(--panel);pointer-events:none}
