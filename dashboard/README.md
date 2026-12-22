@@ -96,7 +96,7 @@ One-time steps (project `auto-posting-a970b`):
    firebase functions:secrets:set ADMOB_OAUTH_CLIENT_SECRET --project auto-posting-a970b
    ```
 5. Deploy: `sh scripts/firebase.sh deploy --only functions --project auto-posting-a970b`
-6. Dashboard (`npm run dev:live`) → 데이터 연동 상태 → **AdMob 연결**, sign in with the Google account that owns AdMob
+6. Dashboard (`npm run dev:live`) → sync status in the top bar → **AdMob 연결**, sign in with the Google account that owns AdMob
    (it must also be on the allowlist). The first sync runs immediately.
 
 If the AdMob account's reporting time zone is not Seoul, the sync card shows a warning; change it in AdMob settings.

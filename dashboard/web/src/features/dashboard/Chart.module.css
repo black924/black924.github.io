@@ -1,0 +1,95 @@
+.chart { position: relative; min-width: 0; }
+
+.chart svg {
+  display: block;
+  max-width: 100%;
+  border-radius: 6px;
+  touch-action: pan-y;
+}
+
+.grid { stroke: var(--divider); }
+.axis { stroke: var(--prev-line); stroke-opacity: 0.6; }
+
+.tick {
+  fill: var(--text-faint);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tickNow { fill: var(--text); font-weight: 700; }
+
+.prevLine,
+.curLine,
+.outlook { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+
+.prevLine { stroke: var(--prev-line); }
+.curLine { stroke: var(--text); stroke-width: 3; }
+.outlook { stroke: var(--text); stroke-dasharray: 2 6; }
+
+.endLabel {
+  fill: var(--text-muted);
+  font-size: 14px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+.endStrong { fill: var(--text); font-weight: 700; }
+
+.cross { stroke: var(--prev-line); }
+.curDot { fill: var(--text); stroke: var(--surface); stroke-width: 2; }
+.prevDot { fill: var(--prev-line); stroke: var(--surface); stroke-width: 2; }
+
+.cursor {
+  fill: var(--text);
+  stroke: var(--surface);
+  stroke-width: 2;
+  animation: blink 1.2s steps(1) infinite;
+}
+
+@keyframes blink { 50% { fill-opacity: 0.25; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor { animation: none; }
+}
+
+.ghost { fill: var(--prev); }
+.band { fill: var(--surface-sunk); }
+
+.empty {
+  position: absolute;
+  inset: 40% 0 auto;
+  margin: 0;
+  text-align: center;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.tip {
+  position: absolute;
+  top: 8px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 176px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+  font-size: 14px;
+  color: var(--text-3);
+  pointer-events: none;
+}
+
+.tipTitle { font-weight: 700; color: var(--text); }
+
+.tipRow { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.tipRow i { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.tipRow b { margin-left: auto; padding-left: 16px; color: var(--text); font-weight: 600; }
+.tipDiff { padding-top: 4px; border-top: 1px solid var(--divider); }
+.tipDiff .up { color: var(--up); }
+.tipDiff .down { color: var(--down); }

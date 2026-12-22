@@ -2,8 +2,11 @@
 
 *,
 *::before,
-*::after {
-  box-sizing: border-box;
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
 }
 
 html,
@@ -12,82 +15,84 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.5;
+  word-break: keep-all;
   -webkit-font-smoothing: antialiased;
 }
 
-body {
-  overflow-x: hidden;
-}
+body { overflow-x: clip; }
 
-button {
-  font: inherit;
-  color: inherit;
-}
+button { font: inherit; color: inherit; }
 
-/* No blue tap flash or focus box on click/touch; keyboard focus still gets an outline. */
-html {
-  -webkit-tap-highlight-color: transparent;
-}
-
-:focus:not(:focus-visible) {
-  outline: none;
-}
+:focus:not(:focus-visible) { outline: none; }
 
 :focus-visible {
-  outline: 2px solid var(--ad-light);
+  outline: 2px solid var(--text);
   outline-offset: 2px;
 }
 
-@media (hover: none) {
-  :focus-visible { outline: none; }
-}
-
-.num {
-  font-family: var(--font-num);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.01em;
-}
+/* Numbers that line up in columns. Large standalone figures keep proportional digits. */
+.num { font-variant-numeric: tabular-nums; }
 
 .card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  padding: 22px;
   min-width: 0;
+  padding: 24px;
+  background: var(--surface);
+  border-radius: var(--radius-card);
 }
 
 .card-title {
-  margin: 0 0 16px;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text);
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
+  gap: 4px 12px;
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .card-sub {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 400;
+  letter-spacing: 0;
   color: var(--text-muted);
 }
 
-.est {
+/* Segmented control: period, chart view, platform, theme. */
+.seg {
   display: inline-flex;
-  align-items: center;
-  height: 18px;
-  padding: 0 6px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--text-faint);
-  vertical-align: middle;
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--surface-sunk);
+}
+
+.seg button {
+  min-height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 600;
   white-space: nowrap;
+  cursor: pointer;
+}
+
+.seg button:hover { color: var(--text); }
+
+.seg button[aria-pressed='true'],
+.seg button[aria-selected='true'] {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 3px rgba(17, 17, 20, 0.14);
+}
+
+@media (hover: none) {
+  .seg button { min-height: 38px; }
 }
 
 .sr-only {
@@ -95,6 +100,10 @@ html {
   width: 1px;
   height: 1px;
   overflow: hidden;
-  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
   white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .card { padding: 20px 16px; }
 }

@@ -1,0 +1,13 @@
+.delta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.delta > span:first-child:not(:only-child) { font-size: 0.75em; }
+.up { color: var(--up); }
+.down { color: var(--down); }

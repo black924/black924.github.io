@@ -3,7 +3,7 @@
 import { addDays, kstDateKey, kstParts, kstStartOfDay, shortDay } from '../lib/kst';
 import { byAppOrder } from './appOrder';
 import type {
-  AdUnitRow, AppInfo, AppRow, Bucket, DailyDoc, DashboardData, DataStatus, Period, RawData, Split, Store,
+  AdUnitRow, AppInfo, AppRow, Bucket, DailyDoc, DashboardData, DataStatus, HourlyDoc, Period, RawData, Split, Store,
   StoreSummary, SyncInfo, SyncSource,
 } from './types';
 
@@ -14,6 +14,10 @@ const COMPARE_LABEL: Record<Period, string> = {
   month: '지난달 같은 기간 대비',
 };
 const PREV_LABEL: Record<Period, string> = { today: '어제', yesterday: '그제', '7d': '이전 7일', month: '지난달' };
+
+/** Days of per-app history shown next to every app. dailyWindow() always covers them. */
+export const HISTORY_DAYS = 14;
+const AVERAGE_DAYS = 7;
 
 const SYNC_ORDER: SyncSource[] = ['admob', 'google_play', 'app_store', 'reconcile'];
 
@@ -85,9 +89,42 @@ function dayFraction(now: Date): number {
   return (now.getTime() - kstStartOfDay(now).getTime()) / 86_400_000;
 }
 
+const scale = (s: Split, w: Split): Split => ({
+  ad: Math.round(s.ad * w.ad),
+  inapp: Math.round(s.inapp * w.inapp),
+  paid: Math.round(s.paid * w.paid),
+});
+
+/** Revenue of one day up to `now`'s time of day, from its hourly docs (the current hour is prorated). */
+function splitUntil(hours: HourlyDoc[], now: Date): Split {
+  const { hour, minute } = kstParts(now);
+  const out = zero();
+  for (const h of hours) {
+    if (h.hour < hour) add(out, h);
+    else if (h.hour === hour) {
+      const w = minute / 60;
+      add(out, scale(h, { ad: w, inapp: w, paid: w }));
+    }
+  }
+  return out;
+}
+
+/**
+ * Share of yesterday's revenue earned by this time of day, per type. Hourly docs have no app split, so
+ * this share is applied to each app's day: the per-app comparison then follows the same curve as the total.
+ * Falls back to the elapsed share of the day for a type without hourly data.
+ */
+function elapsedShare(hours: HourlyDoc[], now: Date): Split {
+  const until = splitUntil(hours, now);
+  const day = zero();
+  for (const h of hours) add(day, h);
+  const of = (k: keyof Split) => (day[k] > 0 ? Math.min(1, Math.max(0, until[k] / day[k])) : dayFraction(now));
+  return { ad: of('ad'), inapp: of('inapp'), paid: of('paid') };
+}
+
 export function buildDashboard(raw: RawData, period: Period, now: Date): DashboardData {
   const today = kstDateKey(now);
-  const { hour, minute } = kstParts(now);
+  const { hour } = kstParts(now);
   const { days, prevDays } = periodDays(period, now);
 
   // Index daily docs by date.
@@ -168,26 +205,32 @@ export function buildDashboard(raw: RawData, period: Period, now: Date): Dashboa
   for (const d of current) add(totals, dailySplit(d));
 
   // Comparison: same elapsed time in the previous window.
-  let previousTotal = 0;
-  if (period === 'today') {
-    const yesterday = prevDays[0];
-    const yHours = raw.hourly.filter((h) => h.date === yesterday);
-    if (yHours.length > 0) {
-      for (const h of yHours) {
-        const t = h.ad + h.inapp + h.paid;
-        if (h.hour < hour) previousTotal += t;
-        else if (h.hour === hour) previousTotal += Math.round((t * minute) / 60);
-      }
-    } else {
-      previousTotal = Math.round(sum(byDate.get(yesterday)?.split ?? zero()) * dayFraction(now));
+  const whole: Split = { ad: 1, inapp: 1, paid: 1 };
+  const linear: Split = { ad: dayFraction(now), inapp: dayFraction(now), paid: dayFraction(now) };
+  const splitOf = (d: string) => byDate.get(d)?.split ?? zero();
+  const lastPrev = prevDays[prevDays.length - 1];
+  const prevHours = period === 'today' ? raw.hourly.filter((h) => h.date === lastPrev) : [];
+  // The comparison day that matches today only counts up to this time of day.
+  const lastWeight = period === 'yesterday' ? whole : prevHours.length ? elapsedShare(prevHours, now) : linear;
+  const previous = zero();
+  if (prevHours.length) add(previous, splitUntil(prevHours, now));
+  else for (const d of prevDays) add(previous, scale(splitOf(d), d === lastPrev ? lastWeight : whole));
+
+  // Still to come in this period, if it follows its reference.
+  let remaining: Split | null = null;
+  if (period === 'today' && byDate.has(lastPrev)) {
+    const day = splitOf(lastPrev);
+    const done = scale(day, lastWeight);
+    remaining = { ad: day.ad - done.ad, inapp: day.inapp - done.inapp, paid: day.paid - done.paid };
+  } else if (period === 'month') {
+    const full = Array.from({ length: AVERAGE_DAYS }, (_, i) => addDays(today, -1 - i)).filter((d) => byDate.has(d));
+    if (full.length) {
+      const total = zero();
+      for (const d of full) add(total, splitOf(d));
+      const { year, month, day } = kstParts(now);
+      const daysLeft = (daysInMonth(year, month) - day + (1 - dayFraction(now))) / full.length;
+      remaining = scale(total, { ad: daysLeft, inapp: daysLeft, paid: daysLeft });
     }
-  } else if (period === 'yesterday') {
-    previousTotal = sum(byDate.get(prevDays[0])?.split ?? zero());
-  } else {
-    prevDays.forEach((d, i) => {
-      const t = sum(byDate.get(d)?.split ?? zero());
-      previousTotal += i === prevDays.length - 1 ? Math.round(t * dayFraction(now)) : t;
-    });
   }
 
   // Ad sources
@@ -211,7 +254,8 @@ export function buildDashboard(raw: RawData, period: Period, now: Date): Dashboa
 
   // Apps (include apps with no revenue yet, and unknown appIds found in daily docs)
   const appsById: Record<string, AppInfo> = Object.fromEntries(raw.apps.map((a) => [a.id, a]));
-  const emptyRow = (app: AppInfo): AppRow => ({ app, ...zero(), stores: { google: 0, apple: 0 }, adUnits: [], prev: null });
+  const historyDays = Array.from({ length: HISTORY_DAYS }, (_, i) => addDays(today, i - HISTORY_DAYS + 1));
+  const emptyRow = (app: AppInfo): AppRow => ({ app, ...zero(), stores: { google: 0, apple: 0 }, adUnits: [], prev: null, history: historyDays.map((date) => ({ date, partial: date === today, ...zero() })) });
   const rows = new Map<string, AppRow>(raw.apps.map((a) => [a.id, emptyRow(a)]));
   const unitsByApp = new Map<string, Map<string, AdUnitRow>>();
   for (const d of current) {
@@ -233,25 +277,28 @@ export function buildDashboard(raw: RawData, period: Period, now: Date): Dashboa
     rows.get(appId)!.adUnits = [...units.values()].sort((a, b) => b.earningsMicros - a.earningsMicros || b.impressions - a.impressions);
   }
 
-  // Same app numbers for the comparison window. Like previousTotal, the day that matches today
-  // only counts the share of the day that has elapsed (yesterday's comparison counts whole days).
-  const lastPrev = prevDays[prevDays.length - 1];
-  const prevWeight = (date: string) => (period !== 'yesterday' && date === lastPrev ? dayFraction(now) : 1);
+  // Same app numbers for the comparison window, cut at the same point in time as `previous`.
   const prevDaySet = new Set(prevDays);
   const prevUnitsByApp = new Map<string, Map<string, AdUnitRow>>();
   for (const d of raw.daily) {
     const row = rows.get(d.appId);
     if (!row || !prevDaySet.has(d.date)) continue;
-    const w = prevWeight(d.date);
-    const p = (row.prev ??= { ad: 0, stores: { google: 0, apple: 0 }, adUnits: [] });
-    p.ad += Math.round(d.ad.totalMicros * w);
-    p.stores.google += Math.round((d.inapp.google + d.paid.google) * w);
-    p.stores.apple += Math.round((d.inapp.apple + d.paid.apple) * w);
+    const w = d.date === lastPrev ? lastWeight : whole;
+    const p = (row.prev ??= { ...zero(), stores: { google: 0, apple: 0 }, adUnits: [] });
+    add(p, scale(dailySplit(d), w));
+    for (const st of ['google', 'apple'] as const) p.stores[st] += Math.round(d.inapp[st] * w.inapp) + Math.round(d.paid[st] * w.paid);
     const units = prevUnitsByApp.get(d.appId) ?? new Map<string, AdUnitRow>();
-    addUnits(units, d, w);
+    addUnits(units, d, w.ad);
     prevUnitsByApp.set(d.appId, units);
   }
   for (const [appId, units] of prevUnitsByApp) rows.get(appId)!.prev!.adUnits = [...units.values()];
+
+  const historyIndex = new Map(historyDays.map((d, i) => [d, i]));
+  for (const d of raw.daily) {
+    const i = historyIndex.get(d.date);
+    const row = rows.get(d.appId);
+    if (i !== undefined && row) add(row.history[i], dailySplit(d));
+  }
   const appRows = [...rows.values()].sort((a, b) => byAppOrder(a.app.id, b.app.id));
 
   // Sync status: always list every source; missing docs mean "not connected yet".
@@ -266,7 +313,9 @@ export function buildDashboard(raw: RawData, period: Period, now: Date): Dashboa
     now,
     buckets,
     totals,
-    previousTotal,
+    previous,
+    previousTotal: sum(previous),
+    remaining,
     compareLabel: COMPARE_LABEL[period],
     prevLabel: PREV_LABEL[period],
     hasEstimated: buckets.some((b) => !b.future && b.status === 'estimated') || current.some((d) => d.status === 'estimated'),

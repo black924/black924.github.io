@@ -15,3 +15,12 @@ export function useLocation() {
   }, []);
   return loc;
 }
+
+/** Sets or removes one query parameter of the current page without adding a history entry. */
+export function setParam(name: string, value: string | null) {
+  const url = new URL(window.location.href);
+  if (value === null) url.searchParams.delete(name);
+  else url.searchParams.set(name, value);
+  window.history.replaceState(null, '', url.pathname + url.search);
+  window.dispatchEvent(new PopStateEvent('popstate'));
+}

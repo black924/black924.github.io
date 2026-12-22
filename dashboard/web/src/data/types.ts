@@ -148,7 +148,13 @@ export interface AppRow extends Split {
   stores: Record<Store, number>; // in-app + paid per store
   adUnits: AdUnitRow[]; // summed over the period, highest earnings first
   /** Same numbers for the comparison window (same elapsed time); null = no data for this app then. */
-  prev: { ad: number; stores: Record<Store, number>; adUnits: AdUnitRow[] } | null;
+  prev: (Split & { stores: Record<Store, number>; adUnits: AdUnitRow[] }) | null;
+  history: HistoryDay[]; // the last HISTORY_DAYS days, whatever the period is; today last
+}
+
+export interface HistoryDay extends Split {
+  date: string;
+  partial: boolean; // today, still filling up
 }
 
 export interface DashboardData {
@@ -156,7 +162,13 @@ export interface DashboardData {
   now: Date;
   buckets: Bucket[];
   totals: Split;
+  previous: Split; // comparison window, same elapsed time
   previousTotal: number;
+  /**
+   * What is still to come in this period if it follows the reference: the rest of yesterday (today),
+   * or the average of the last 7 full days (month). Null for finished periods or without a reference.
+   */
+  remaining: Split | null;
   compareLabel: string;
   prevLabel: string; // legend name of the grey comparison bars
   hasEstimated: boolean;

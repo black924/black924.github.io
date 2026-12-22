@@ -26,6 +26,20 @@
     "playPackage": "com.hnh.vinylwave"
   },
   {
+    "id": "mungsil",
+    "name": "뭉실",
+    "platform": [
+      "ios"
+    ],
+    "iconColor": "#F0A9A0",
+    "appStoreAppId": "6848415795",
+    "iconUrl": "https://hnh-labs.com/assets/apps/mungsil.png",
+    "appStoreBundleId": "com.hnh.mungsil",
+    "admobAppIds": [
+      "ca-app-pub-3172089365303130~5379112199"
+    ]
+  },
+  {
     "id": "brainypang",
     "name": "Brainy Pang",
     "platform": [
@@ -39,7 +53,8 @@
       "ca-app-pub-3172089365303130~1202810453"
     ],
     "iconUrl": "https://hnh-labs.com/assets/apps/brainypang.png",
-    "appStoreBundleId": "com.hnh.brainypang"
+    "appStoreBundleId": "com.hnh.brainypang",
+    "appStoreAppId": "6845352593"
   },
   {
     "id": "pockle",

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useAuth, type SessionUser } from '../../app/auth';
+import { relativeTime } from '../../lib/format';
 import { kstDateKey } from '../../lib/kst';
 import appsJson from '../../data/apps.json';
 import type { AppInfo } from '../../data/types';
@@ -7,7 +8,7 @@ import { byAppOrder } from '../../data/appOrder';
 import { useAnalytics, type RealtimeApp } from '../../data/analytics';
 import { AppIcon } from '../dashboard/AppIcon';
 import { Header } from '../dashboard/Header';
-import { useScrolled } from '../dashboard/DashboardPage';
+import { timeLabel } from '../dashboard/SyncStatus';
 import page from '../dashboard/DashboardPage.module.css';
 import { sceneFor } from './scenes';
 import { MAX_AVATARS } from './sim';
@@ -25,7 +26,6 @@ interface Place {
 
 export function FunPage({ user }: { user: SessionUser }) {
   const { signOut } = useAuth();
-  const scrolled = useScrolled();
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
     const t = window.setInterval(() => setNow(new Date()), 30_000);
@@ -45,14 +45,11 @@ export function FunPage({ user }: { user: SessionUser }) {
   }, [state.realtime, state.daily]);
 
   const total = state.realtime?.activeUsers ?? 0;
+  const updatedAt = state.realtime?.updatedAt ?? null;
 
   return (
     <>
-      <div className={`${page.headerBar} ${scrolled ? page.scrolled : ''}`}>
-        <div className={page.headerInner}>
-          <Header screen="fun" now={now} email={user.email} photoURL={user.photoURL} onLogout={signOut} />
-        </div>
-      </div>
+      <Header screen="fun" now={now} user={user} onLogout={signOut} />
       <div className={page.page}>
         {state.realtime?.error && (
           <p className={page.error} role="alert">
@@ -63,10 +60,21 @@ export function FunPage({ user }: { user: SessionUser }) {
           <p className={page.loading} role="status">데이터 불러오는 중…</p>
         ) : (
           <>
-            <p className={s.intro}>
-              지난 30분 동안 앱을 쓴 사람 수만큼 아바타가 돌아다닙니다. 머리 위는 접속 국가와 플랫폼이에요. 지금 모두{' '}
-              <b className="num">{fmt(total)}</b>명.
-            </p>
+            <div className={s.top}>
+              <p className={s.intro}>
+                지난 30분 동안 앱을 쓴 사람 수만큼 아바타가 돌아다닙니다. 머리 위는 접속 국가와 플랫폼이에요. 지금 모두{' '}
+                <b className="num">{fmt(total)}</b>명.
+              </p>
+              <p className={`num ${s.updated}`}>
+                {updatedAt ? (
+                  <>
+                    최근 업데이트 <b>{timeLabel(updatedAt, now)}</b> ({relativeTime(updatedAt, now)})
+                  </>
+                ) : (
+                  '아직 받은 데이터가 없습니다'
+                )}
+              </p>
+            </div>
             <div className={s.grid}>
               {places.map((pl, i) => (
                 <PlaceCard key={pl.app.id} place={pl} seed={i + 1} />

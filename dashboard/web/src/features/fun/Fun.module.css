@@ -1,10 +1,22 @@
-.intro {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 14px;
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 24px;
+  margin: 4px 0 20px;
 }
 
-.intro b { color: var(--text); font-weight: 600; }
+.intro {
+  margin: 0;
+  color: var(--text-3);
+  font-size: 16px;
+}
+
+.updated { margin: 0; color: var(--text-muted); font-size: 14px; white-space: nowrap; }
+
+.intro b,
+.updated b { color: var(--text); font-weight: 600; }
 
 .grid {
   display: grid;
@@ -34,7 +46,7 @@
 
 .name {
   margin: 0;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 700;
   color: var(--text);
   overflow: hidden;
@@ -42,7 +54,7 @@
   white-space: nowrap;
 }
 
-.scene { display: block; font-size: 12px; color: var(--text-faint); }
+.scene { display: block; font-size: 13px; color: var(--text-faint); }
 
 .count {
   display: flex;
@@ -55,7 +67,7 @@
 }
 
 .count b { font-size: 20px; font-weight: 600; color: var(--text); margin-right: 2px; }
-.split { font-size: 12px; color: var(--text-faint); }
+.split { font-size: 13px; color: var(--text-faint); }
 .and { color: var(--android-text); }
 .ios { color: var(--ios-text); }
 .muted { color: var(--text-faint); }
@@ -64,7 +76,6 @@
   position: relative;
   border-radius: var(--radius-box);
   overflow: hidden;
-  border: 1px solid var(--border);
   background: var(--surface-sunk);
 }
 
@@ -83,11 +94,11 @@
   transform: translateX(-50%);
   padding: 4px 12px;
   border-radius: var(--radius-pill);
-  background: rgba(10, 12, 17, 0.72);
-  color: var(--text-2);
-  font-size: 12px;
+  background: rgba(17, 17, 20, 0.78);
+  color: #f4f4f6;
+  font-size: 13px;
   white-space: nowrap;
   pointer-events: none;
 }
 
-.note { margin: 0; font-size: 12px; color: var(--text-faint); }
+.note { margin: 0; font-size: 13px; color: var(--text-faint); }

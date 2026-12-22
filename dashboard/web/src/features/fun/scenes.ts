@@ -468,6 +468,126 @@ const liquidframe: Scene = {
   },
 };
 
+// ---------- 뭉실: a room filled by one huge ball of fur ----------
+
+const mungsil: Scene = {
+  name: '털뭉치 쓰다듬는 방',
+  area: FLOOR,
+  draw(p, t) {
+    p.r(0, 0, 192, 72, '#f6d9c4');
+    for (let x = 6; x < 192; x += 16) p.r(x, 0, 6, 72, '#f9e2d1');
+    p.r(0, 66, 192, 6, '#e6bfa6');
+    windowPane(p, 10, 12, 26, 26, '#a9dcf5', '#ffffff');
+    p.r(12, 30, 10, 3, '#ffffff');
+    p.r(166, 34, 18, 2, '#b98363');
+    plant(p, 171, 19, t);
+    // the body breathes, with tufts sticking out along its edge
+    const cx = 100;
+    const cy = 44;
+    const ry = 32 + Math.round(Math.sin(t * 1.6));
+    const rx = 52;
+    for (let i = 0; i < 44; i++) {
+      const a = Math.PI + (i / 43) * Math.PI;
+      const sway = Math.sin(t * 2 + i * 0.6);
+      const ex = cx + Math.cos(a) * rx;
+      const ey = cy + Math.sin(a) * ry;
+      p.line(Math.round(ex), Math.round(ey), Math.round(ex + Math.cos(a) * 4 + sway), Math.round(ey + Math.sin(a) * 4), '#f3e2cc');
+    }
+    p.disc(cx, cy, rx, '#fbf0df', ry);
+    p.r(cx - rx, cy, rx * 2 + 1, 28, '#fbf0df');
+    // a stroke travels over the fur and leaves a darker trail
+    const hand = ((t * 16) % 120) - 60;
+    for (let i = 0; i < 90; i++) {
+      const fx = cx - 48 + ((i * 37) % 97);
+      const fy = cy - 24 + ((i * 23) % 50);
+      const dx = (fx - cx) / rx;
+      const dy = Math.min(0, fy - cy) / ry;
+      if (dx * dx + dy * dy > 0.86) continue;
+      const near = Math.abs(fx - cx - hand) < 9 && fy < cy - 6;
+      p.line(fx, fy, fx + (near ? 4 : 1), fy + (near ? 1 : 3), near ? '#dcbf9c' : '#eddac0');
+    }
+    // face: big eyes that blink, small nose, blushing cheeks
+    const blink = t % 4.2 < 0.16;
+    for (const ex of [cx - 22, cx + 22]) {
+      if (blink) p.r(ex - 5, cy + 4, 11, 1, '#4e3324');
+      else {
+        p.disc(ex, cy + 3, 6, '#3a231c');
+        p.disc(ex, cy + 6, 3, '#8a4f40', 2);
+        p.r(ex - 4, cy - 1, 3, 3, '#ffffff');
+      }
+    }
+    p.alpha(0.5, () => {
+      p.disc(cx - 36, cy + 11, 6, '#f4a79d', 3);
+      p.disc(cx + 36, cy + 11, 6, '#f4a79d', 3);
+    });
+    p.r(cx - 2, cy + 6, 5, 2, '#e0776f');
+    p.px(cx, cy + 8, '#e0776f');
+    p.bitmap(['#...#...#', '.###.###.'], cx - 4, cy + 9, { '#': '#6b3b2e' });
+    // the petting hand
+    const hy = Math.round(cy - 24 * Math.sqrt(Math.max(0, 1 - (hand / 60) ** 2)) - 14);
+    p.bitmap(['.sss....', 'sssssss.', 'ssssssss', '.s.s.s.s'], Math.round(cx + hand - 4), hy, { s: '#f2b993' });
+    // hearts
+    for (let i = 0; i < 2; i++) {
+      const k = (t * 0.3 + i / 2) % 1;
+      p.alpha(1 - k, () => p.bitmap(['#.#', '###', '.#.'], 158 + i * 4 + Math.round(Math.sin(t * 2 + i) * 2), Math.round(34 - k * 26), { '#': '#f0808b' }));
+    }
+    p.r(0, 72, 192, 36, '#e8c9a8');
+    p.disc(96, 90, 78, '#f4a9a6', 13);
+    p.disc(96, 90, 72, '#f9c3bd', 11);
+  },
+};
+
+// ---------- Brainy Pang: number cards whose lines add up ----------
+
+const brainypang: Scene = {
+  name: '숫자 카드 퍼즐판',
+  area: FLOOR,
+  draw(p, t) {
+    p.r(0, 0, 192, 72, '#ffd9ea');
+    for (let y = 4; y < 66; y += 12) for (let x = 4 + ((y / 12) % 2) * 6; x < 192; x += 12) p.px(x, y, '#ffc2dc');
+    p.r(0, 66, 192, 6, '#f7b3d1');
+    // 3×3 board; each row adds up to the number at its end
+    const rows = [[1, 4, 2], [3, 1, 5], [2, 6, 1]];
+    const colors = ['#ff6fae', '#6b7aff', '#ffb547'];
+    p.r(58, 3, 76, 60, '#ffffff');
+    p.r(58, 63, 76, 2, '#eba0c2');
+    const step = (Math.floor(t * 1.2) + 9) % 14; // starts full, then the cards land one by one and the board stays full for a while
+    rows.forEach((row, ry) => {
+      const y = 6 + ry * 19;
+      row.forEach((n, rx) => {
+        const x = 61 + rx * 18;
+        const placed = ry * 3 + rx < step;
+        p.r(x, y, 16, 16, placed ? colors[(ry + rx) % 3] : '#f3e6ee');
+        if (placed) p.text(String(n), x + 5, y + 3, '#ffffff', 2);
+      });
+      const done = step >= ry * 3 + 3;
+      p.text(String(row[0] + row[1] + row[2]), 120, y + 3, done ? '#1f9d63' : '#c9a9ba', 2);
+    });
+    // PANG: sparks when the last line is complete
+    if (step >= 9) {
+      const k = (t * 1.2) % 1;
+      for (let i = 0; i < 10; i++) {
+        const a = (i / 10) * Math.PI * 2;
+        const d = 30 + k * 14;
+        p.alpha(1 - k, () => p.r(96 + Math.cos(a) * d * 1.3, 33 + Math.sin(a) * d * 0.7, 2, 2, colors[i % 3]));
+      }
+    }
+    // mochi friends hopping on both sides
+    [22, 150].forEach((x, i) => {
+      const hop = Math.round(Math.abs(Math.sin(t * (step >= 9 ? 5 : 2.2) + i)) * 5);
+      const y = 48 - hop;
+      p.alpha(0.25, () => p.r(x + 1, 66, 18, 2, '#a34b73'));
+      p.disc(x + 10, y + 10, 10, i ? '#fff3c9' : '#ffffff', 8);
+      p.r(x + 6, y + 8, 2, 3, '#3a2a35');
+      p.r(x + 13, y + 8, 2, 3, '#3a2a35');
+      p.r(x + 9, y + 12, 3, 1, '#3a2a35');
+      p.r(x + 3, y + 11, 2, 2, '#ffb0cf');
+      p.r(x + 16, y + 11, 2, 2, '#ffb0cf');
+    });
+    tiles(p, 72, '#e3d4f7', '#d2bff0', 12);
+  },
+};
+
 // ---------- Anything else: a small park ----------
 
 const park: Scene = {
@@ -490,7 +610,7 @@ const park: Scene = {
   },
 };
 
-const SCENES: Record<string, Scene> = { vinylwave, noiselog, defectchecker, remit, bannyeo, pockle, breeze, schoolit, liquidframe };
+const SCENES: Record<string, Scene> = { vinylwave, noiselog, defectchecker, remit, bannyeo, pockle, breeze, schoolit, liquidframe, mungsil, brainypang };
 
 export function sceneFor(appId: string): Scene {
   return SCENES[appId] ?? park;

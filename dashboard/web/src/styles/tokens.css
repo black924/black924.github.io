@@ -1,39 +1,110 @@
+/* Black and white like hnh-labs.com; color belongs to the data and the app icons. */
 :root {
-  --bg: #07080b;
-  --surface: #0f1218;
-  --surface-sunk: #0a0c11;
-  --border: #1e232d;
-  --divider: #1a1f28;
-  --text: #eceff4;
-  --text-2: #c9cfda;
-  --text-3: #a8b0be;
-  --text-muted: #8a93a3;
-  --text-faint: #7d8696; /* darkest allowed text color (4.5:1) */
+  color-scheme: light;
+  --bg: #f4f4f6;
+  --surface: #ffffff;
+  --surface-sunk: #f4f4f6;
+  --border: #e2e2e6;
+  --divider: #ececef;
+  --text: #111114;
+  --text-2: #33333a;
+  --text-3: #4c4c54;
+  --text-muted: #5f5f68;
+  --text-faint: #696972; /* lightest allowed text color (4.5:1 on --bg) */
 
-  --ad: #4f7dff;
-  --ad-light: #8eaeff;
-  --inapp: #ffb547;
-  --paid: #3dd6c4;
-  --other: #4a5468;
-  --prev: #3a4150; /* comparison-period bars without a per-type split */
-  /* Comparison-period bars per type: the series hues mixed 45% into --surface (CVD ΔE ≈ 8; stack order + 2px gaps separate them). */
-  --ad-prev: #2c4280;
-  --inapp-prev: #7b5b2d;
-  --paid-prev: #246a65;
-  --android: #27a862; /* Android marks (validated with --ios on --surface) */
-  --ios: #5d7fe8;
-  --android-text: #5ccb8f; /* same hues, lighter for small text (4.5:1) */
-  --ios-text: #93adff;
+  /* Revenue types (validated as a set on --surface: CVD ΔE 11.9 light, 13.0 dark). */
+  --ad: #2f6bff;
+  --ad-light: #9dbbff;
+  --inapp: #f08a00;
+  --paid: #00a48c;
+  --other: #b9b9c1;
+  --prev: #dadae0; /* comparison bars */
+  --prev-line: #8a8a90; /* comparison line */
 
-  --up: #3fd68f;
-  --up-bg: rgba(63, 214, 143, 0.12);
-  --down: #ff7a7a;
-  --down-bg: rgba(255, 122, 122, 0.12);
+  --android: #159a55; /* validated with --ios on --surface */
+  --ios: #4d74f0;
+  --android-text: #0b7a40;
+  --ios-text: #3458cf;
 
-  --radius-card: 20px;
+  --up: #0a7a3c;
+  --up-bg: #e6f4ec;
+  --down: #c62f38;
+  --down-bg: #fcebec;
+  --warn: #8f5a00;
+  --warn-bg: #fdf1da;
+
+  --shadow-pop: 0 12px 40px rgba(17, 17, 20, 0.16);
+  --radius-card: 16px;
   --radius-box: 12px;
   --radius-pill: 999px;
 
-  --font-body: 'Noto Sans KR', system-ui, -apple-system, sans-serif;
-  --font-num: 'Space Grotesk', 'Noto Sans KR', system-ui, sans-serif;
+  --font-body: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  --font-num: var(--font-body);
+}
+
+/* The dark values appear twice: OS setting, and the manual choice, which wins both ways. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #111114;
+    --surface: #1a1a1f;
+    --surface-sunk: #24242a;
+    --border: #2f2f37;
+    --divider: #27272e;
+    --text: #f4f4f6;
+    --text-2: #d8d8de;
+    --text-3: #b9b9c1;
+    --text-muted: #a3a3ac;
+    --text-faint: #96969f;
+    --ad: #4f86ff;
+    --ad-light: #a9c4ff;
+    --inapp: #e08519;
+    --paid: #10a894;
+    --other: #63636d;
+    --prev: #3a3a43;
+    --prev-line: #85858f;
+    --android: #27a862;
+    --ios: #5d7fe8;
+    --android-text: #5ccb8f;
+    --ios-text: #9db3ff;
+    --up: #56cf8f;
+    --up-bg: #1a3325;
+    --down: #ff8a8a;
+    --down-bg: #3b2023;
+    --warn: #f2b84b;
+    --warn-bg: #382b14;
+    --shadow-pop: 0 12px 40px rgba(0, 0, 0, 0.55);
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #111114;
+  --surface: #1a1a1f;
+  --surface-sunk: #24242a;
+  --border: #2f2f37;
+  --divider: #27272e;
+  --text: #f4f4f6;
+  --text-2: #d8d8de;
+  --text-3: #b9b9c1;
+  --text-muted: #a3a3ac;
+  --text-faint: #96969f;
+  --ad: #4f86ff;
+  --ad-light: #a9c4ff;
+  --inapp: #e08519;
+  --paid: #10a894;
+  --other: #63636d;
+  --prev: #3a3a43;
+  --prev-line: #85858f;
+  --android: #27a862;
+  --ios: #5d7fe8;
+  --android-text: #5ccb8f;
+  --ios-text: #9db3ff;
+  --up: #56cf8f;
+  --up-bg: #1a3325;
+  --down: #ff8a8a;
+  --down-bg: #3b2023;
+  --warn: #f2b84b;
+  --warn-bg: #382b14;
+  --shadow-pop: 0 12px 40px rgba(0, 0, 0, 0.55);
 }

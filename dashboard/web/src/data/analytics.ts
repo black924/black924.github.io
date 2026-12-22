@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { doc, onSnapshot, Timestamp } from 'firebase/firestore';
 import { httpsCallable } from 'firebase/functions';
 import { dataMode, firebaseEnabled, firebaseFunctions, firestore } from '../lib/firebase';
-import { addDays } from '../lib/kst';
+import { addDays, kstDateKey } from '../lib/kst';
 
 export interface NamedCount {
   name: string; // ISO country code for countries
@@ -243,6 +243,8 @@ export function mockAnalytics(today: string): { realtime: Realtime; daily: Analy
     { appId: 'noiselog', name: '층소일지', users: 29, android: 21, ios: 8, countries: [{ name: 'KR', users: 26 }, { name: 'US', users: 2 }, { name: 'JP', users: 1 }], ...mockApp(mockMinutes(5), 0.7, [['KR', 'android', 20], ['KR', 'ios', 6], ['US', 'ios', 2], ['JP', 'android', 1]]) },
     { appId: 'defectchecker', name: '셀프사전점검', users: 9, android: 6, ios: 3, countries: [{ name: 'KR', users: 9 }], ...mockApp(mockMinutes(2), 0.65, [['KR', 'android', 6], ['KR', 'ios', 3]]) },
     { appId: 'vinylwave', name: 'Vinyl Wave', users: 3, android: 0, ios: 3, countries: [{ name: 'JP', users: 2 }, { name: 'US', users: 1 }], ...mockApp(mockMinutes(1), 0, [['JP', 'ios', 2], ['US', 'ios', 1]]) },
+    { appId: 'mungsil', name: '뭉실', users: 5, android: 0, ios: 5, countries: [{ name: 'KR', users: 3 }, { name: 'JP', users: 2 }], ...mockApp(mockMinutes(1), 0, [['KR', 'ios', 3], ['JP', 'ios', 2]]) },
+    { appId: 'brainypang', name: 'Brainy Pang', users: 7, android: 0, ios: 7, countries: [{ name: 'KR', users: 4 }, { name: 'TW', users: 2 }, { name: 'US', users: 1 }], ...mockApp(mockMinutes(1), 0, [['KR', 'ios', 4], ['TW', 'ios', 2], ['US', 'ios', 1]]) },
     { appId: 'bannyeo', name: '오늘도 반려', users: 6, android: 6, ios: 0, countries: [{ name: 'KR', users: 5 }, { name: 'VN', users: 1 }], ...mockApp(mockMinutes(1), 1, [['KR', 'android', 5], ['VN', 'android', 1]]) },
     { appId: 'pockle', name: 'Pockle', users: 4, android: 4, ios: 0, countries: [{ name: 'KR', users: 2 }, { name: 'DE', users: 1 }, { name: 'BR', users: 1 }], ...mockApp(mockMinutes(1), 1, [['KR', 'android', 2], ['DE', 'android', 1], ['BR', 'android', 1]]) },
     { appId: 'remit', name: 'Remit', users: 3, android: 3, ios: 0, countries: [{ name: 'KR', users: 2 }, { name: 'TW', users: 1 }], ...mockApp(mockMinutes(1), 1, [['KR', 'android', 2], ['TW', 'android', 1]]) },
@@ -252,14 +254,14 @@ export function mockAnalytics(today: string): { realtime: Realtime; daily: Analy
     s.map((p) => ({ date: p.date, dau: Math.round(p.dau * share), mau: Math.round(p.mau * share), newUsers: Math.round(p.newUsers * share) }));
   return {
     realtime: {
-      activeUsers: 54,
+      activeUsers: 66,
       android: 40,
-      ios: 14,
+      ios: 26,
       perMinute: sum('perMinute'),
       perMinuteAndroid: sum('perMinuteAndroid'),
       perMinuteIos: sum('perMinuteIos'),
       apps: rtApps,
-      countries: [{ name: 'KR', users: 35 }, { name: 'JP', users: 3 }, { name: 'US', users: 3 }],
+      countries: [{ name: 'KR', users: 54 }, { name: 'JP', users: 5 }, { name: 'US', users: 4 }],
       updatedAt: new Date(),
       error: null,
     },
@@ -325,4 +327,18 @@ export function useAnalytics(today: string): AnalyticsState {
   }, []);
 
   return state;
+}
+
+/** Daily users for the revenue screen: reads what the users screen last stored, never asks GA4 itself. */
+export function useDailyUsers(): AnalyticsDaily | null {
+  const [daily, setDaily] = useState<AnalyticsDaily | null>(() => (firebaseEnabled ? null : mockAnalytics(kstDateKey(new Date())).daily));
+  useEffect(() => {
+    if (!firebaseEnabled) return;
+    return onSnapshot(
+      doc(firestore(), 'analytics', 'daily'),
+      (s) => setDaily(s.exists() ? toDaily(s.data()) : null),
+      (e) => console.error('Firestore analytics:', e.code),
+    );
+  }, []);
+  return daily;
 }

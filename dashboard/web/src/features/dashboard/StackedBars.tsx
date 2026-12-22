@@ -1,175 +1,130 @@
 import { useState } from 'react';
-import { formatKrw, formatKrwCompact, formatPercent, percentChange } from '../../lib/format';
-import type { Bucket, Split } from '../../data/types';
-import s from './StackedBars.module.css';
+import { barPath, niceMax, stepKey, useWidth } from '../../lib/chart';
+import { formatKrwCompact } from '../../lib/format';
+import type { Split } from '../../data/types';
+import { ChartTip } from './ChartTip';
+import { pick, SERIES, type SeriesKey } from './series';
+import s from './Chart.module.css';
 
-export const SERIES = [
-  { key: 'ad', label: '광고', color: 'var(--ad)', prevColor: 'var(--ad-prev)' },
-  { key: 'inapp', label: '인앱·구독', color: 'var(--inapp)', prevColor: 'var(--inapp-prev)' },
-  { key: 'paid', label: '유료앱', color: 'var(--paid)', prevColor: 'var(--paid-prev)' },
-] as const;
-export type SeriesKey = (typeof SERIES)[number]['key'];
+const GAP = 2;
 
-const STEPS = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
-
-/** Axis max as 4 × a readable step (e.g. 1.5만 → 6만). */
-function niceMax(value: number): number {
-  if (value <= 0) return 4;
-  const raw = value / 4;
-  const exp = Math.pow(10, Math.floor(Math.log10(raw)));
-  const step = STEPS.find((c) => c * exp >= raw)! * exp;
-  return step * 4;
+export interface BarItem extends Split {
+  key: string;
+  label: string; // axis
+  title: string; // tooltip
+  partial?: boolean;
+  future?: boolean;
+  prevSplit?: Split | null;
+  prevTitle?: string;
 }
 
 interface Props {
-  buckets: Bucket[];
-  labelEvery: number;
-  prevLabel: string; // "어제" | "이전 7일" | "지난달"
-  /** Revenue types to draw; the toned-down comparison bars stack the same types. */
+  items: BarItem[];
   visible: ReadonlySet<SeriesKey>;
+  label: string; // accessible name
+  height?: number;
 }
 
-export function StackedBars({ buckets: all, labelEvery, prevLabel, visible }: Props) {
+/** One bar per hour or day, stacked by revenue type, in front of a wide pale bar for the comparison period. */
+export function StackedBars({ items, visible, label, height = 300 }: Props) {
+  const [box, w] = useWidth(800);
   const [hover, setHover] = useState<number | null>(null);
-  const series = SERIES.filter((ser) => visible.has(ser.key));
-  const partial = series.length < SERIES.length;
-  const pick = (v: Split) => series.reduce((acc, ser) => acc + v[ser.key], 0);
-  // Comparison bars follow the selection so both sides count the same revenue types.
-  const buckets: Bucket[] = partial ? all.map((b) => ({ ...b, prev: b.prevSplit ? pick(b.prevSplit) : null })) : all;
-  const totals = buckets.map(pick);
-  const max = niceMax(Math.max(...totals, ...buckets.map((b) => b.prev ?? 0), 0));
-  const ticks = [1, 0.75, 0.5, 0.25, 0];
-  const none = series.length === 0;
-  const empty = !none && totals.every((t) => t === 0) && buckets.every((b) => !b.prev);
-  const hasPrev = !none && buckets.some((b) => b.prev !== null);
-  const totalLabel = partial ? '선택 합계' : '합계';
-  const lastReal = buckets.reduce((acc, b, i) => (b.future ? acc : i), 0);
-  const activeIdx = hover ?? lastReal;
-  const active = buckets[activeIdx];
-  const activeTotal = active ? totals[activeIdx] : 0;
-  const change = active && !active.future && active.prev ? percentChange(activeTotal, active.prev) : null;
+  const n = items.length;
+  const narrow = w < 520;
+  const pad = { top: 26, right: 10, bottom: 28, left: narrow ? 48 : 56 };
+  const iw = w - pad.left - pad.right;
+  const ih = height - pad.top - pad.bottom;
+  const slot = iw / n;
+  const hasPrev = items.some((b) => b.prevSplit);
+  const ghostW = Math.min(44, slot - Math.max(2, slot * 0.18));
+  const barW = hasPrev ? Math.min(24, Math.max(3, ghostW * 0.6)) : Math.min(24, ghostW);
+
+  const totals = items.map((b) => pick(b, visible));
+  const prevs = items.map((b) => (b.prevSplit ? pick(b.prevSplit, visible) : null));
+  const max = niceMax(Math.max(0, ...totals, ...prevs.map((v) => v ?? 0)));
+  const X = (i: number) => pad.left + slot * (i + 0.5);
+  const size = (v: number) => (Math.max(0, v) / max) * ih;
+  const base = pad.top + ih;
+  const empty = visible.size === 0 || (totals.every((t) => t === 0) && prevs.every((v) => !v));
+  const ticks = (height < 220 ? [1, 0.5, 0] : [1, 0.75, 0.5, 0.25, 0]).map((t) => t * max);
+  const every = Math.ceil(n / Math.max(1, Math.floor(iw / (narrow ? 44 : 52))));
+  const lastReal = items.reduce((a, b, i) => (b.future ? a : i), 0);
+  const at = hover === null ? null : items[hover];
+
+  const onMove = (e: React.PointerEvent<SVGSVGElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    setHover(Math.max(0, Math.min(n - 1, Math.floor((e.clientX - r.left - pad.left) / slot))));
+  };
 
   return (
-    <div className={s.wrap}>
-      <div className={s.readout} aria-live="polite">
-        {active && (
-          <>
-            <span className={s.readoutTitle}>
-              {active.title}
-              {active.partial && <span className={s.partial}> (집계 중)</span>}
-            </span>
-            {!active.future &&
-              series.map((ser) => (
-                <span key={ser.key} className={s.readoutItem}>
-                  <span className={s.swatch} style={{ background: ser.color }} aria-hidden />
-                  {ser.label}
-                  <b className="num">{formatKrw(active[ser.key])}</b>
-                </span>
-              ))}
-            {!active.future && !none && (
-              <span className={s.readoutItem}>
-                {totalLabel} <b className="num">{formatKrw(activeTotal)}</b>
-              </span>
+    <div ref={box} className={s.chart}>
+      <svg
+        width={w}
+        height={height}
+        role="img"
+        tabIndex={0}
+        aria-label={`${label}. 화살표 키로 막대별 값을 볼 수 있습니다.`}
+        onPointerMove={onMove}
+        onPointerDown={onMove}
+        onPointerLeave={() => setHover(null)}
+        onBlur={() => setHover(null)}
+        onKeyDown={(e) => {
+          const next = stepKey(e, hover, n, lastReal);
+          if (next !== undefined) setHover(next);
+        }}
+      >
+        {hover !== null && !empty && <rect x={pad.left + slot * hover} y={pad.top} width={slot} height={ih} className={s.band} />}
+        {ticks.map((t) => (
+          <g key={t}>
+            <line x1={pad.left} x2={w - pad.right} y1={base - size(t)} y2={base - size(t)} className={t === 0 ? s.axis : s.grid} />
+            {!empty && (
+              <text x={pad.left - 8} y={base - size(t)} className={s.tick} textAnchor="end" dominantBaseline="middle">
+                {formatKrwCompact(t)}
+              </text>
             )}
-            {active.prev !== null && !none && (
-              <span className={s.readoutItem}>
-                <span className={`${s.swatch} ${s.swatchPrev}`} aria-hidden />
-                {active.prevTitle || prevLabel}
-                <b className="num">{formatKrw(active.prev)}</b>
-                {change !== null && (
-                  <span className={change >= 0 ? s.up : s.down}>
-                    {change >= 0 ? '▲' : '▼'}
-                    <span className="num">{formatPercent(Math.abs(change))}</span>
-                  </span>
-                )}
-              </span>
-            )}
-          </>
-        )}
-      </div>
-
-      <div className={s.chart}>
-        <div className={s.yAxis} aria-hidden>
-          {ticks.map((t) => (
-            <span key={t} className="num" style={{ top: `${(1 - t) * 100}%` }}>
-              {empty || none ? '' : formatKrwCompact(max * t)}
-            </span>
-          ))}
-        </div>
-
-        <div className={s.plot}>
-          {empty && <p className={s.empty}>아직 집계된 수익이 없습니다.</p>}
-          {none && <p className={s.empty}>그래프에 표시할 항목을 선택하세요.</p>}
-          <div className={s.grid} aria-hidden>
-            {ticks.map((t) => (
-              <span key={t} style={{ top: `${(1 - t) * 100}%` }} />
-            ))}
-          </div>
-
-          <div className={s.bars} onMouseLeave={() => setHover(null)} style={{ gap: buckets.length > 20 ? 3 : 8 }}>
-            {buckets.map((b, i) => {
-              const t = totals[i];
-              const dim = hover !== null && hover !== i;
-              const label = b.future
-                ? `${b.title}: ${b.prevTitle || prevLabel} ${formatKrw(b.prev ?? 0)}`
-                : `${b.title}${b.partial ? ' 집계 중' : ''}: ${totalLabel} ${formatKrw(t)}${b.prev !== null ? `, ${b.prevTitle || prevLabel} ${formatKrw(b.prev)}` : ''}`;
-              return (
-                <div
-                  key={b.key}
-                  className={`${s.col} ${dim ? s.dim : ''}`}
-                  tabIndex={0}
-                  role="img"
-                  aria-label={label}
-                  onMouseEnter={() => setHover(i)}
-                  onFocus={() => setHover(i)}
-                  onBlur={() => setHover(null)}
-                >
-                  <div className={s.slot}>
-                    {hasPrev && (
-                      <div
-                        className={`${s.prevBar} ${b.prevSplit ? '' : s.prevPlain}`}
-                        style={{ height: b.prev ? `${(b.prev / max) * 100}%` : 0 }}
-                      >
-                        {b.prevSplit &&
-                          series.map((ser) =>
-                            b.prevSplit![ser.key] > 0 ? (
-                              <span key={ser.key} style={{ flexGrow: b.prevSplit![ser.key], background: ser.prevColor }} />
-                            ) : null,
-                          )}
-                      </div>
-                    )}
-                    <div
-                      className={`${s.bar} ${b.partial ? s.barPartial : ''}`}
-                      style={{ height: b.future ? 0 : `${(t / max) * 100}%` }}
-                    >
-                      {series.map((ser) =>
-                        b[ser.key] > 0 ? <span key={ser.key} style={{ flexGrow: b[ser.key], background: ser.color }} /> : null,
-                      )}
-                    </div>
-                  </div>
-                  <span className={`${s.xLabel} ${i % labelEvery === 0 || i === buckets.length - 1 ? '' : s.xHidden}`}>
-                    {b.label}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-
-      <ul className={s.legend} aria-label="범례">
-        {series.map((ser) => (
-          <li key={ser.key}>
-            <span className={s.swatch} style={{ background: ser.color }} aria-hidden />
-            {ser.label}
-          </li>
+          </g>
         ))}
-        <li>
-          <span className={`${s.swatch} ${s.swatchPrev}`} aria-hidden />
-          {prevLabel}
-          {!hasPrev && <span className={s.legendNote}> (기록 없음)</span>}
-        </li>
-      </ul>
+        {!empty &&
+          items.map((b, i) => {
+            const ghost = prevs[i] ? size(prevs[i]!) : 0;
+            // Segments from the baseline up; only the top one is rounded, with a surface gap between them.
+            const segs = b.future ? [] : SERIES.filter((x) => visible.has(x.key) && size(b[x.key]) > 0.5);
+            let y = base;
+            return (
+              <g key={b.key}>
+                {ghost > 0 && <path d={barPath(X(i) - ghostW / 2, base - ghost, ghostW, ghost)} className={s.ghost} />}
+                {segs.map((x, k) => {
+                  const full = size(b[x.key]);
+                  y -= full;
+                  const top = k === segs.length - 1;
+                  const h = Math.max(1, full - (top ? 0 : GAP));
+                  return <path key={x.key} d={barPath(X(i) - barW / 2, y + full - h, barW, h, top ? 4 : 0)} style={{ fill: x.color }} />;
+                })}
+              </g>
+            );
+          })}
+        {items.map((b, i) =>
+          (lastReal - i) % every === 0 ? (
+            <text key={b.key} x={X(i)} y={height - 6} className={`${s.tick} ${b.partial ? s.tickNow : ''}`} textAnchor="middle">
+              {b.label}
+            </text>
+          ) : null,
+        )}
+      </svg>
+      {empty && <p className={s.empty}>{visible.size === 0 ? '위에서 볼 항목을 선택하세요.' : '이 기간에 집계된 수익이 없습니다.'}</p>}
+      {at && hover !== null && !empty && (
+        <ChartTip
+          x={X(hover)}
+          width={w}
+          title={`${at.title}${at.partial ? ' (집계 중)' : ''}`}
+          rows={[
+            ...(at.future ? [] : SERIES.filter((x) => visible.has(x.key) && at[x.key] !== 0).map((x) => ({ label: x.label, value: at[x.key] as number, color: x.color as string }))),
+            ...(at.future ? [] : [{ label: '합계', value: totals[hover] }]),
+            ...(prevs[hover] !== null ? [{ label: at.prevTitle ?? '비교', value: prevs[hover]!, color: 'var(--prev)' }] : []),
+          ]}
+          diff={!at.future && !at.partial && prevs[hover] !== null ? totals[hover] - prevs[hover]! : null}
+        />
+      )}
     </div>
   );
 }
