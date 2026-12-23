@@ -22,7 +22,7 @@ img, svg, canvas { display: block; }
 a { color: inherit; }
 button, select, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
-h1, h2, h3, p { margin: 0; }
+h1, h2, h3, .id h4, p { margin: 0; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -105,10 +105,10 @@ h2 { font-family: var(--disp); font-weight: 800; font-size: clamp(36px, 5.4vw, 8
 .info { display: flex; flex-direction: column; flex: 1; padding: 20px 4px 0; }
 .id { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 2px 14px; align-items: start; }
 .id > img { width: 56px; height: 56px; border-radius: 24%; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 9%, transparent); }
-.app h3 { font-size: 23px; font-weight: 800; line-height: 1.25; letter-spacing: -.035em; }
-.app h3 small { font-size: .64em; font-weight: 600; color: var(--muted); letter-spacing: -.01em; }
-.app h3 em { font-style: normal; font-size: 13px; font-weight: 700; letter-spacing: 0; color: var(--muted); border: 1.5px solid var(--line); border-radius: 7px; padding: 2px 7px; margin-left: 5px; vertical-align: 3px; white-space: nowrap; display: inline-block; }
-:root:not(:lang(ko)) .app h3 small[lang="ko"] { display: none; }
+.id h4 { font-size: 23px; font-weight: 800; line-height: 1.25; letter-spacing: -.035em; }
+.id h4 small { font-size: .64em; font-weight: 600; color: var(--muted); letter-spacing: -.01em; }
+.id h4 em { font-style: normal; font-size: 13px; font-weight: 700; letter-spacing: 0; color: var(--muted); border: 1.5px solid var(--line); border-radius: 7px; padding: 2px 7px; margin-left: 5px; vertical-align: 3px; white-space: nowrap; display: inline-block; }
+:root:not(:lang(ko)) .id h4 small[lang="ko"] { display: none; }
 .tag { font-size: 15.5px; font-weight: 600; color: var(--ink2); line-height: 1.45; }
 .desc { margin: 14px 0 18px; font-size: 16px; color: var(--ink2); max-width: 40em; flex: 1; }
 .links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
@@ -122,8 +122,15 @@ h2 { font-family: var(--disp); font-weight: 800; font-size: clamp(36px, 5.4vw, 8
 @media (max-width: 1100px) { .grid .app { grid-column: span 6 !important; } .grid .app.solo { grid-column: 1 / -1 !important; } .stage { height: 400px; } }
 @media (max-width: 700px) { .grid .app { grid-column: 1 / -1 !important; } .stage { height: 380px; border-radius: 24px; } }
 
+/* 분류 제목 */
+.cat { grid-column: 1 / -1; scroll-margin-top: 92px; padding-top: 18px; border-top: 2px solid var(--ink); margin-bottom: calc(clamp(44px, 5vw, 76px) * -1 + 28px); font-size: clamp(24px, 2.3vw, 36px); font-weight: 800; line-height: 1.2; letter-spacing: -.035em; }
+.cat span { font: 500 .55em var(--mono); letter-spacing: 0; color: var(--muted); margin-left: 4px; }
+.cat:not([hidden]) ~ .cat { margin-top: clamp(20px, 3vw, 48px); }
+
 /* 목록으로 보기 */
-.grid.list { display: block; border-top: 2px solid var(--ink); }
+.grid.list { display: block; }
+.list .cat { margin-bottom: 0; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.list .cat:not([hidden]) ~ .cat { margin-top: clamp(48px, 5vw, 72px); }
 .list .app { border-bottom: 1px solid var(--line); }
 .list .stage, .list .desc { display: none; }
 .list .info { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 28px; align-items: center; padding: 18px 0; }
@@ -133,6 +140,7 @@ h2 { font-family: var(--disp); font-weight: 800; font-size: clamp(36px, 5.4vw, 8
 .dock { position: fixed; z-index: 30; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); translate: -50% 0; display: flex; align-items: flex-end; gap: 8px; padding: 8px; border-radius: 20px; background: color-mix(in srgb, var(--bg) 72%, transparent); backdrop-filter: blur(22px) saturate(1.7); -webkit-backdrop-filter: blur(22px) saturate(1.7); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent), 0 18px 44px -14px rgba(0, 0, 0, .38); max-width: calc(100vw - 24px); transition: transform .6s var(--out), visibility .6s; }
 .dock.away { transform: translateY(150%); visibility: hidden; }
 .dock a { position: relative; flex: none; width: calc(44px * var(--s, 1)); transition: width .16s ease-out; }
+.dock i { flex: none; align-self: center; width: 1px; height: 28px; background: color-mix(in srgb, var(--ink) 22%, transparent); }
 .dock img { width: 100%; aspect-ratio: 1; border-radius: 24%; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 9%, transparent); }
 .dock a::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 0; height: 3px; border-radius: 2px; background: var(--ink); translate: -50% 0; transition: width .3s var(--out); }
 .dock a[aria-current]::after { width: 18px; }

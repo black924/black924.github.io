@@ -38,7 +38,7 @@ try { var t = localStorage.getItem('hnh-theme'); if (t) document.documentElement
 <body>
 <!--
   앱을 추가하려면
-  1) 아래 #grid에 <article class="app">을 하나 복사해 고친다. data-tags는 live|soon 하나와 kr|global 하나.
+  1) 아래 #grid에 <article class="app">을 하나 복사해 고친다. data-tags는 live|soon 하나와 kr|global 하나. 분류는 카드가 놓인 자리로 정해진다: h3.cat 제목 아래에 넣으면 그 분류가 된다.
   2) assets/home/i18n.js의 네 언어에 이름·태그라인·설명을 넣는다.
   3) assets/home/home.js의 ICONS에 아이콘을 넣는다.
   4) 체험은 assets/home/toys.js에 같은 이름의 함수로 만든다. 없으면 앱 아이콘이 대신 나온다.
@@ -105,10 +105,11 @@ try { var t = localStorage.getItem('hnh-theme'); if (t) document.documentElement
         </div>
       </div>
       <div class="grid" id="grid">
+      <h3 class="cat" id="cat-app" lang="en">Mobile Application <span></span></h3>
       <article class="app" id="app-noiselog" data-app="noiselog" data-tags="live global">
         <div class="stage" data-toy="noiselog"></div>
         <div class="info">
-          <div class="id"><img src="assets/apps/noiselog.png?v=2" alt="" width="56" height="56" loading="lazy"><div><h3><span data-i18n="noiselog.name">층소일지</span></h3><p class="tag" data-i18n="noiselog.tag">자동 층간소음 측정 기록기</p></div></div>
+          <div class="id"><img src="assets/apps/noiselog.png?v=2" alt="" width="56" height="56" loading="lazy"><div><h4><span data-i18n="noiselog.name">층소일지</span></h4><p class="tag" data-i18n="noiselog.tag">자동 층간소음 측정 기록기</p></div></div>
           <p class="desc" data-i18n="noiselog.desc">'쿵' 하는 큰 소리가 날 때만 자동으로 녹음하고, 시간·소음 크기·소리 종류별로 정리해요. 쌓인 기록은 통계와 리포트로 만들어 증거 자료로 쓸 수 있어요.</p>
           <div class="links">
             <a class="st" href="https://play.google.com/store/apps/details?id=com.menew.noiseanalyzer" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg>Google Play</a>
@@ -120,7 +121,7 @@ try { var t = localStorage.getItem('hnh-theme'); if (t) document.documentElement
       <article class="app" id="app-vinylwave" data-app="vinylwave" data-tags="live global">
         <div class="stage" data-toy="vinylwave"></div>
         <div class="info">
-          <div class="id"><img src="assets/apps/vinylwave.png" alt="" width="56" height="56" loading="lazy"><div><h3>Vinyl Wave</h3><p class="tag" data-i18n="vinylwave.tag">기기 속 음악을 턴테이블 LP처럼</p></div></div>
+          <div class="id"><img src="assets/apps/vinylwave.png" alt="" width="56" height="56" loading="lazy"><div><h4>Vinyl Wave</h4><p class="tag" data-i18n="vinylwave.tag">기기 속 음악을 턴테이블 LP처럼</p></div></div>
           <p class="desc" data-i18n="vinylwave.desc">휴대폰의 음악 파일이 앨범마다 레코드 한 장이 돼요. 톤암을 끌어 바늘을 내리고, 따뜻한 크래클 소리와 함께 들어 보세요.</p>
           <div class="links">
             <a class="st" href="https://play.google.com/store/apps/details?id=com.hnh.vinylwave" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg>Google Play</a>
@@ -132,7 +133,7 @@ try { var t = localStorage.getItem('hnh-theme'); if (t) document.documentElement
       <article class="app" id="app-mungsil" data-app="mungsil" data-tags="live global">
         <div class="stage" data-toy="mungsil"></div>
         <div class="info">
-          <div class="id"><img src="assets/apps/mungsil.png" alt="" width="56" height="56" loading="lazy"><div><h3><span data-i18n="mungsil.name">뭉실</span> <small data-i18n="mungsil.sub">Mungsil</small></h3><p class="tag" data-i18n="mungsil.tag">손으로 쓸면 털이 눕는 털뭉치</p></div></div>
+          <div class="id"><img src="assets/apps/mungsil.png" alt="" width="56" height="56" loading="lazy"><div><h4><span data-i18n="mungsil.name">뭉실</span> <small data-i18n="mungsil.sub">Mungsil</small></h4><p class="tag" data-i18n="mungsil.tag">손으로 쓸면 털이 눕는 털뭉치</p></div></div>
           <p class="desc" data-i18n="mungsil.desc">화면 가득 앉은 털뭉치를 쓰다듬어 보세요. 털이 손길대로 눕고, 손을 톡 치면 하이파이브해요. 털색과 무늬를 골라 꾸미고, 사진이나 10초 영상으로 자랑해 보세요. Android에서는 라이브 배경화면으로도 깔 수 있어요.</p>
           <div class="links">
             <a class="st" href="https://apps.apple.com/app/id6848415795" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-apple"/></svg>App Store</a>
@@ -141,22 +142,10 @@ try { var t = localStorage.getItem('hnh-theme'); if (t) document.documentElement
           </div>
         </div>
       </article>
-      <article class="app" id="app-brainypang" data-app="brainypang" data-tags="live global">
-        <div class="stage" data-toy="brainypang"></div>
-        <div class="info">
-          <div class="id"><img src="assets/apps/brainypang.png" alt="" width="56" height="56" loading="lazy"><div><h3>Brainy Pang <small lang="ko">브레인팡</small></h3><p class="tag" data-i18n="brainypang.tag">줄의 합을 맞추는 숫자 카드 퍼즐</p></div></div>
-          <p class="desc" data-i18n="brainypang.desc">숫자 카드를 놓아 가로줄과 세로줄의 합을 맞춰요. 모찌와 함께 5개 월드 200 스테이지를 지나고, 매일 열리는 오늘의 퍼즐로 시간 랭킹에 도전하세요.</p>
-          <div class="links">
-            <a class="st" href="https://apps.apple.com/app/id6845352593" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-apple"/></svg>App Store</a>
-            <span><svg aria-hidden="true"><use href="#i-play"/></svg>Google Play <span data-i18n="soonShort">출시 예정</span></span>
-            <a class="go" href="brainypang/index.html?lang=ko" data-detail="brainypang/index.html?lang={lang}"><span data-i18n="more">상세 보기</span></a>
-          </div>
-        </div>
-      </article>
       <article class="app" id="app-pockle" data-app="pockle" data-tags="live global">
         <div class="stage" data-toy="pockle"></div>
         <div class="info">
-          <div class="id"><img src="assets/apps/pockle.png" alt="" width="56" height="56" loading="lazy"><div><h3>Pockle <small lang="ko">포클</small></h3><p class="tag" data-i18n="pockle.tag">공유하면 하루가 쌓이는 기록 앱</p></div></div>
+          <div class="id"><img src="assets/apps/pockle.png" alt="" width="56" height="56" loading="lazy"><div><h4>Pockle <small lang="ko">포클</small></h4><p class="tag" data-i18n="pockle.tag">공유하면 하루가 쌓이는 기록 앱</p></div></div>
           <p class="desc" data-i18n="pockle.desc">링크·글·사진·파일을 공유하면 날짜별 타임라인에 모여요. 사진 속 글자는 기기에서 읽고, 서버도 계정도 없어요.</p>
           <div class="links">
             <a class="st" href="https://play.google.com/store/apps/details?id=com.hnh.pockle" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg>Google Play</a>
@@ -168,7 +157,7 @@ try { var t = localStorage.getItem('hnh-theme'); if (t) document.documentElement
       <article class="app" id="app-subwaytour" data-app="subwaytour" data-tags="soon global">
         <div class="stage" data-toy="subwaytour"></div>
         <div class="info">
-          <div class="id"><img src="assets/apps/subwaytour.png" alt="" width="56" height="56" loading="lazy"><div><h3><span data-i18n="subwaytour.name">Metrourist</span> <small data-i18n="subwaytour.sub">지하철역 주변 관광지도</small> <em data-i18n="t.soon">출시 예정</em></h3><p class="tag" data-i18n="subwaytour.tag">역을 고르면 주변 관광지가 보이는 노선도</p></div></div>
+          <div class="id"><img src="assets/apps/subwaytour.png" alt="" width="56" height="56" loading="lazy"><div><h4><span data-i18n="subwaytour.name">Metrourist</span> <small data-i18n="subwaytour.sub">지하철역 주변 관광지도</small> <em data-i18n="t.soon">출시 예정</em></h4><p class="tag" data-i18n="subwaytour.tag">역을 고르면 주변 관광지가 보이는 노선도</p></div></div>
           <p class="desc" data-i18n="subwaytour.desc">노선도에서 역을 누르면 걸어갈 수 있는 관광지와 나갈 출구를 알려줘요. 가고 싶은 곳을 찜해 하루 동선으로 잇고, 다녀온 역에는 도장을 찍어요. 서울, 부산과 대만 세 도시를 볼 수 있어요.</p>
           <div class="links">
             <span><svg aria-hidden="true"><use href="#i-play"/></svg>Google Play <span data-i18n="soonShort">출시 예정</span></span>
@@ -176,52 +165,10 @@ try { var t = localStorage.getItem('hnh-theme'); if (t) document.documentElement
           </div>
         </div>
       </article>
-      <article class="app" id="app-lazerpang" data-app="lazerpang" data-tags="soon global">
-        <div class="stage" data-toy="lazerpang"></div>
-        <div class="info">
-          <div class="id"><img src="assets/apps/lazerpang.png" alt="" width="56" height="56" loading="lazy"><div><h3><span data-i18n="lazerpang.name">레이저팡</span> <small data-i18n="lazerpang.sub">Lazer Pang</small> <em data-i18n="t.soon">출시 예정</em></h3><p class="tag" data-i18n="lazerpang.tag">거울로 레이저를 꺾는 퍼즐</p></div></div>
-          <p class="desc" data-i18n="lazerpang.desc">거울을 놓고 돌려 레이저를 목표까지 보내요. 빛을 가르는 반투명 거울, 색을 바꾸는 필터, 공간을 건너뛰는 포털까지 200 스테이지. 매일 하나씩 열리는 오늘의 게임도 있어요.</p>
-          <div class="links">
-            <span><svg aria-hidden="true"><use href="#i-play"/></svg><svg aria-hidden="true"><use href="#i-apple"/></svg>Android, iOS <span data-i18n="soonShort">출시 예정</span></span>
-          </div>
-        </div>
-      </article>
-      <article class="app" id="app-catchmungsil" data-app="catchmungsil" data-tags="soon global">
-        <div class="stage" data-toy="catchmungsil"></div>
-        <div class="info">
-          <div class="id"><img src="assets/apps/catchmungsil.png" alt="" width="56" height="56" loading="lazy"><div><h3>Catch Mungsil <small data-i18n="catchmungsil.sub">뭉실이 잡기</small> <em data-i18n="t.soon">출시 예정</em></h3><p class="tag" data-i18n="catchmungsil.tag">자라나는 털뭉치를 울타리로 가두는 퍼즐</p></div></div>
-          <p class="desc" data-i18n="catchmungsil.desc">울타리를 하나 놓을 때마다 뭉실이가 발자국 쪽으로 자라요. 사방을 막아 크게 잡을수록 점수가 커지고, 12칸까지 자라면 끝나요. 매일 모두가 같은 풀밭에서 겨루는 오늘의 풀밭도 있어요.</p>
-          <div class="links">
-            <span><svg aria-hidden="true"><use href="#i-play"/></svg><svg aria-hidden="true"><use href="#i-apple"/></svg>Android, iOS <span data-i18n="soonShort">출시 예정</span></span>
-          </div>
-        </div>
-      </article>
-      <article class="app" id="app-goldenkoi" data-app="goldenkoi" data-tags="soon global">
-        <div class="stage" data-toy="goldenkoi"></div>
-        <div class="info">
-          <div class="id"><img src="assets/apps/goldenkoi.png" alt="" width="56" height="56" loading="lazy"><div><h3><span data-i18n="goldenkoi.name">황금 잉어</span> <small data-i18n="goldenkoi.sub">Golden Koi</small> <em data-i18n="t.soon">출시 예정</em></h3><p class="tag" data-i18n="goldenkoi.tag">금과 자개로 빛나는 잉어 배경화면</p></div></div>
-          <p class="desc" data-i18n="goldenkoi.desc">옻칠 위에 금과 자개로 새긴 아홉 마리 잉어가 헤엄쳐요. 폰을 기울이면 빛나고, 만지면 잉어가 모여들어요. 숨겨 둔 소원은 폰을 엎어 들고 올려다볼 때만 나타나는 라이브 배경화면.</p>
-          <div class="links">
-            <span><svg aria-hidden="true"><use href="#i-play"/></svg>Google Play <span data-i18n="soonShort">출시 예정</span></span>
-            <a class="go" href="goldenkoi/index.html?lang=ko" data-detail="goldenkoi/index.html?lang={lang3}"><span data-i18n="more">상세 보기</span></a>
-          </div>
-        </div>
-      </article>
-      <article class="app" id="app-goldensunflowers" data-app="goldensunflowers" data-tags="soon global">
-        <div class="stage" data-toy="goldensunflowers"></div>
-        <div class="info">
-          <div class="id"><img src="assets/apps/goldensunflowers.png" alt="" width="56" height="56" loading="lazy"><div><h3><span data-i18n="goldensunflowers.name">금빛 해바라기</span> <small data-i18n="goldensunflowers.sub">Golden Sunflowers</small> <em data-i18n="t.soon">출시 예정</em></h3><p class="tag" data-i18n="goldensunflowers.tag">나를 바라보는 해바라기 유화 배경화면</p></div></div>
-          <p class="desc" data-i18n="goldensunflowers.desc">두껍게 바른 유화 속 해바라기가 바람에 흔들려요. 폰을 기울이면 꽃이 고개를 돌려 나를 바라보고, 누르면 씨앗이 엽전이 되어 쏟아지는 라이브 배경화면.</p>
-          <div class="links">
-            <span><svg aria-hidden="true"><use href="#i-play"/></svg>Google Play <span data-i18n="soonShort">출시 예정</span></span>
-            <a class="go" href="goldensunflowers/index.html?lang=ko" data-detail="goldensunflowers/index.html?lang={lang3}"><span data-i18n="more">상세 보기</span></a>
-          </div>
-        </div>
-      </article>
       <article class="app" id="app-defectchecker" data-app="defectchecker" data-tags="live kr" data-region="kr">
         <div class="stage" data-toy="defectchecker"></div>
         <div class="info">
-          <div class="id"><img src="assets/apps/defectchecker.png" alt="" width="56" height="56" loading="lazy"><div><h3>셀프사전점검 <em>한국 전용</em></h3><p class="tag">신축 아파트 하자 점검 체크리스트</p></div></div>
+          <div class="id"><img src="assets/apps/defectchecker.png" alt="" width="56" height="56" loading="lazy"><div><h4>셀프사전점검 <em>한국 전용</em></h4><p class="tag">신축 아파트 하자 점검 체크리스트</p></div></div>
           <p class="desc">입주 전 사전점검을 업체 없이 직접. 공간별 체크리스트로 확인하고, 하자는 사진과 위치로 기록해 시공사에 낼 PDF 리포트까지 한 번에 정리해요.</p>
           <div class="links">
             <a class="st" href="https://play.google.com/store/apps/details?id=com.hnh.defectchecker" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg>Google Play</a>
@@ -233,7 +180,7 @@ try { var t = localStorage.getItem('hnh-theme'); if (t) document.documentElement
       <article class="app" id="app-breeze" data-app="breeze" data-tags="live kr" data-region="kr">
         <div class="stage" data-toy="breeze"></div>
         <div class="info">
-          <div class="id"><img src="assets/apps/breeze.png" alt="" width="56" height="56" loading="lazy"><div><h3>Breeze <em>한국 전용</em></h3><p class="tag">오늘 창문 열까, 말까?</p></div></div>
+          <div class="id"><img src="assets/apps/breeze.png" alt="" width="56" height="56" loading="lazy"><div><h4>Breeze <em>한국 전용</em></h4><p class="tag">오늘 창문 열까, 말까?</p></div></div>
           <p class="desc">복잡한 대기질 수치 대신 지금 할 행동 하나를 크게 보여주는 환기 가이드. 15분 환기 타이머로 딱 알맞게 환기하세요.</p>
           <div class="links">
             <a class="st" href="https://play.google.com/store/apps/details?id=com.hnh.breeze" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg>Google Play</a>
@@ -244,7 +191,7 @@ try { var t = localStorage.getItem('hnh-theme'); if (t) document.documentElement
       <article class="app" id="app-bannyeo" data-app="bannyeo" data-tags="live global">
         <div class="stage" data-toy="bannyeo"></div>
         <div class="info">
-          <div class="id"><img src="assets/apps/bannyeo.png" data-i18n-src="bannyeo.icon" alt="" width="56" height="56" loading="lazy"><div><h3><span data-i18n="bannyeo.name">오늘도 반려</span></h3><p class="tag" data-i18n="bannyeo.tag">AI 꼰대 상사의 결재 도장</p></div></div>
+          <div class="id"><img src="assets/apps/bannyeo.png" data-i18n-src="bannyeo.icon" alt="" width="56" height="56" loading="lazy"><div><h4><span data-i18n="bannyeo.name">오늘도 반려</span></h4><p class="tag" data-i18n="bannyeo.tag">AI 꼰대 상사의 결재 도장</p></div></div>
           <p class="desc" data-i18n="bannyeo.desc">미루고 싶은 일의 사유서를 올리면 AI 상사가 도장을 '쾅' 찍어 반려하고 한마디 해요. 결국 해내면 '승인' 도장으로 마무리.</p>
           <div class="links">
             <a class="st" href="https://play.google.com/store/apps/details?id=com.hnh.requestdenied" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg>Google Play</a>
@@ -255,7 +202,7 @@ try { var t = localStorage.getItem('hnh-theme'); if (t) document.documentElement
       <article class="app" id="app-remit" data-app="remit" data-tags="live global">
         <div class="stage" data-toy="remit"></div>
         <div class="info">
-          <div class="id"><img src="assets/apps/remit.png" alt="" width="56" height="56" loading="lazy"><div><h3>Remit</h3><p class="tag" data-i18n="remit.tag">하루를 관리하는 타이머</p></div></div>
+          <div class="id"><img src="assets/apps/remit.png" alt="" width="56" height="56" loading="lazy"><div><h4>Remit</h4><p class="tag" data-i18n="remit.tag">하루를 관리하는 타이머</p></div></div>
           <p class="desc" data-i18n="remit.desc">공부, 운동, 일처럼 하는 일마다 타이머를 만들고 쓴 시간을 기록해요. 목표 시간을 정해 두면 달성률로 하루를 돌아볼 수 있어요.</p>
           <div class="links">
             <a class="st" href="https://play.google.com/store/apps/details?id=com.hnh.timer" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg>Google Play</a>
@@ -263,10 +210,55 @@ try { var t = localStorage.getItem('hnh-theme'); if (t) document.documentElement
           </div>
         </div>
       </article>
+      <article class="app" id="app-schoolit" data-app="schoolit" data-tags="live kr" data-region="kr">
+        <div class="stage" data-toy="schoolit"></div>
+        <div class="info">
+          <div class="id"><img src="assets/apps/schoolit.png" alt="" width="56" height="56" loading="lazy"><div><h4>스쿨릿 <small>School it</small> <em>한국 전용</em></h4><p class="tag">시간표, 급식, 학사일정</p></div></div>
+          <p class="desc">우리 학교와 학년·반만 등록하면 시간표부터 오늘 급식, 학사일정까지 한눈에 확인할 수 있어요.</p>
+          <div class="links">
+            <a class="st" href="https://play.google.com/store/apps/details?id=com.hnh.timetable" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg>Google Play</a>
+            <a class="go" href="schoolit/index.html" data-detail="schoolit/index.html"><span data-i18n="more">상세 보기</span></a>
+          </div>
+        </div>
+      </article>
+      <h3 class="cat" id="cat-game" lang="en">Mobile Game <span></span></h3>
+      <article class="app" id="app-brainypang" data-app="brainypang" data-tags="live global">
+        <div class="stage" data-toy="brainypang"></div>
+        <div class="info">
+          <div class="id"><img src="assets/apps/brainypang.png" alt="" width="56" height="56" loading="lazy"><div><h4>Brainy Pang <small lang="ko">브레인팡</small></h4><p class="tag" data-i18n="brainypang.tag">줄의 합을 맞추는 숫자 카드 퍼즐</p></div></div>
+          <p class="desc" data-i18n="brainypang.desc">숫자 카드를 놓아 가로줄과 세로줄의 합을 맞춰요. 모찌와 함께 5개 월드 200 스테이지를 지나고, 매일 열리는 오늘의 퍼즐로 시간 랭킹에 도전하세요.</p>
+          <div class="links">
+            <a class="st" href="https://apps.apple.com/app/id6845352593" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-apple"/></svg>App Store</a>
+            <span><svg aria-hidden="true"><use href="#i-play"/></svg>Google Play <span data-i18n="soonShort">출시 예정</span></span>
+            <a class="go" href="brainypang/index.html?lang=ko" data-detail="brainypang/index.html?lang={lang}"><span data-i18n="more">상세 보기</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="app" id="app-lazerpang" data-app="lazerpang" data-tags="soon global">
+        <div class="stage" data-toy="lazerpang"></div>
+        <div class="info">
+          <div class="id"><img src="assets/apps/lazerpang.png" alt="" width="56" height="56" loading="lazy"><div><h4><span data-i18n="lazerpang.name">레이저팡</span> <small data-i18n="lazerpang.sub">Lazer Pang</small> <em data-i18n="t.soon">출시 예정</em></h4><p class="tag" data-i18n="lazerpang.tag">거울로 레이저를 꺾는 퍼즐</p></div></div>
+          <p class="desc" data-i18n="lazerpang.desc">거울을 놓고 돌려 레이저를 목표까지 보내요. 빛을 가르는 반투명 거울, 색을 바꾸는 필터, 공간을 건너뛰는 포털까지 200 스테이지. 매일 하나씩 열리는 오늘의 게임도 있어요.</p>
+          <div class="links">
+            <span><svg aria-hidden="true"><use href="#i-play"/></svg><svg aria-hidden="true"><use href="#i-apple"/></svg>Android, iOS <span data-i18n="soonShort">출시 예정</span></span>
+          </div>
+        </div>
+      </article>
+      <article class="app" id="app-catchmungsil" data-app="catchmungsil" data-tags="soon global">
+        <div class="stage" data-toy="catchmungsil"></div>
+        <div class="info">
+          <div class="id"><img src="assets/apps/catchmungsil.png" alt="" width="56" height="56" loading="lazy"><div><h4>Catch Mungsil <small data-i18n="catchmungsil.sub">뭉실이 잡기</small> <em data-i18n="t.soon">출시 예정</em></h4><p class="tag" data-i18n="catchmungsil.tag">자라나는 털뭉치를 울타리로 가두는 퍼즐</p></div></div>
+          <p class="desc" data-i18n="catchmungsil.desc">울타리를 하나 놓을 때마다 뭉실이가 발자국 쪽으로 자라요. 사방을 막아 크게 잡을수록 점수가 커지고, 12칸까지 자라면 끝나요. 매일 모두가 같은 풀밭에서 겨루는 오늘의 풀밭도 있어요.</p>
+          <div class="links">
+            <span><svg aria-hidden="true"><use href="#i-play"/></svg><svg aria-hidden="true"><use href="#i-apple"/></svg>Android, iOS <span data-i18n="soonShort">출시 예정</span></span>
+          </div>
+        </div>
+      </article>
+      <h3 class="cat" id="cat-wallpaper" lang="en">Android Live Wallpaper <span></span></h3>
       <article class="app" id="app-liquidframe" data-app="liquidframe" data-tags="live global">
         <div class="stage" data-toy="liquidframe"></div>
         <div class="info">
-          <div class="id"><img src="assets/apps/liquidframe.png" alt="" width="56" height="56" loading="lazy"><div><h3>Liquid Frame</h3><p class="tag" data-i18n="liquidframe.tag">기울이면 출렁이는 물 배경화면</p></div></div>
+          <div class="id"><img src="assets/apps/liquidframe.png" alt="" width="56" height="56" loading="lazy"><div><h4>Liquid Frame</h4><p class="tag" data-i18n="liquidframe.tag">기울이면 출렁이는 물 배경화면</p></div></div>
           <p class="desc" data-i18n="liquidframe.desc">폰을 기울이고 흔들면 화면 속 물이 진짜처럼 출렁여요. 러버덕·진주, 내 사진으로 만든 아크릴 참이 물 위를 떠다니는 라이브 배경화면.</p>
           <div class="links">
             <a class="st" href="https://play.google.com/store/apps/details?id=com.hnh.liquidframe" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg>Google Play</a>
@@ -274,14 +266,25 @@ try { var t = localStorage.getItem('hnh-theme'); if (t) document.documentElement
           </div>
         </div>
       </article>
-      <article class="app" id="app-schoolit" data-app="schoolit" data-tags="live kr" data-region="kr">
-        <div class="stage" data-toy="schoolit"></div>
+      <article class="app" id="app-goldenkoi" data-app="goldenkoi" data-tags="soon global">
+        <div class="stage" data-toy="goldenkoi"></div>
         <div class="info">
-          <div class="id"><img src="assets/apps/schoolit.png" alt="" width="56" height="56" loading="lazy"><div><h3>스쿨릿 <small>School it</small> <em>한국 전용</em></h3><p class="tag">시간표, 급식, 학사일정</p></div></div>
-          <p class="desc">우리 학교와 학년·반만 등록하면 시간표부터 오늘 급식, 학사일정까지 한눈에 확인할 수 있어요.</p>
+          <div class="id"><img src="assets/apps/goldenkoi.png" alt="" width="56" height="56" loading="lazy"><div><h4><span data-i18n="goldenkoi.name">황금 잉어</span> <small data-i18n="goldenkoi.sub">Golden Koi</small> <em data-i18n="t.soon">출시 예정</em></h4><p class="tag" data-i18n="goldenkoi.tag">금과 자개로 빛나는 잉어 배경화면</p></div></div>
+          <p class="desc" data-i18n="goldenkoi.desc">옻칠 위에 금과 자개로 새긴 아홉 마리 잉어가 헤엄쳐요. 폰을 기울이면 빛나고, 만지면 잉어가 모여들어요. 숨겨 둔 소원은 폰을 엎어 들고 올려다볼 때만 나타나는 라이브 배경화면.</p>
           <div class="links">
-            <a class="st" href="https://play.google.com/store/apps/details?id=com.hnh.timetable" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg>Google Play</a>
-            <a class="go" href="schoolit/index.html" data-detail="schoolit/index.html"><span data-i18n="more">상세 보기</span></a>
+            <span><svg aria-hidden="true"><use href="#i-play"/></svg>Google Play <span data-i18n="soonShort">출시 예정</span></span>
+            <a class="go" href="goldenkoi/index.html?lang=ko" data-detail="goldenkoi/index.html?lang={lang3}"><span data-i18n="more">상세 보기</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="app" id="app-goldensunflowers" data-app="goldensunflowers" data-tags="soon global">
+        <div class="stage" data-toy="goldensunflowers"></div>
+        <div class="info">
+          <div class="id"><img src="assets/apps/goldensunflowers.png" alt="" width="56" height="56" loading="lazy"><div><h4><span data-i18n="goldensunflowers.name">금빛 해바라기</span> <small data-i18n="goldensunflowers.sub">Golden Sunflowers</small> <em data-i18n="t.soon">출시 예정</em></h4><p class="tag" data-i18n="goldensunflowers.tag">나를 바라보는 해바라기 유화 배경화면</p></div></div>
+          <p class="desc" data-i18n="goldensunflowers.desc">두껍게 바른 유화 속 해바라기가 바람에 흔들려요. 폰을 기울이면 꽃이 고개를 돌려 나를 바라보고, 누르면 씨앗이 엽전이 되어 쏟아지는 라이브 배경화면.</p>
+          <div class="links">
+            <span><svg aria-hidden="true"><use href="#i-play"/></svg>Google Play <span data-i18n="soonShort">출시 예정</span></span>
+            <a class="go" href="goldensunflowers/index.html?lang=ko" data-detail="goldensunflowers/index.html?lang={lang3}"><span data-i18n="more">상세 보기</span></a>
           </div>
         </div>
       </article>

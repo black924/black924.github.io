@@ -7,6 +7,7 @@
   var ICONS = { noiselog: 'assets/apps/noiselog.png?v=2' }; // 기본은 assets/apps/{id}.png. 아이콘을 바꾸면 ?v= 숫자를 올려 옛 그림이 캐시에 남지 않게 한다
   var KR_NAMES = { defectchecker: '셀프사전점검', breeze: 'Breeze', vinylwave: 'Vinyl Wave', remit: 'Remit', pockle: 'Pockle', brainypang: 'Brainy Pang', liquidframe: 'Liquid Frame', schoolit: '스쿨릿', catchmungsil: 'Catch Mungsil' };
   var apps = all('#grid .app'), filterBtns = all('.filters button'), viewBtns = all('.view button');
+  var cats = all('#grid .cat').map(function (h) { var c = { head: h, apps: [] }, e = h; while ((e = e.nextElementSibling) && !e.classList.contains('cat')) c.apps.push(e); return c; });
   var lang = 'ko', filter = 'all';
   function D() { return I18N[lang]; }
   function nameOf(id) { return D()[id + '.name'] || KR_NAMES[id]; }
@@ -14,9 +15,11 @@
   function away(a) { return lang !== 'ko' && a.dataset.region === 'kr'; }
   function has(a, f) { return !away(a) && (f === 'all' || a.dataset.tags.split(' ').indexOf(f) > -1); }
 
-  /* ── 배치: 한 줄에 둘(넓게) 또는 셋. 어떤 개수여도 빈칸이 없다 ── */
-  function layout() {
-    var on = apps.filter(function (a) { var y = has(a, filter); a.hidden = !y; return y; }), n = on.length, two = 0, rows = [], i = 0, flip = false;
+  /* ── 배치: 분류마다 한 줄에 둘(넓게) 또는 셋. 어떤 개수여도 빈칸이 없다 ── */
+  function layout() { cats.forEach(arrange); dockSync(); }
+  function arrange(c) {
+    var on = c.apps.filter(function (a) { var y = has(a, filter); a.hidden = !y; return y; }), n = on.length, two = 0, rows = [], i = 0, flip = false;
+    c.head.hidden = !n; c.head.lastElementChild.textContent = n; if (!n) return;
     if (n === 1) rows = [1];
     else {
       while ((n - two * 2) % 3) two++;
@@ -29,7 +32,6 @@
       var w = r === 1 ? [12] : r === 3 ? [4, 4, 4] : flip ? [5, 7] : [7, 5]; if (r === 2) flip = !flip;
       w.forEach(function (c) { var a = on[i++]; a.style.gridColumn = 'span ' + c; a.classList.toggle('solo', i === n && n % 2 === 1); });
     });
-    dockSync();
   }
   function counts() {
     filterBtns.forEach(function (b) {
@@ -51,7 +53,8 @@
   /* ── 독 ── */
   var dock = $('dock'), fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   apps.forEach(function (a) { var l = document.createElement('a'); l.href = '#' + a.id; l.innerHTML = '<img alt="" width="44" height="44"><b></b>'; dock.appendChild(l); a._dock = l; });
-  function dockSync() { apps.forEach(function (a) { a._dock.hidden = a.hidden; a._dock.firstChild.src = iconOf(a.dataset.app); a._dock.lastChild.textContent = nameOf(a.dataset.app); a._dock.setAttribute('aria-label', nameOf(a.dataset.app)); }); }
+  cats.forEach(function (c, i) { if (i) dock.insertBefore(document.createElement('i'), c.apps[0]._dock); });
+  function dockSync() { all('i', dock).forEach(function (s, i) { s.hidden = cats[i + 1].head.hidden || cats.slice(0, i + 1).every(function (c) { return c.head.hidden; }); }); apps.forEach(function (a) { a._dock.hidden = a.hidden; a._dock.firstChild.src = iconOf(a.dataset.app); a._dock.lastChild.textContent = nameOf(a.dataset.app); a._dock.setAttribute('aria-label', nameOf(a.dataset.app)); }); }
   if (fine && !still) {
     dock.addEventListener('pointermove', function (e) { all('a', dock).forEach(function (l) { var r = l.getBoundingClientRect(), d = Math.abs(e.clientX - r.left - r.width / 2) / 120; l.style.setProperty('--s', d < 1 ? 1 + .55 * Math.pow(Math.cos(d * Math.PI / 2), 2) : 1); }); });
     dock.addEventListener('pointerleave', function () { all('a', dock).forEach(function (l) { l.style.removeProperty('--s'); }); });
