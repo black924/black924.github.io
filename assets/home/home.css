@@ -295,6 +295,11 @@ footer li a:hover { color: var(--ink); text-decoration: underline; }
 .catch .over { position: absolute; z-index: 6; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; background: rgba(74, 35, 48, .62); color: #fff; font-weight: 800; font-size: 21px; text-align: center; padding: 20px; } .catch .tb { background: #E9546E; color: #fff; }
 
 /* Liquid Frame */
+/* 황금 잉어, 금빛 해바라기: 배경은 앱의 그림에서 잘라 왔다 */
+.koi { --world: #A8120F url(toys/koi-water.webp) center / cover; --on: #FFF1D6; } .koi canvas, .sunny canvas { cursor: pointer; }
+.sunny { --world: linear-gradient(rgba(4, 40, 37, .72), transparent 34%), #1D6B66 url(toys/sunflower-paint.webp) top / cover; --on: #FFF6DC; }
+.koi .hint, .sunny .hint { text-shadow: 0 1px 8px rgba(0, 0, 0, .5); }
+
 .water { --world: linear-gradient(#FFD9D6, #FFEDEA); --on: #7A2B34; } .water canvas { cursor: grab; }
 
 /* 스쿨릿 */

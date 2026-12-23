@@ -430,6 +430,88 @@ window.HNHToys = (function () {
       tick: function (dt, t) { now = t; draw(dt); } };
   };
 
+  /* ───────── 황금 잉어: 손끝으로 모여드는 잉어. 헤엄은 앱의 Koi.kt를 줄인 것이다 ───────── */
+  TOYS.goldenkoi = function (el) {
+    el.classList.add('koi'); var g = canvas(el), W = 0, H = 0, N = 26, pen = null, hold = 0, rings = [], dust = [], first = 0, K = [];
+    var IM = [0, 1].map(function (i) { var m = new Image(); m.onload = function () { if (W && still) draw(); }; m.src = 'assets/home/toys/koi-' + i + '.webp'; return m; });
+    [[.46, 1], [.38, 0], [.29, 1], [.25, 0], [.21, 0], [.18, 1]].forEach(function (p, i) { K.push({ i: i, l: p[0], im: p[1], a: i * 1.9, v: 40, ph: i * 1.4, tw: 0, x: [], y: [] }); });
+    function call(p, n) { pen = p; hold = 2.6; first = 9; for (var i = 0; i < n; i++) { var a = rnd(0, TAU), v = rnd(20, 190); dust.push([p[0], p[1], Math.cos(a) * v, Math.sin(a) * v, 1, rnd(.8, 2.6)]); } if (dust.length > 160) dust.splice(0, dust.length - 160); }
+    function ring(p) { rings.push([p[0], p[1], 0]); if (rings.length > 5) rings.shift(); S.tone(520, .5, { to: 260, v: .14 }); S.tone(1180, .3, { v: .05, at: .06 }); }
+    el.addEventListener('pointerdown', function (e) { var p = at(e, el); call(p, 26); ring(p); });
+    el.addEventListener('pointermove', function (e) { call(at(e, el), Math.random() < .35 ? 1 : 0); });
+    function swim(f, dt) {
+      var L = f.l * Math.min(H, W), x = f.x[0], y = f.y[0], want = 26 + f.i * 5, tx, ty, o;
+      if (pen) { o = f.i * 1.05 + f.ph * .12; var r = 26 + f.i * 13; tx = pen[0] + Math.cos(o) * r; ty = pen[1] + Math.sin(o) * r; want = Math.hypot(tx - x, ty - y) < 34 ? 36 : 165; }
+      else { f.tw -= dt; if (f.tw < 0) { f.tw = rnd(3, 6); f.tx = rnd(.12, .88); f.ty = rnd(.2, .8); } tx = f.tx * W; ty = f.ty * H; K.forEach(function (q) { if (q === f) return; var dx = x - q.x[6], dy = y - q.y[6], d = Math.hypot(dx, dy) || 1, m = L * .7; if (d < m) { tx += dx / d * (m - d) * 4; ty += dy / d * (m - d) * 4; } }); }
+      var da = Math.atan2(ty - y, tx - x) - f.a; da = Math.atan2(Math.sin(da), Math.cos(da)); f.a += clamp(da, -1, 1) * dt * (.8 + f.v * .017); f.v += (want - f.v) * Math.min(1, dt * 1.8); f.ph += dt * (2.2 + f.v * .055);
+      var a = f.a + Math.sin(f.ph) * (.06 + f.v * .0008), sl = L / (N - 1), X = f.x, Y = f.y; X[0] = x + Math.cos(a) * f.v * dt; Y[0] = y + Math.sin(a) * f.v * dt;
+      for (var i = 1; i < N; i++) { var ex = X[i] - X[i - 1], ey = Y[i] - Y[i - 1], l = Math.hypot(ex, ey) || 1, ox, oy, k = i < 4 ? .6 : .4; ex /= l; ey /= l; if (i === 1) { ox = -Math.cos(a); oy = -Math.sin(a); } else { ox = (X[i - 1] - X[i - 2]) / sl; oy = (Y[i - 1] - Y[i - 2]) / sl; } ex = mix(ex, ox, k); ey = mix(ey, oy, k); l = Math.hypot(ex, ey) || 1; X[i] = X[i - 1] + ex / l * sl; Y[i] = Y[i - 1] + ey / l * sl; }
+    }
+    // 곧게 편 잉어 그림을 등뼈를 따라 잘게 잘라 휜다
+    function fish(f) {
+      var m = IM[f.im]; if (!m.complete || !m.naturalWidth) return; var w = m.naturalWidth, hh = m.naturalHeight, L = f.l * Math.min(H, W), n = N - 1, sw = w / n, sl = L / n, t = L * hh / w;
+      for (var i = n - 1; i >= 0; i--) { var x1 = f.x[i], y1 = f.y[i], x2 = f.x[i + 1], y2 = f.y[i + 1], sx = w - (i + 1) * sw, ex = Math.min(1.2, sx); g.save(); g.translate(x2, y2); g.rotate(Math.atan2(y1 - y2, x1 - x2)); g.drawImage(m, sx - ex, 0, sw + ex, hh, -ex * sl / sw, -t / 2, sl + ex * sl / sw, t); g.restore(); }
+    }
+    function shade(f) { var L = f.l * Math.min(H, W); g.strokeStyle = 'rgba(40,0,0,.17)'; g.lineCap = 'round'; g.lineJoin = 'round'; [.17, .1].forEach(function (k) { g.lineWidth = L * k; g.beginPath(); for (var i = 1; i < N * .7; i++) g.lineTo(f.x[i] + L * .035, f.y[i] + L * .06); g.stroke(); }); }
+    function draw() {
+      g.clearRect(0, 0, W, H); K.forEach(shade); for (var i = K.length - 1; i >= 0; i--) fish(K[i]);
+      rings.forEach(function (r) { for (var j = 0; j < 3; j++) { var q = r[2] * 150 - j * 26, a = (1 - r[2] / 1.7) * .5; if (q <= 0) continue; g.strokeStyle = 'rgba(255,236,200,' + a + ')'; g.lineWidth = 2; g.beginPath(); g.arc(r[0], r[1], q, 0, TAU); g.stroke(); } });
+      dust.forEach(function (d) { g.globalAlpha = d[4]; g.fillStyle = '#FFD982'; g.beginPath(); g.arc(d[0], d[1], d[5], 0, TAU); g.fill(); }); g.globalAlpha = 1;
+    }
+    return { size: function (w, hh) {
+        var a = W, b = H; W = w; H = hh; fit(g, w, hh); K.forEach(function (f, i) { if (a) { var dx = f.x[0] * (w / a - 1), dy = f.y[0] * (hh / b - 1); for (var j = 0; j < N; j++) { f.x[j] += dx; f.y[j] += dy; } return; } var o = i * 1.05, x = w * (.5 + Math.cos(o) * .26), y = hh * (.52 + Math.sin(o) * .22); f.a = o + 1.7; for (j = 0; j < N; j++) { f.x[j] = x - Math.cos(f.a) * j * 6; f.y[j] = y - Math.sin(f.a) * j * 6; } });
+        for (var k = 0; !a && k < 90; k++) K.forEach(function (f) { swim(f, .016); }); draw(); },
+      tick: function (dt) {
+        if (first < 9) { first += dt; if (first > 1.4) { var p = [W * .56, H * .5]; call(p, 20); rings.push([p[0], p[1], 0]); } }
+        if (pen && (hold -= dt) < 0) pen = null; K.forEach(function (f) { swim(f, dt); });
+        rings = rings.filter(function (r) { return (r[2] += dt) < 1.7; }); dust = dust.filter(function (d) { d[2] *= Math.exp(-dt * 1.8); d[3] = d[3] * Math.exp(-dt * 1.8) + 14 * dt; d[0] += d[2] * dt; d[1] += d[3] * dt; return (d[4] -= dt * .6) > 0; }); draw(); } };
+  };
+
+  /* ───────── 금빛 해바라기: 손끝을 바라보고, 누르면 씨앗이 엽전이 된다 ───────── */
+  TOYS.goldensunflowers = function (el) {
+    el.classList.add('sunny'); var g = canvas(el), W, H, look = null, lean = [0, 0], coins = [], first = 0, now = 0;
+    var F = [{ x: .19, y: .36, r: .25, n: 200 }, { x: .83, y: .42, r: .27, n: 200 }, { x: .5, y: .72, r: .47, n: 420 }]; F.forEach(function (f, i) { f.tx = f.ty = 0; f.ph = i * 2.1; f.gone = -9; });
+    function sprite(w, hh, fn) { var c = document.createElement('canvas'); c.width = w; c.height = hh; fn(c.getContext('2d'), w, hh); return c; }
+    // 붓결이 있는 꽃잎 세 장과 잎. 뿌리는 왼쪽, 끝은 오른쪽
+    function blade(w, hh, cols, streak, bulge) { return sprite(w, hh, function (k) {
+      var m = hh / 2; k.beginPath(); k.moveTo(0, m - hh * .13); k.bezierCurveTo(w * .25, -hh * bulge, w * .7, -hh * .04, w, m); k.bezierCurveTo(w * .7, hh * 1.04, w * .25, hh * (1 + bulge), 0, m + hh * .13); k.closePath(); k.clip(); var q = k.createLinearGradient(0, 0, w, 0); cols.forEach(function (c, i) { q.addColorStop(i / (cols.length - 1), c); }); k.fillStyle = q; k.fillRect(0, 0, w, hh);
+      for (var i = 0; i < 46; i++) { var v = rnd(-1, 1), y = m + v * m; k.strokeStyle = pick(streak); k.lineWidth = rnd(1, 3.4); k.beginPath(); k.moveTo(rnd(-10, w * .35), m + v * m * .35); k.quadraticCurveTo(w * .5, y * 1.0, rnd(w * .7, w), m + v * m * .4); k.stroke(); }
+      q = k.createLinearGradient(0, 0, 0, hh); q.addColorStop(0, 'rgba(255,255,255,.22)'); q.addColorStop(.5, 'rgba(255,255,255,0)'); q.addColorStop(1, 'rgba(110,40,0,.34)'); k.fillStyle = q; k.fillRect(0, 0, w, hh); }); }
+    var PT = [0, 1, 2].map(function () { return blade(190, 74, ['#B4560A', '#EE9C12', '#FFC928', '#FFD84A'], ['rgba(255,240,150,.5)', 'rgba(255,222,90,.5)', 'rgba(196,98,8,.4)', 'rgba(226,132,10,.45)'], .02); });
+    var LF = blade(220, 150, ['#1E5B2B', '#4E9A3C', '#8CC65A'], ['rgba(190,232,140,.4)', 'rgba(24,80,40,.4)', 'rgba(120,186,80,.4)'], .02);
+    var SD = ['#F6CE6C', '#E2A93A', '#FFE7A0'].map(function (c) { return sprite(24, 24, function (k) { var q = k.createRadialGradient(9, 8, 1, 12, 12, 11); q.addColorStop(0, '#FFF6D2'); q.addColorStop(.35, c); q.addColorStop(1, '#7E4A0C'); k.fillStyle = q; k.beginPath(); k.ellipse(12, 12, 10, 8, 0, 0, TAU); k.fill(); }); });
+    var CO = sprite(72, 72, function (k) { k.translate(36, 36); var q = k.createLinearGradient(-30, -30, 30, 30); q.addColorStop(0, '#FFE9A6'); q.addColorStop(.5, '#D9A23A'); q.addColorStop(1, '#8D5A12'); k.fillStyle = q; k.beginPath(); k.arc(0, 0, 34, 0, TAU); k.rect(9, -9, -18, 18); k.fill('evenodd'); k.strokeStyle = '#8A5A14'; k.lineWidth = 2.5; k.beginPath(); k.arc(0, 0, 28, 0, TAU); k.stroke(); k.strokeRect(-12, -12, 24, 24); k.fillStyle = '#8A5A14'; k.font = '700 14px serif'; k.textAlign = 'center'; k.textBaseline = 'middle'; [['招', 0, -20], ['財', 0, 20], ['進', 20, 0], ['寶', -20, 0]].forEach(function (p) { k.fillText(p[0], p[1], p[2]); }); });
+    F.forEach(function (f) { f.p = []; [[22, .92, .1, 0], [22, 1, .02, .5], [18, .84, .2, .25]].forEach(function (R, j) { for (var i = 0; i < R[0]; i++) f.p.push({ a: (i + R[3] + rnd(-.16, .16)) / R[0] * TAU, l: R[1] * rnd(.9, 1.04), z: R[2], w: rnd(.25, .31), s: PT[(i + j) % 3] }); });
+      f.s = []; for (var i = 0; i < f.n; i++) { var r = Math.sqrt((i + .5) / f.n), a = i * 2.39996; f.s.push({ x: Math.cos(a) * r * .43, y: Math.sin(a) * r * .43, z: .13 * (1 - r * r), r: r, i: i % 3 }); } });
+    function pour(f) {
+      if (now - f.gone < 2.6) return; f.gone = now; var R = f.r * unit(), x = f.x * W, y = f.y * H; first = 9;
+      for (var i = 0; i < 20; i++) { var a = rnd(0, TAU), q = Math.sqrt(Math.random()) * R * .38; coins.push({ x: x + Math.cos(a) * q, y: y + Math.sin(a) * q, vx: Math.cos(a) * rnd(20, 150), vy: rnd(-430, -170), a: rnd(0, TAU), b: rnd(0, TAU), w: rnd(-4, 4), v: rnd(5, 11), s: rnd(.75, 1.15) * Math.min(34, unit() * .08) }); }
+      [0, .07, .13, .22, .3].forEach(function (t, i) { S.tone(1900 + i * 210 % 700, .22, { v: .07, type: 'triangle', at: t }); });
+    }
+    function unit() { return Math.min(H, W * .95); }
+    el.addEventListener('pointerdown', function (e) { var p = at(e, el); look = p; for (var i = F.length - 1; i >= 0; i--) if (Math.hypot(p[0] - F[i].x * W, p[1] - F[i].y * H) < F[i].r * unit()) { pour(F[i]); return; } });
+    el.addEventListener('pointermove', function (e) { look = at(e, el); }); el.addEventListener('pointerleave', function () { look = null; });
+    addEventListener('deviceorientation', function (e) { if (e.gamma != null) lean = [clamp(e.gamma / 45, -1, 1) * -.5, clamp((e.beta - 45) / 45, -1, 1) * -.4]; });
+    function bloom(f) {
+      var R = f.r * unit(), cx = f.x * W + Math.sin(now * .9 + f.ph) * R * .025, cy = f.y * H + Math.sin(now * 1.3 + f.ph) * R * .015, ca = Math.cos(f.tx), sa = Math.sin(f.tx), cb = Math.cos(f.ty), sb = Math.sin(f.ty);
+      function P(x, y, z) { var X = x * ca + z * sa, Z = z * ca - x * sa; return [cx + X * R, cy + (y * cb + Z * sb) * R]; }
+      g.save(); g.fillStyle = 'rgba(0,25,20,.16)'; [1.0, .9].forEach(function (k) { g.beginPath(); g.ellipse(cx + R * .06, cy + R * .1, R * k * ca, R * k * cb, 0, 0, TAU); g.fill(); }); g.restore();
+      f.p.forEach(function (p) { var c = Math.cos(p.a), s = Math.sin(p.a), o = P(c * .33, s * .33, 0), t = P(c * p.l, s * p.l, p.z), n = P(c * .33 - s * p.w, s * .33 + c * p.w, 0), w = p.s.width, h_ = p.s.height; g.save(); g.transform((t[0] - o[0]) / w, (t[1] - o[1]) / w, (n[0] - o[0]) / h_, (n[1] - o[1]) / h_, o[0], o[1]); g.drawImage(p.s, 0, -h_ / 2); g.restore(); });
+      var o = P(0, 0, .03); g.save(); g.translate(o[0], o[1]); g.scale(ca, cb); var q = g.createRadialGradient(0, 0, R * .1, 0, 0, R * .5); q.addColorStop(0, '#2C3B12'); q.addColorStop(.45, '#3A1E08'); q.addColorStop(.86, '#2B1204'); q.addColorStop(1, 'rgba(60,24,4,0)'); g.fillStyle = q; g.beginPath(); g.arc(0, 0, R * .5, 0, TAU); g.fill(); g.restore();
+      var age = now - f.gone, z = R * .43 * 2.5 / Math.sqrt(f.n); f.s.forEach(function (s, i) { var k = clamp((age - .9 - s.r * 1.3) * 3, 0, 1); if (k <= 0) return; var p = P(s.x, s.y, s.z), tw = still ? 1 : .9 + .1 * Math.sin(now * 2 + i * 2.4 + f.tx * 9), d = z * k * tw; if (s.r < .24) { g.fillStyle = i & 1 ? '#5E7A24' : '#3F5A18'; g.beginPath(); g.arc(p[0], p[1], d * .4, 0, TAU); g.fill(); } else { if (s.r > .9) g.globalAlpha = .75; g.drawImage(SD[s.i], p[0] - d / 2, p[1] - d / 2, d, d); g.globalAlpha = 1; } });
+    }
+    function leaf(x, y, a, s) { g.save(); g.translate(x, y); g.rotate(a + (still ? 0 : Math.sin(now * .8 + x) * .03)); g.scale(s, s); g.drawImage(LF, 0, -75); g.restore(); }
+    function draw() {
+      g.clearRect(0, 0, W, H); var u = unit() / 420, cx = W / 2; leaf(cx - 40 * u, H * .52, -2.2, u); leaf(cx + 30 * u, H * .5, -1.05, u * .95); leaf(W * .2, H * .62, 2.3, u * .9); leaf(W * .84, H * .66, .8, u * .9); leaf(W * .3, H * .8, 2.7, u); leaf(W * .74, H * .86, .35, u);
+      F.forEach(bloom); coins.forEach(function (c) { g.save(); g.translate(c.x, c.y); g.rotate(c.a); g.scale(1, Math.max(.12, Math.abs(Math.cos(c.b)))); g.drawImage(CO, -c.s, -c.s, c.s * 2, c.s * 2); g.restore(); });
+    }
+    return { size: function (w, hh) { W = w; H = hh; fit(g, w, hh); draw(); },
+      tick: function (dt, t) {
+        now = t; if (first < 9) { first += dt; if (first > 1.5) pour(F[2]); }
+        F.forEach(function (f) { var x = lean[0] + Math.sin(t * .5 + f.ph) * .16, y = lean[1] + Math.cos(t * .43 + f.ph) * .1, k = 1 - Math.exp(-dt * 3.2); if (look) { x = clamp((look[0] - f.x * W) / (W * .55), -1, 1) * .72; y = clamp((look[1] - f.y * H) / (H * .6), -1, 1) * .6; } f.tx += (x - f.tx) * k; f.ty += (y - f.ty) * k; });
+        coins = coins.filter(function (c) { c.vy += 900 * dt; c.x += c.vx * dt; c.y += c.vy * dt; c.a += c.w * dt; c.b += c.v * dt; return c.y < H + 50; }); draw(); } };
+  };
+
   /* ── 공통 구동부 ── */
   var raf = 0, prev = 0;
   function loop(t) { raf = 0; var dt = prev ? Math.min((t - prev) / 1000, .05) : .016, any = false; prev = t; live.forEach(function (x) { if (x.seen && x.tick) { any = true; x.clock += dt; x.tick(dt, x.clock); } }); if (any && !document.hidden) raf = requestAnimationFrame(loop); else prev = 0; }
