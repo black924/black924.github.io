@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko" data-l="ko" data-title-ko="레이저팡(Lazer Pang) - 거울로 레이저를 꺾는 퍼즐" data-title-en="Lazer Pang - A puzzle of mirrors and one bright beam" data-title-ja="Lazer Pang - 鏡でレーザーを曲げるパズル">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>레이저팡(Lazer Pang) - 거울로 레이저를 꺾는 퍼즐</title>
+<meta name="description" content="거울을 놓고 돌려 레이저를 목표까지 보내는 퍼즐. 200 스테이지와 매일 새로 열리는 오늘의 게임.">
+<meta name="theme-color" content="#12081c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="레이저팡(Lazer Pang) - 거울로 레이저를 꺾는 퍼즐">
+<meta property="og:description" content="거울을 놓고 돌려 레이저를 목표까지 보내는 퍼즐. 200 스테이지와 매일 새로 열리는 오늘의 게임.">
+<meta property="og:image" content="https://hnh-labs.com/assets/apps/lazerpang.png?v=2">
+<link rel="icon" href="../assets/apps/lazerpang.png?v=2">
+<link rel="apple-touch-icon" href="../assets/apps/lazerpang.png?v=2">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="app.js"></script>
+</head>
+<body class="lz">
+<header class="nav"><div class="wrap">
+<a class="home" href="../index.html">HNH Labs</a>
+<a class="brand" href="#top"><img src="../assets/apps/lazerpang.png?v=2" alt="" width="28" height="28"><span><span class="L" lang="ko">레이저팡</span><span class="L" lang="en">Lazer Pang</span><span class="L" lang="ja">Lazer Pang</span></span></a>
+<div class="r">
+<a class="l" href="#devices"><span class="L" lang="ko">장치</span><span class="L" lang="en">Devices</span><span class="L" lang="ja">装置</span></a>
+<a class="l" href="#daily"><span class="L" lang="ko">오늘의 게임</span><span class="L" lang="en">Daily</span><span class="L" lang="ja">今日のゲーム</span></a>
+<a class="l" href="support.html" data-keep-lang><span class="L" lang="ko">고객지원</span><span class="L" lang="en">Support</span><span class="L" lang="ja">サポート</span></a>
+<select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select>
+</div></div></header>
+<main id="top">
+<section class="first"><div class="wrap">
+<div class="copy">
+<p class="name"><span class="L" lang="ko">레이저팡</span><span class="L" lang="en">Lazer Pang</span><span class="L" lang="ja">Lazer Pang</span></p>
+<h1><span class="L" lang="ko">거울 하나로,<br>빛의 길을 꺾어요.</span><span class="L" lang="en">One mirror<br>bends the light.</span><span class="L" lang="ja">鏡ひとつで、<br>光の道を曲げる。</span></h1>
+<p class="lead"><span class="L" lang="ko">거울을 놓고 돌려 레이저를 목표까지 보내는 퍼즐이에요. 길이 이어지는 순간, 팡!</span><span class="L" lang="en">Place and turn mirrors to steer the laser into its target. The moment the path connects: pang!</span><span class="L" lang="ja">鏡を置いて回し、レーザーを的まで届けるパズルです。道がつながった瞬間、パン！</span></p>
+<p class="soon"><span class="L" lang="ko">Android, iOS 출시 예정</span><span class="L" lang="en">Coming soon to Android and iOS</span><span class="L" lang="ja">Android・iOSで近日配信</span></p>
+<a class="more" href="#play"><span class="L" lang="ko">플레이 보기</span><span class="L" lang="en">See it in play</span><span class="L" lang="ja">プレイを見る</span></a>
+</div>
+<div class="pair"><div class="phone a"><img src="shots/title.jpg" alt="" width="640" height="1392"></div><div class="phone b"><img src="shots/play.jpg" alt="" width="640" height="1392"></div></div>
+</div></section>
+
+<section class="play" id="play"><div class="wrap">
+<div class="phone"><video src="shots/play.mp4" poster="shots/filter.jpg" width="540" height="1174" autoplay muted loop playsinline preload="metadata"></video></div>
+<div><h2><span class="L" lang="ko">누르면 놓이고, 또 누르면 돌아가요</span><span class="L" lang="en">Tap to place, tap to turn</span><span class="L" lang="ja">押すと置けて、もう一度で回る</span></h2>
+<p class="sub"><span class="L" lang="ko">빛은 거울을 놓을 때마다 바로 새 길로 뻗어요. 모든 목표에 빛이 닿으면 클리어예요.</span><span class="L" lang="en">The beam takes its new path the moment you move a mirror. Light every target to clear the stage.</span><span class="L" lang="ja">鏡を動かすたびに、光はすぐ新しい道へのびます。すべての的に光が届けばクリアです。</span></p>
+<ul><li><span class="L" lang="ko">클리어하면 별 하나</span><span class="L" lang="en">One star for clearing the stage</span><span class="L" lang="ja">クリアで星ひとつ</span></li><li><span class="L" lang="ko">힌트 없이 풀면 별 하나 더</span><span class="L" lang="en">One more for using no hints</span><span class="L" lang="ja">ヒントなしでもうひとつ</span></li><li><span class="L" lang="ko">시간 안에 풀면 마지막 별</span><span class="L" lang="en">And the last for beating the clock</span><span class="L" lang="ja">時間内に解けば最後の星</span></li></ul></div>
+</div></section>
+
+<section class="devices" id="devices"><div class="wrap">
+<h2><span class="L" lang="ko">장치가 늘수록 길은 더 꼬여요</span><span class="L" lang="en">Every new device adds a twist</span><span class="L" lang="ja">装置が増えるほど、道は入り組む</span></h2>
+<p class="sub"><span class="L" lang="ko">200 스테이지, 10개 챕터. 새 장치는 처음 나올 때 작은 판에서 먼저 보여 드려요.</span><span class="L" lang="en">200 stages in 10 chapters. Each new device is shown on a small board the first time it appears.</span><span class="L" lang="ja">10チャプター、200ステージ。新しい装置は、はじめて出るときに小さな盤で見せてくれます。</span></p>
+<ol><li><svg viewBox="0 0 120 120" aria-hidden="true"><path class="b" d="M0 60H60V0"/><path class="m" d="M44 76l32 -32"/></svg><h3><span class="L" lang="ko">거울</span><span class="L" lang="en">Mirror</span><span class="L" lang="ja">鏡</span></h3><p><span class="L" lang="ko">빈칸에 놓으면 빛이 90도로 꺾여요.</span><span class="L" lang="en">Place it on an empty cell to bend the beam 90 degrees.</span><span class="L" lang="ja">空きマスに置くと、光が90度に曲がります。</span></p></li><li><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="g" cx="60" cy="60" r="29"/><path class="b" d="M0 60H60V120"/><path class="m" d="M44 44l32 32"/></svg><h3><span class="L" lang="ko">회전 거울</span><span class="L" lang="en">Turning mirror</span><span class="L" lang="ja">回転ミラー</span></h3><p><span class="L" lang="ko">금색 원판 위의 거울은 자리는 그대로, 방향만 돌려요.</span><span class="L" lang="en">Mirrors on a gold disc stay put. You can only turn them.</span><span class="L" lang="ja">金色の円盤の上の鏡は、場所はそのままで向きだけ変えられます。</span></p></li><li><svg viewBox="0 0 120 120" aria-hidden="true"><path class="b" d="M0 60H120M60 60V0"/><rect class="s" x="38" y="38" width="44" height="44" rx="5"/><path class="s" d="M40 80L80 40"/></svg><h3><span class="L" lang="ko">반투명 거울</span><span class="L" lang="en">Splitter</span><span class="L" lang="ja">ハーフミラー</span></h3><p><span class="L" lang="ko">빛을 둘로 갈라 목표 두 개를 한 번에 맞혀요.</span><span class="L" lang="en">Divides the beam to hit two targets at once.</span><span class="L" lang="ja">光をふたつに分けて、ふたつの的を同時にねらいます。</span></p></li><li><svg viewBox="0 0 120 120" aria-hidden="true"><path class="b" d="M0 60H60"/><path class="b c" d="M60 60H120"/><path class="h" d="M60 32l24 14v28l-24 14-24-14V46z"/></svg><h3><span class="L" lang="ko">색깔 필터</span><span class="L" lang="en">Color filter</span><span class="L" lang="ja">カラーフィルター</span></h3><p><span class="L" lang="ko">지나는 빛의 색을 바꿔 같은 색 목표에 맞혀요.</span><span class="L" lang="en">Changes the beam’s color to match its target.</span><span class="L" lang="ja">通る光の色を変えて、同じ色の的に当てます。</span></p></li><li><svg viewBox="0 0 120 120" aria-hidden="true"><path class="b" d="M0 88H34M86 32H120"/><circle class="p" cx="34" cy="88" r="17"/><circle class="q" cx="86" cy="32" r="17"/></svg><h3><span class="L" lang="ko">포털</span><span class="L" lang="en">Portal</span><span class="L" lang="ja">ポータル</span></h3><p><span class="L" lang="ko">들어간 방향 그대로 반대편 포털에서 나와요.</span><span class="L" lang="en">The beam leaves the other portal in the same direction.</span><span class="L" lang="ja">入った向きのまま、反対側のポータルから出てきます。</span></p></li><li><svg viewBox="0 0 120 120" aria-hidden="true"><path class="b" d="M0 60H60L120 0"/><circle class="p" cx="60" cy="60" r="29"/><path class="m" d="M39 68.7l42 -17.4"/></svg><h3><span class="L" lang="ko">프리즘 거울</span><span class="L" lang="en">Prism mirror</span><span class="L" lang="ja">プリズムミラー</span></h3><p><span class="L" lang="ko">빛을 45도로 꺾어 대각선 길을 열어요.</span><span class="L" lang="en">Bends light by 45 degrees and opens diagonal paths.</span><span class="L" lang="ja">光を45度に曲げて、ななめの道をひらきます。</span></p></li></ol>
+</div></section>
+
+<section class="daily" id="daily"><div class="wrap">
+<div><h2><span class="L" lang="ko">하루 한 판, 오늘의 게임</span><span class="L" lang="en">One board a day</span><span class="L" lang="ja">1日1問、今日のゲーム</span></h2>
+<p class="sub"><span class="L" lang="ko">그날은 모두가 같은 문제를 풀어요. 첫 클리어 시간이 그대로 기록이 되니, 처음 한 판에 집중해 보세요.</span><span class="L" lang="en">Everyone gets the same puzzle that day. Your first clear time is the one that counts, so make it a good one.</span><span class="L" lang="ja">その日は全員が同じ問題に挑みます。はじめてクリアしたタイムがそのまま記録になります。</span></p>
+<ul><li><span class="L" lang="ko">오늘의 시간 랭킹과 이번 주 점수 랭킹</span><span class="L" lang="en">Today’s time ranking and weekly points</span><span class="L" lang="ja">今日のタイムと今週のポイントのランキング</span></li><li><span class="L" lang="ko">달력에 남는 연속 기록</span><span class="L" lang="en">A streak you can see on the calendar</span><span class="L" lang="ja">カレンダーに残る連続記録</span></li><li><span class="L" lang="ko">놓친 날도 그 주 안에는 다시 도전</span><span class="L" lang="en">Missed a day? Catch up within the week</span><span class="L" lang="ja">逃した日も、その週のうちなら挑戦できる</span></li><li><span class="L" lang="ko">회원 가입 없이 자동 닉네임으로 참여</span><span class="L" lang="en">No sign-up: you get a nickname automatically</span><span class="L" lang="ja">会員登録なし、自動ニックネームで参加</span></li></ul></div>
+<div class="phone"><img src="shots/daily.jpg" alt="" width="640" height="1392" loading=lazy></div>
+</div></section>
+
+<section class="shots"><div class="wrap"><h2><span class="L" lang="ko">게임 화면</span><span class="L" lang="en">In the game</span><span class="L" lang="ja">ゲーム画面</span></h2></div>
+<div class="strip" tabindex="0" role="region" aria-label="Screenshots"><div class="phone"><img src="shots/split.jpg" alt="" width="640" height="1392" loading=lazy></div><div class="phone"><img src="shots/filter.jpg" alt="" width="640" height="1392" loading=lazy></div><div class="phone"><img src="shots/portal.jpg" alt="" width="640" height="1392" loading=lazy></div><div class="phone"><img src="shots/prism.jpg" alt="" width="640" height="1392" loading=lazy></div><div class="phone"><img src="shots/clear.jpg" alt="" width="640" height="1392" loading=lazy></div><div class="phone"><img src="shots/levels.jpg" alt="" width="640" height="1392" loading=lazy></div></div></section>
+
+<section class="last"><div class="wrap">
+<img src="../assets/apps/lazerpang.png?v=2" alt="" width="112" height="112">
+<h2><span class="L" lang="ko">곧 만나요</span><span class="L" lang="en">See you soon</span><span class="L" lang="ja">もうすぐ会えます</span></h2>
+<p><span class="L" lang="ko">무료 · 인앱 결제 없음</span><span class="L" lang="en">Free · No in-app purchases · In Korean at launch</span><span class="L" lang="ja">無料 · アプリ内課金なし · 配信時は韓国語のみ</span></p>
+<p class="soon"><span class="L" lang="ko">Android, iOS 출시 예정</span><span class="L" lang="en">Coming soon to Android and iOS</span><span class="L" lang="ja">Android・iOSで近日配信</span></p>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div>© 2026 HNH Labs · <a href="mailto:support@hnh-labs.com">support@hnh-labs.com</a></div>
+<nav>
+<a href="privacy.html" data-keep-lang><span class="L" lang="ko">개인정보처리방침</span><span class="L" lang="en">Privacy Policy</span><span class="L" lang="ja">プライバシーポリシー</span></a>
+<a href="terms.html" data-keep-lang><span class="L" lang="ko">이용약관</span><span class="L" lang="en">Terms of Use</span><span class="L" lang="ja">利用規約</span></a>
+<a href="support.html" data-keep-lang><span class="L" lang="ko">고객지원</span><span class="L" lang="en">Support</span><span class="L" lang="ja">サポート</span></a>
+<a href="../index.html">HNH Labs</a>
+</nav></div></footer>
+<script>
+// 움직임을 줄이도록 설정한 기기에서는 영상을 자동으로 재생하지 않는다
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video').forEach(function(v){v.autoplay=false;v.controls=true;v.pause()});
+</script>
+</body></html>
