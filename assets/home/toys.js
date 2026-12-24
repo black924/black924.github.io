@@ -512,6 +512,47 @@ window.HNHToys = (function () {
         coins = coins.filter(function (c) { c.vy += 900 * dt; c.x += c.vx * dt; c.y += c.vy * dt; c.a += c.w * dt; c.b += c.v * dt; return c.y < H + 50; }); draw(); } };
   };
 
+  TOYS.tailoop = function (el) {
+    el.classList.add('loop'); el.tabIndex = 0; el.setAttribute('role', 'button');
+    // 그림 한 장에 차례로: 빨간 고리 뒤, 앞, 흰 고리 뒤, 앞, 고양이
+    var g = canvas(el), W = 0, H = 0, u = 1, im = new Image(), R = [], cat = null, q = 0, ph = 0, cam = [0, 0], idle = 0, bot = false, side = 1, sp = [], ROPE = 74, POW = .95;
+    im.onload = function () { if (W) draw(); }; im.src = 'assets/home/toys/tailoop.webp';
+    function more() { var a = R[R.length - 1]; side = -side; R.push({ x: a.x + side * rnd(120, 165), y: a.y - rnd(95, 125), pop: 0 }); }
+    function pose() { var a = Math.sin(ph) * .95, r = R[0], l = ROPE + q * 16; return { x: r.x + Math.sin(a) * l, y: r.y + Math.cos(a) * l, a: a }; }
+    function aim(p, k) { var v = 330 + k * 420; return [-Math.sin(p.a) * v, -Math.cos(p.a) * v]; }
+    function lands(p, k) { var v = aim(p, k), x = p.x, y = p.y, n = R[1]; for (var i = 0; i < 90; i++) { v[1] += 620 / 60; x += v[0] / 60; y += v[1] / 60; if (Math.hypot(x - n.x, y - n.y) < 22) return true; } return false; }
+    function hold() { if (cat || q) return; q = .001; S.tone(260, .5, { to: 520, v: .05 }); }
+    function go() { if (!q || cat) return; var p = pose(), v = aim(p, Math.min(q, 1)); cat = { x: p.x, y: p.y, vx: v[0], vy: v[1], t: 0 }; q = 0; S.tone(420, .18, { to: 880, v: .12, type: 'triangle' }); }
+    function caught() { R.shift(); more(); R[0].pop = 1; ph = clamp((cat.x - R[0].x) / 60, -1, 1); cat = null; for (var i = 0; i < 12; i++) { var a = i / 12 * TAU; sp.push([R[0].x, R[0].y, Math.cos(a) * 110, Math.sin(a) * 110, 1]); } [660, 990].forEach(function (f, i) { S.tone(f, .22, { v: .13, at: i * .07, type: 'triangle' }); }); }
+    el.addEventListener('pointerdown', function () { if (bot) { bot = false; q = 0; } idle = 0; hold(); });
+    addEventListener('pointerup', function () { if (!bot) go(); }); el.addEventListener('pointercancel', function () { if (!bot) q = 0; });
+    el.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); idle = 0; if (bot) { bot = false; q = 0; } if (!e.repeat) hold(); } });
+    el.addEventListener('keyup', function (e) { if (!bot && (e.key === ' ' || e.key === 'Enter')) go(); }); el.addEventListener('blur', function () { if (!bot) q = 0; });
+    R.push({ x: 0, y: 0, pop: 0 }); more(); more(); more();
+    function part(i, x, y, z) { z = z || 1; g.drawImage(im, i * 240, 0, 240, 240, x - 60 * z, y - 60 * z, 120 * z, 120 * z); }
+    function draw() {
+      if (!W || !im.complete) return; g.setTransform(g.canvas.width / W, 0, 0, g.canvas.height / H, 0, 0); g.clearRect(0, 0, W, H); g.translate(W / 2, H * .6); g.scale(u, u); g.translate(-cam[0], -cam[1]);
+      var p = cat || pose(), i, k; for (i = R.length - 1; i >= 0; i--) { g.globalAlpha = i > 2 ? .35 : i > 1 ? .7 : 1; part(i === 1 ? 0 : 2, R[i].x, R[i].y, 1 + R[i].pop * .16); part(i === 1 ? 1 : 3, R[i].x, R[i].y, 1 + R[i].pop * .16); } g.globalAlpha = 1;
+      if (!cat) {
+        g.strokeStyle = '#3B4646'; g.lineWidth = 2.4; g.lineCap = 'round'; g.beginPath(); g.moveTo(R[0].x, R[0].y); g.lineTo(p.x, p.y); g.stroke(); g.fillStyle = '#3B4646'; g.beginPath(); g.arc(R[0].x, R[0].y, 3, 0, TAU); g.fill();
+        if (q) { var v = aim(p, Math.min(q, 1)), x = p.x, y = p.y; g.fillStyle = lands(p, Math.min(q, 1)) ? '#D9432F' : '#8B9994'; for (i = 1; i < 60; i++) { v[1] += 620 / 60; x += v[0] / 60; y += v[1] / 60; if (i % 4 === 0) { k = 3 - i * .025; g.beginPath(); g.arc(x, y, k, 0, TAU); g.fill(); } } g.strokeStyle = '#D9432F'; g.lineWidth = 3.5; g.beginPath(); g.arc(p.x, p.y + 6, 36, -Math.PI / 2, -Math.PI / 2 + Math.min(q, 1) * TAU); g.stroke(); }
+      }
+      g.save(); g.translate(p.x, p.y); g.rotate(cat ? Math.atan2(cat.vx, -cat.vy) * .5 + Math.PI : -p.a); part(4, 0, 0, .8); g.restore();
+      sp.forEach(function (s) { g.globalAlpha = s[4]; g.fillStyle = '#F2604A'; g.beginPath(); g.arc(s[0], s[1], 3, 0, TAU); g.fill(); }); g.globalAlpha = 1;
+    }
+    return { size: function (w, hh) { W = w; H = hh; u = Math.min(1.25, hh / 400, w / 380); fit(g, w, hh); draw(); },
+      text: function (T) { el.setAttribute('aria-label', T.hint); }, off: function () { q = 0; bot = false; },
+      tick: function (dt) {
+        idle += dt; R.forEach(function (r) { r.pop = Math.max(0, r.pop - dt * 3); }); sp = sp.filter(function (s) { s[0] += s[2] * dt; s[1] += s[3] * dt; s[4] -= dt * 2; return s[4] > 0; });
+        if (cat) {
+          var n = R[1]; for (var i = 0; i < 3 && cat; i++) { cat.vy += 620 * dt / 3; cat.x += cat.vx * dt / 3; cat.y += cat.vy * dt / 3; if (Math.hypot(cat.x - n.x, cat.y - n.y) < 30) caught(); }
+          if (cat && cat.y > R[0].y + 330) { cat = null; ph = 0; S.tone(200, .25, { to: 90, v: .14 }); }
+        } else if (q) { q += dt / POW; if (bot ? lands(pose(), q) : q >= 1.25) { bot = false; go(); } else if (q > 1.2) { q = 0; bot = false; } }
+        else { ph += dt * 2.6; if (idle > 2.5) { var p = pose(); for (var k = .15; k < 1; k += .05) if (lands(p, k)) { bot = true; hold(); break; } } }
+        var c = [(R[0].x + R[1].x) / 2, R[0].y]; cam[0] += (c[0] - cam[0]) * Math.min(1, dt * 4); cam[1] += (c[1] - cam[1]) * Math.min(1, dt * 4); draw();
+      } };
+  };
+
   /* ── 공통 구동부 ── */
   var raf = 0, prev = 0;
   function loop(t) { raf = 0; var dt = prev ? Math.min((t - prev) / 1000, .05) : .016, any = false; prev = t; live.forEach(function (x) { if (x.seen && x.tick) { any = true; x.clock += dt; x.tick(dt, x.clock); } }); if (any && !document.hidden) raf = requestAnimationFrame(loop); else prev = 0; }

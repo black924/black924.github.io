@@ -5,7 +5,7 @@
   var $ = function (id) { return document.getElementById(id); }, all = function (s, p) { return [].slice.call((p || document).querySelectorAll(s)); };
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ICONS = { noiselog: 'assets/apps/noiselog.png?v=2' }; // 기본은 assets/apps/{id}.png. 아이콘을 바꾸면 ?v= 숫자를 올려 옛 그림이 캐시에 남지 않게 한다
-  var KR_NAMES = { defectchecker: '셀프사전점검', breeze: 'Breeze', vinylwave: 'Vinyl Wave', remit: 'Remit', pockle: 'Pockle', brainypang: 'Brainy Pang', liquidframe: 'Liquid Frame', schoolit: '스쿨릿', catchmungsil: 'Catch Mungsil' };
+  var KR_NAMES = { defectchecker: '셀프사전점검', breeze: 'Breeze', vinylwave: 'Vinyl Wave', remit: 'Remit', pockle: 'Pockle', brainypang: 'Brainy Pang', tailoop: 'Tailoop', liquidframe: 'Liquid Frame', schoolit: '스쿨릿', catchmungsil: 'Catch Mungsil' };
   var apps = all('#grid .app'), filterBtns = all('.filters button'), viewBtns = all('.view button');
   var cats = all('#grid .cat').map(function (h) { var c = { head: h, apps: [] }, e = h; while ((e = e.nextElementSibling) && !e.classList.contains('cat')) c.apps.push(e); return c; });
   var lang = 'ko', filter = 'all';

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko" data-l="ko" data-title-ko="Tailoop - 꼬리로 고리에 매달려 오르는 원터치 게임" data-title-en="Tailoop - A one-touch climb, swinging ring to ring by the tail" data-title-ja="Tailoop - しっぽで輪にぶら下がって登るワンタッチゲーム" data-title-zh="Tailoop - 用尾巴挂上圆环的一键攀登游戏" data-title-es="Tailoop - Trepa de aro en aro colgando de la cola, con un solo toque">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tailoop - 꼬리로 고리에 매달려 오르는 원터치 게임</title>
+<meta name="description" content="꾹 누르고, 때를 맞춰 떼면 고양이가 다음 고리로 날아가요. 끝없이 오르기와 매일 코스가 바뀌는 1km 타임어택.">
+<meta name="theme-color" content="#fbfaf5">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tailoop - 꼬리로 고리에 매달려 오르는 원터치 게임">
+<meta property="og:description" content="꾹 누르고, 때를 맞춰 떼면 고양이가 다음 고리로 날아가요. 끝없이 오르기와 매일 코스가 바뀌는 1km 타임어택.">
+<meta property="og:image" content="https://hnh-labs.com/assets/apps/tailoop.png">
+<link rel="icon" href="../assets/apps/tailoop.png">
+<link rel="apple-touch-icon" href="../assets/apps/tailoop.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="app.js"></script>
+</head>
+<body class="game">
+<header class="nav"><div class="wrap">
+<a class="home" href="../index.html">HNH Labs</a>
+<a class="brand" href="#top"><img src="../assets/apps/tailoop.png" alt="" width="28" height="28"><span>Tailoop</span></a>
+<div class="r">
+<a class="l" href="#modes"><span class="L" lang="ko">게임 소개</span><span class="L" lang="en">The game</span><span class="L" lang="ja">ゲーム紹介</span><span class="L" lang="zh-Hans">游戏介绍</span><span class="L" lang="es">El juego</span></a>
+<a class="l" href="support.html" data-keep-lang><span class="L" lang="ko">고객지원</span><span class="L" lang="en">Support</span><span class="L" lang="ja">サポート</span><span class="L" lang="zh-Hans">客户支持</span><span class="L" lang="es">Ayuda</span></a>
+<select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">简体中文</option><option value="es">Español</option></select>
+</div></div></header>
+<main id="top">
+<section class="first"><div class="wrap">
+<div class="copy">
+<p class="name">Tail<b>oop</b></p>
+<h1><span class="L" lang="ko">꼬리로 매달려,<br>한 고리 더 위로.</span><span class="L" lang="en">Hang by the tail.<br>Reach one ring higher.</span><span class="L" lang="ja">しっぽでぶら下がって、<br>もうひとつ上の輪へ。</span><span class="L" lang="zh-Hans">用尾巴挂住，<br>再高一个圆环。</span><span class="L" lang="es">Cuélgate de la cola.<br>Llega un aro más arriba.</span></h1>
+<p class="lead"><span class="L" lang="ko">꾹 누르고, 때를 맞춰 떼면 고양이가 다음 고리로 날아가요. 손가락 하나로 즐기는 캣타워 오르기 게임이에요.</span><span class="L" lang="en">Hold, release at the right moment, and the cat flies to the next ring. A cat tower climb you play with one finger.</span><span class="L" lang="ja">長押しして、タイミングよく離すとネコが次の輪へ飛んでいきます。指一本で遊ぶキャットタワー登りです。</span><span class="L" lang="zh-Hans">按住，在恰当的时机松开，小猫就会飞向下一个圆环。只用一根手指就能玩的猫爬架攀登游戏。</span><span class="L" lang="es">Mantén pulsado, suelta en el momento justo y el gato vuela al siguiente aro. Una torre para gatos que se escala con un solo dedo.</span></p>
+<p class="soon"><span class="L" lang="ko">Android, iOS 출시 예정</span><span class="L" lang="en">Coming soon to Android and iOS</span><span class="L" lang="ja">Android・iOSで近日配信</span><span class="L" lang="zh-Hans">Android、iOS 即将推出</span><span class="L" lang="es">Próximamente en Android e iOS</span></p>
+<a class="more" href="#how"><span class="L" lang="ko">게임 알아보기</span><span class="L" lang="en">See the game</span><span class="L" lang="ja">ゲームを見る</span><span class="L" lang="zh-Hans">了解游戏</span><span class="L" lang="es">Ver el juego</span></a>
+</div>
+<div class="pair"><div class="phone a"><img data-shot="title" alt="" width="640" height="1385"></div><div class="phone b"><img data-shot="play" alt="" width="640" height="1385"></div></div>
+</div></section>
+
+<section class="how" id="how"><div class="wrap">
+<h2><span class="L" lang="ko">누르고, 떼면 끝</span><span class="L" lang="en">Hold, then let go</span><span class="L" lang="ja">押して、離すだけ</span><span class="L" lang="zh-Hans">按住，然后松开</span><span class="L" lang="es">Pulsa y suelta</span></h2>
+<p class="sub"><span class="L" lang="ko">조작은 하나뿐이에요. 언제 누르고 얼마나 오래 누르는지가 전부예요.</span><span class="L" lang="en">There is only one control. When you press and how long you hold is everything.</span><span class="L" lang="ja">操作はひとつだけ。いつ押して、どれだけ長く押すかがすべてです。</span><span class="L" lang="zh-Hans">操作只有一个。什么时候按、按多久，就是全部。</span><span class="L" lang="es">Solo hay un control. Cuándo pulsas y cuánto tiempo aguantas lo es todo.</span></p>
+<ol><li><h3><span class="L" lang="ko">기다리기</span><span class="L" lang="en">Wait</span><span class="L" lang="ja">待つ</span><span class="L" lang="zh-Hans">等待</span><span class="L" lang="es">Espera</span></h3><p><span class="L" lang="ko">흔들리는 고양이가 다음 고리를 가리킬 때까지 기다려요.</span><span class="L" lang="en">Wait until the swinging cat points at the next ring.</span><span class="L" lang="ja">ゆれるネコが次の輪の方を向くまで待ちます。</span><span class="L" lang="zh-Hans">等摇摆的小猫对准下一个圆环。</span><span class="L" lang="es">Espera a que el gato, al balancearse, apunte al siguiente aro.</span></p></li><li><h3><span class="L" lang="ko">꾹 누르기</span><span class="L" lang="en">Hold</span><span class="L" lang="ja">長押し</span><span class="L" lang="zh-Hans">按住</span><span class="L" lang="es">Mantén pulsado</span></h3><p><span class="L" lang="ko">오래 누를수록 멀리 날아가요. 너무 오래 당기면 떨어져요.</span><span class="L" lang="en">The longer you hold, the farther you fly. Hold too long and you fall.</span><span class="L" lang="ja">長く押すほど遠くへ飛びます。引きすぎると落ちてしまいます。</span><span class="L" lang="zh-Hans">按得越久飞得越远，拉过头就会掉下去。</span><span class="L" lang="es">Cuanto más pulses, más lejos vuela. Si te pasas, se cae.</span></p></li><li><h3><span class="L" lang="ko">떼기</span><span class="L" lang="en">Let go</span><span class="L" lang="ja">離す</span><span class="L" lang="zh-Hans">松开</span><span class="L" lang="es">Suelta</span></h3><p><span class="L" lang="ko">고리 가운데에 가까울수록 점수가 커지고, 오래 날면 체공 점수도 붙어요.</span><span class="L" lang="en">Land close to the centre for more points, and stay in the air longer for a bonus.</span><span class="L" lang="ja">輪の真ん中に近いほど高得点。長く飛ぶと滞空ボーナスもつきます。</span><span class="L" lang="zh-Hans">越接近圆环中心得分越高，飞得久还有滞空加分。</span><span class="L" lang="es">Cuanto más cerca del centro del aro, más puntos. Y volar más tiempo da un extra.</span></p></li></ol>
+</div></section>
+
+<section class="mode" id="modes"><div class="wrap">
+<div class="phone "><img data-shot="night" alt="" width="640" height="1385" loading=lazy></div>
+<div><h2><span class="L" lang="ko">끝없이 오르기</span><span class="L" lang="en">Endless climb</span><span class="L" lang="ja">エンドレス</span><span class="L" lang="zh-Hans">无尽攀登</span><span class="L" lang="es">Sin fin</span></h2><p class="sub"><span class="L" lang="ko">떨어질 때까지 계속 올라요. 종이비행기, 자석, 점수 2배, 생명 고리를 만나면 더 높이 갈 수 있어요. 점수와 높이로 전 세계 랭킹에 도전하세요.</span><span class="L" lang="en">Keep climbing until you fall. Paper planes, magnets, double score and extra lives take you higher. Compete worldwide on score and height.</span><span class="L" lang="ja">落ちるまでどこまでも登ります。紙飛行機、磁石、スコア2倍、ライフの輪に出会えばもっと高くへ。スコアと高さで世界ランキングに挑戦しよう。</span><span class="L" lang="zh-Hans">一直攀登，直到掉落。遇到纸飞机、磁铁、双倍得分和生命圆环就能爬得更高。用得分和高度挑战全球排行榜。</span><span class="L" lang="es">Sube hasta que te caigas. Los aviones de papel, los imanes, los puntos dobles y las vidas extra te llevan más alto. Compite con todo el mundo por puntos y altura.</span></p></div>
+</div></section>
+<section class="mode race"><div class="wrap">
+<div><h2><span class="L" lang="ko">1km 타임어택</span><span class="L" lang="en">1 km time attack</span><span class="L" lang="ja">1km タイムアタック</span><span class="L" lang="zh-Hans">1公里竞速</span><span class="L" lang="es">1 km contrarreloj</span></h2><p class="sub"><span class="L" lang="ko">1km를 누가 가장 빨리 오르는지 겨뤄요. 코스는 매일 바뀌고, 그날은 모두가 같은 코스를 달려요. 내 최고 기록이 유령 고양이로 함께 달려요.</span><span class="L" lang="en">Who climbs 1 km the fastest? The course changes every day, and everyone runs the same one. Your best run races beside you as a ghost cat.</span><span class="L" lang="ja">1kmをいちばん速く登るのは誰？コースは毎日変わり、その日は全員が同じコースを走ります。自己ベストはゴーストのネコになって一緒に走ります。</span><span class="L" lang="zh-Hans">谁能最快爬完1公里？赛道每天更换，当天所有人跑同一条赛道。你的最佳纪录会化作幽灵小猫与你同跑。</span><span class="L" lang="es">¿Quién sube 1 km más rápido? El circuito cambia cada día y todos corren el mismo. Tu mejor carrera te acompaña como un gato fantasma.</span></p>
+<ul><li><span class="L" lang="ko">하루 코스마다 3번 무료</span><span class="L" lang="en">3 free tries per daily course</span><span class="L" lang="ja">1日のコースごとに3回無料</span><span class="L" lang="zh-Hans">每天的赛道免费3次</span><span class="L" lang="es">3 intentos gratis en cada circuito</span></li><li><span class="L" lang="ko">광고를 보면 3번 더</span><span class="L" lang="en">3 more for watching an ad</span><span class="L" lang="ja">広告を見るとあと3回</span><span class="L" lang="zh-Hans">看广告再得3次</span><span class="L" lang="es">3 más al ver un anuncio</span></li><li><span class="L" lang="ko">누적 랭킹과 주간 랭킹</span><span class="L" lang="en">All-time and weekly rankings</span><span class="L" lang="ja">全期間と週間のランキング</span><span class="L" lang="zh-Hans">总榜和周榜</span><span class="L" lang="es">Ranking histórico y semanal</span></li><li><span class="L" lang="ko">회원 가입 없음</span><span class="L" lang="en">No sign-up</span><span class="L" lang="ja">会員登録なし</span><span class="L" lang="zh-Hans">无需注册</span><span class="L" lang="es">Sin registro</span></li><li><span class="L" lang="ko">기록 백업</span><span class="L" lang="en">Records backed up</span><span class="L" lang="ja">記録のバックアップ</span><span class="L" lang="zh-Hans">纪录备份</span><span class="L" lang="es">Copia de tus récords</span></li></ul></div>
+<div class="phone "><img data-shot="race" alt="" width="640" height="1385" loading=lazy></div>
+</div></section>
+
+<section class="shots"><div class="wrap"><h2><span class="L" lang="ko">게임 화면</span><span class="L" lang="en">In the game</span><span class="L" lang="ja">ゲーム画面</span><span class="L" lang="zh-Hans">游戏画面</span><span class="L" lang="es">El juego en imágenes</span></h2></div>
+<div class="strip" tabindex="0"><div class="phone "><img data-shot="title" alt="" width="640" height="1385" loading=lazy></div><div class="phone "><img data-shot="play" alt="" width="640" height="1385" loading=lazy></div><div class="phone "><img data-shot="night" alt="" width="640" height="1385" loading=lazy></div><div class="phone "><img data-shot="over" alt="" width="640" height="1385" loading=lazy></div><div class="phone "><img data-shot="race" alt="" width="640" height="1385" loading=lazy></div><div class="phone "><img data-shot="goal" alt="" width="640" height="1385" loading=lazy></div></div></section>
+
+<section class="last"><div class="wrap">
+<img src="../assets/apps/tailoop.png" alt="Tailoop" width="112" height="112">
+<h2><span class="L" lang="ko">곧 만나요</span><span class="L" lang="en">See you soon</span><span class="L" lang="ja">もうすぐ会えます</span><span class="L" lang="zh-Hans">很快见面</span><span class="L" lang="es">Nos vemos pronto</span></h2><p><span class="L" lang="ko">무료 · 인앱 결제 없음 · 5개 언어</span><span class="L" lang="en">Free · No in-app purchases · 5 languages</span><span class="L" lang="ja">無料 · アプリ内課金なし · 5言語対応</span><span class="L" lang="zh-Hans">免费 · 无内购 · 支持5种语言</span><span class="L" lang="es">Gratis · Sin compras en la app · 5 idiomas</span></p><p class="soon"><span class="L" lang="ko">Android, iOS 출시 예정</span><span class="L" lang="en">Coming soon to Android and iOS</span><span class="L" lang="ja">Android・iOSで近日配信</span><span class="L" lang="zh-Hans">Android、iOS 即将推出</span><span class="L" lang="es">Próximamente en Android e iOS</span></p>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div>© 2026 HNH Labs · <a href="mailto:support@hnh-labs.com">support@hnh-labs.com</a></div>
+<nav>
+<a href="privacy.html" data-keep-lang><span class="L" lang="ko">개인정보처리방침</span><span class="L" lang="en">Privacy Policy</span><span class="L" lang="ja">プライバシーポリシー</span><span class="L" lang="zh-Hans">隐私政策</span><span class="L" lang="es">Política de privacidad</span></a>
+<a href="terms.html" data-keep-lang><span class="L" lang="ko">이용약관</span><span class="L" lang="en">Terms of Use</span><span class="L" lang="ja">利用規約</span><span class="L" lang="zh-Hans">使用条款</span><span class="L" lang="es">Términos de uso</span></a>
+<a href="support.html" data-keep-lang><span class="L" lang="ko">고객지원</span><span class="L" lang="en">Support</span><span class="L" lang="ja">サポート</span><span class="L" lang="zh-Hans">客户支持</span><span class="L" lang="es">Ayuda</span></a>
+<a href="../index.html">HNH Labs</a>
+</nav></div></footer>
+<script>
+// 게임 화면은 언어별로 따로 있다: shots/ko_title.jpg, shots/en_title.jpg …
+(function(){var r=document.documentElement;
+function load(){document.querySelectorAll('[data-shot]').forEach(function(i){var s='shots/'+r.dataset.l+'_'+i.dataset.shot+'.jpg';if(i.getAttribute('src')!==s)i.src=s})}
+load();new MutationObserver(load).observe(r,{attributes:true,attributeFilter:['data-l']})})();
+</script>
+</body></html>
