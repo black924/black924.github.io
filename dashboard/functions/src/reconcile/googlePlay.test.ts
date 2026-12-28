@@ -3,12 +3,20 @@ import { describe, expect, it, vi } from 'vitest';
 vi.mock('../shared/firestore', () => ({ db: {} }));
 vi.mock('../fx/rates', () => ({ krwPerUnit: vi.fn() }));
 
-import { bucketName, completeDates, salesObjects, toDayAmounts } from './googlePlay';
+import { bucketName, completeDates, errorDetail, salesObjects, toDayAmounts } from './googlePlay';
 
 describe('google play reconcile helpers', () => {
   it('accepts a bare bucket id or the gs:// URI', () => {
     expect(bucketName('gs://pubsite_prod_rev_0123/')).toBe('pubsite_prod_rev_0123');
     expect(bucketName(' pubsite_prod_rev_0123 ')).toBe('pubsite_prod_rev_0123');
+  });
+
+  it('keeps Google\'s denial reason, never a token', () => {
+    const body = JSON.stringify({ error: { code: 403, message: 'sa@x does not have storage.objects.get access', errors: [{ reason: 'forbidden' }] } });
+    expect(errorDetail(body)).toBe('forbidden: sa@x does not have storage.objects.get access');
+    expect(errorDetail('sa@x denied\n')).toBe('sa@x denied');
+    expect(errorDetail('Bearer abc.def ya29.a0-secret_x')).toBe('Bearer [token] [token]');
+    expect(errorDetail('x'.repeat(900))).toHaveLength(500);
   });
 
   it('lists every month file in the window', () => {

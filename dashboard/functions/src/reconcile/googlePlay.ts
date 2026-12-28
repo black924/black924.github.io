@@ -18,9 +18,21 @@ import { writeStoreDay, type StoreDayAmounts } from './daily';
 const auth = new GoogleAuth({ scopes: ['https://www.googleapis.com/auth/devstorage.read_only'] });
 
 export class PlayReportError extends Error {
-  constructor(readonly status: number, message: string) {
+  constructor(readonly status: number, message: string, readonly object = '', readonly detail = '') {
     super(message);
   }
+}
+
+/** Google's own reason from an error response (JSON or plain text), shortened and without access tokens. */
+export function errorDetail(body: string): string {
+  let text = body;
+  try {
+    const e = (JSON.parse(body) as { error?: { message?: string; errors?: { reason?: string }[] } }).error;
+    if (e?.message) text = [e.errors?.[0]?.reason, e.message].filter(Boolean).join(': ');
+  } catch {
+    // Media downloads may answer with plain text.
+  }
+  return text.replace(/ya29\.[\w.-]+/g, '[token]').replace(/Bearer\s+[\w.~+/=-]+/gi, 'Bearer [token]').replace(/\s+/g, ' ').trim().slice(0, 500);
 }
 
 /** Object bytes, or null when the object doesn't exist (e.g. a month with no sales yet). */
@@ -29,7 +41,10 @@ async function download(bucket: string, object: string): Promise<Buffer | null> 
   const url = `https://storage.googleapis.com/storage/v1/b/${encodeURIComponent(bucket)}/o/${encodeURIComponent(object)}?alt=media`;
   const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(60_000) });
   if (res.status === 404) return null;
-  if (!res.ok) throw new PlayReportError(res.status, `Play report download failed (${res.status})`);
+  if (!res.ok) {
+    const detail = errorDetail(await res.text().catch(() => ''));
+    throw new PlayReportError(res.status, `Play report download failed (${res.status})`, object, detail);
+  }
   return Buffer.from(await res.arrayBuffer());
 }
 

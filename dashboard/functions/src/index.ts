@@ -12,7 +12,7 @@ import { handleCallback, handleStart } from './admob/oauth';
 import { runAdmobSync } from './admob/sync';
 import { REGION } from './shared/region';
 import { appStoreErrorMessage, reconcileAppStore } from './reconcile/appStore';
-import { googlePlayErrorMessage, reconcileGooglePlay } from './reconcile/googlePlay';
+import { googlePlayErrorMessage, PlayReportError, reconcileGooglePlay } from './reconcile/googlePlay';
 import { db } from './shared/firestore';
 import { addDays, kstDateKey } from './shared/kst';
 import { recordSyncError, recordSyncOk } from './shared/sync';
@@ -98,7 +98,8 @@ export const reconcileDaily = onSchedule(
       if (r.missingFx.length) warnings.push(`App Store 환율 없음: ${r.missingFx.join(', ')}`);
       await recordSyncOk('app_store', { lastReportAt: new Date() });
     } catch (e) {
-      logger.error('reconcile: app store failed', { message: (e as Error).message });
+      // Not `message`: the logger overwrites that key with its own text.
+      logger.error('reconcile: app store failed', { error: (e as Error).message });
       errors.push(appStoreErrorMessage(e));
     }
 
@@ -110,7 +111,8 @@ export const reconcileDaily = onSchedule(
         if (r.missingFx.length) warnings.push(`Play 환율 없음: ${r.missingFx.join(', ')}`);
         await recordSyncOk('google_play', { lastReportAt: new Date() });
       } catch (e) {
-        logger.error('reconcile: google play failed', { message: (e as Error).message });
+        const why = e instanceof PlayReportError ? { status: e.status, object: e.object, detail: e.detail } : {};
+        logger.error('reconcile: google play failed', { error: (e as Error).message, ...why });
         errors.push(googlePlayErrorMessage(e));
       }
     } else {
