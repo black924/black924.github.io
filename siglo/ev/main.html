@@ -1035,6 +1035,9 @@
 
         addLog(`TMAP 주변 검색 시작 (중심: ${lat.toFixed(4)}, ${lng.toFixed(4)})`);
 
+        // TMAP 마커에 열린 정보창은 앵커 마커가 사라지므로 먼저 닫음
+        if (infoWindow.__neighborTmap) resetHighlights();
+
         // 기존 지도 중심 TMAP 마커만 제거 (엑셀 정보창·가까운 5곳·흐림은 유지)
         clearTmapMarkersOnly();
         clearTmapTabNeighborMarkers();
@@ -1202,6 +1205,20 @@
 
             naver.maps.Event.addListener(marker, 'click', function () {
                 resetHighlights();
+                const nearestHere = getNearestStationsAt(poi.noorLat, poi.noorLon, 'here', 5);
+                const nearestEnv = getNearestStationsAt(poi.noorLat, poi.noorLon, 'env', 5);
+                const iwId = 'iw-near-' + Date.now() + '-' + Math.random().toString(36).slice(2, 9);
+                const nearestTabsHtml = buildNearestTabsBlock(
+                    iwId,
+                    poi.noorLat,
+                    poi.noorLon,
+                    '가까운 HERE 5곳',
+                    '가까운 환경부 5곳',
+                    buildNearestStationListHtml(nearestHere, '표시할 HERE 좌표가 없습니다.', 'here'),
+                    'here',
+                    'env',
+                    buildNearestStationListHtml(nearestEnv, '표시할 환경부 좌표가 없습니다.', 'env')
+                );
                 const content = `
                         <div class="custom-info-window">
                             <div class="info-header-bar bar-tmap"></div>
@@ -1214,24 +1231,30 @@
                                     <div><strong>주소:</strong> ${escapeInfoHtml(poi.newAddressList?.newAddress[0]?.fullAddressName || poi.upperAddrName + ' ' + poi.middleAddrName + ' ' + poi.lowerAddrName)}</div>
                                     <div style="margin-top:2px;"><strong>타입:</strong> ${escapeInfoHtml(types)}</div>
                                     <div style="margin-top:2px;"><strong>좌표:</strong> ${poi.noorLat},${poi.noorLon}</div>
+                                    ${nearestTabsHtml}
                                     <a href="${roadviewUrl}" target="_blank" class="btn-roadview">Kakao 로드뷰 보기</a>
                                 </div>
                             </div>
                             <div class="info-arrow-area"><div class="info-arrow-triangle"></div></div>
                         </div>`;
                 infoWindow.setContent(content);
-                infoWindow.__nearestTabCtx = null;
+                infoWindow.__nearestTabCtx = { iwId: iwId };
                 infoWindow.anchorMarker = marker;
                 infoWindow.open(map, marker);
+                applyTmapNeighborMapVisuals(nearestHere, nearestEnv, marker);
             });
             tmapMarkers.push(marker);
         });
     }
 
-    /** 엑셀 정보창 + 가까운 5곳 모드일 때 지도 중심 TMAP 'T' 마커만 흐리게 */
+    /** 가까운 5곳 모드일 때 지도 중심 TMAP 'T' 마커를 흐리게 (정보창이 열린 T 마커는 제외) */
     function syncTmapMarkersDimWithNeighborOverlay() {
-        if (infoWindow.getMap() && infoWindow.__neighborAnchorRow) {
+        if (infoWindow.getMap() && (infoWindow.__neighborAnchorRow || infoWindow.__neighborTmap)) {
             tmapMarkers.forEach(function (m) {
+                if (m === infoWindow.anchorMarker) {
+                    m.setIcon(m.__tmapDefaultIcon);
+                    return;
+                }
                 m.setIcon({
                     content: '<div class="custom-marker marker-tmap" style="opacity:0.3;">T</div>',
                     anchor: new naver.maps.Point(12, 12)
@@ -1673,6 +1696,7 @@
             .join('');
     }
 
+    /** panelBInnerHtml을 주면 B탭은 고정 목록, 생략하면 탭 클릭 시 TMAP 검색 */
     function buildNearestTabsBlock(
         iwId,
         centerLat,
@@ -1681,8 +1705,10 @@
         tabBLabel,
         panelAInnerHtml,
         tabATheme,
-        tabBTheme
+        tabBTheme,
+        panelBInnerHtml
     ) {
+        const isStaticB = panelBInnerHtml != null;
         return (
             '<div class="iw-nearest-wrap" data-iw-nearest="' +
             escapeInfoHtml(iwId) +
@@ -1690,6 +1716,7 @@
             escapeInfoHtml(String(centerLat)) +
             '" data-center-lon="' +
             escapeInfoHtml(String(centerLng)) +
+            (isStaticB ? '" data-static-b="1' : '') +
             '">' +
             '<div style="margin-top:8px;padding-top:8px;border-top:1px solid #eee;">' +
             '<div class="iw-tab-row">' +
@@ -1708,7 +1735,9 @@
             panelAInnerHtml +
             '</div>' +
             '<div class="iw-panel iw-panel-b" style="display:none;">' +
-            '<div class="iw-tmap-panel-inner" style="color:#666;font-size:12px;">TMAP 탭을 선택하면 마커 기준 주변 5곳을 검색합니다.</div>' +
+            (isStaticB
+                ? panelBInnerHtml
+                : '<div class="iw-tmap-panel-inner" style="color:#666;font-size:12px;">TMAP 탭을 선택하면 마커 기준 주변 5곳을 검색합니다.</div>') +
             '</div>' +
             '</div>' +
             '</div>'
@@ -1727,19 +1756,19 @@
         const panA = wrap.querySelector('.iw-panel-a');
         const panB = wrap.querySelector('.iw-panel-b');
         const innerB = wrap.querySelector('.iw-tmap-panel-inner');
-        if (!btnA || !btnB || !panA || !panB || !innerB) return;
+        const isStaticB = wrap.dataset.staticB === '1';
+        if (!btnA || !btnB || !panA || !panB || (!innerB && !isStaticB)) return;
 
         const centerLat = +wrap.dataset.centerLat;
         const centerLng = +wrap.dataset.centerLon;
 
         function syncIwNearestAccentBorder() {
-            var c = '#007aff';
-            if (btnB.classList.contains('active')) {
+            const activeBtn = btnB.classList.contains('active') ? btnB : btnA;
+            let c = '#007aff';
+            if (activeBtn.classList.contains('iw-tab-theme-tmap')) {
                 c = '#ff4757';
-            } else if (btnA.classList.contains('iw-tab-theme-env')) {
+            } else if (activeBtn.classList.contains('iw-tab-theme-env')) {
                 c = '#28a745';
-            } else if (btnA.classList.contains('iw-tab-theme-here')) {
-                c = '#007aff';
             }
             wrap.style.setProperty('--iw-nearest-accent', c);
         }
@@ -1750,6 +1779,7 @@
             panA.style.display = 'block';
             panB.style.display = 'none';
             syncIwNearestAccentBorder();
+            if (isStaticB) raiseNeighborRankMarkers('here');
             reflowInfoWindowAnchor();
         }
 
@@ -1759,6 +1789,12 @@
             panA.style.display = 'none';
             panB.style.display = 'block';
             syncIwNearestAccentBorder();
+
+            if (isStaticB) {
+                raiseNeighborRankMarkers('env');
+                reflowInfoWindowAnchor();
+                return;
+            }
 
             if (wrap.dataset.tmapFetched === '1') {
                 reflowInfoWindowAnchor();
@@ -1868,6 +1904,7 @@
         neighborRankMarkers = [];
         if (infoWindow) {
             infoWindow.__neighborAnchorRow = null;
+            infoWindow.__neighborTmap = null;
         }
         activeMarkers.forEach(function (m) {
             if (!m.__evDefaultIcon) return;
@@ -1877,6 +1914,7 @@
         tmapMarkers.forEach(function (m) {
             if (m.__tmapDefaultIcon) {
                 m.setIcon(m.__tmapDefaultIcon);
+                m.setZIndex(200);
             }
         });
     }
@@ -1898,40 +1936,76 @@
         };
     }
 
+    /** 앵커·가까운 곳에 해당하지 않는 엑셀 마커를 흐리게 */
+    function dimExcelMarkersExcept(nearest, anchor) {
+        const highlightRows = new Set();
+        nearest.forEach(function (s) {
+            if (s.row) highlightRows.add(s.row);
+        });
+        activeMarkers.forEach(function (m) {
+            if (!m.__evRow) return;
+            if (anchor && m === anchor) {
+                m.setIcon(m.__evDefaultIcon);
+                m.setZIndex(360);
+            } else if (highlightRows.has(m.__evRow)) {
+                m.setIcon(m.__evDefaultIcon);
+                m.setZIndex(150);
+            } else {
+                m.setIcon(excelMarkerIconDimmed(m.__evRow));
+                m.setZIndex(110);
+            }
+        });
+    }
+
+    /** 가까운 곳 좌표에 1~5 숫자 마커 표시. source: 'here' | 'env' */
+    function addNeighborRankMarkers(nearest, source) {
+        const cls = source === 'here' ? 'marker-here' : 'marker-env';
+        nearest.forEach(function (s, i) {
+            const pm = new naver.maps.Marker({
+                position: new naver.maps.LatLng(s.lat, s.lng),
+                map: map,
+                zIndex: 310 + i,
+                clickable: false,
+                icon: {
+                    content:
+                        '<div class="custom-marker ' +
+                        cls +
+                        '" style="width:22px;height:22px;line-height:20px;font-size:12px;font-weight:bold;box-shadow:0 0 0 2px rgba(255,212,59,0.9);">' +
+                        (i + 1) +
+                        '</div>',
+                    anchor: new naver.maps.Point(11, 11)
+                }
+            });
+            pm.__rankSource = source;
+            pm.__rankIdx = i;
+            neighborRankMarkers.push(pm);
+        });
+    }
+
+    /** HERE·환경부 숫자 마커가 겹칠 때 선택한 탭 쪽을 위로 */
+    function raiseNeighborRankMarkers(source) {
+        neighborRankMarkers.forEach(function (pm) {
+            pm.setZIndex((pm.__rankSource === source ? 330 : 310) + pm.__rankIdx);
+        });
+    }
+
     /**
      * 지도 idle 후 마커가 다시 그려졌을 때: 앵커 마커 참조·흐림만 복구. 숫자 1~5 마커는 유지.
      */
     function refreshNeighborOverlayIfInfoOpen() {
-        if (!infoWindow.getMap() || !infoWindow.__neighborAnchorRow) {
+        if (!infoWindow.getMap()) return;
+        if (infoWindow.__neighborTmap) {
+            dimExcelMarkersExcept(infoWindow.__neighborTmap, null);
+            syncTmapMarkersDimWithNeighborOverlay();
             return;
         }
         const anchorRow = infoWindow.__neighborAnchorRow;
+        if (!anchorRow) return;
         const newAnchor = findExcelMarkerForRow(anchorRow);
         if (newAnchor) {
             infoWindow.anchorMarker = newAnchor;
         }
-        const nearest = getNearestOppositeStations(anchorRow, 5);
-        const highlightRows = new Set();
-        for (let n = 0; n < nearest.length; n++) {
-            if (nearest[n].row) highlightRows.add(nearest[n].row);
-        }
-        const anchor = newAnchor || infoWindow.anchorMarker;
-        for (let j = 0; j < activeMarkers.length; j++) {
-            const m = activeMarkers[j];
-            if (!m.__evRow) continue;
-            if (anchor && m === anchor) {
-                m.setIcon(m.__evDefaultIcon);
-                m.setZIndex(360);
-                continue;
-            }
-            if (highlightRows.has(m.__evRow)) {
-                m.setIcon(m.__evDefaultIcon);
-                m.setZIndex(150);
-                continue;
-            }
-            m.setIcon(excelMarkerIconDimmed(m.__evRow));
-            m.setZIndex(110);
-        }
+        dimExcelMarkersExcept(getNearestOppositeStations(anchorRow, 5), infoWindow.anchorMarker);
         syncTmapMarkersDimWithNeighborOverlay();
     }
 
@@ -1946,50 +2020,24 @@
             return;
         }
         infoWindow.__neighborAnchorRow = anchorRow;
-        const highlightRows = new Set();
-        for (let n = 0; n < nearest.length; n++) {
-            if (nearest[n].row) highlightRows.add(nearest[n].row);
-        }
-        const rankIsHere = anchorRow.basis === '환경부';
+        addNeighborRankMarkers(nearest, anchorRow.basis === '환경부' ? 'here' : 'env');
+        dimExcelMarkersExcept(nearest, anchorMarker);
+        syncTmapMarkersDimWithNeighborOverlay();
+    }
 
-        for (let i = 0; i < nearest.length; i++) {
-            const s = nearest[i];
-            const rank = i + 1;
-            const cls = rankIsHere ? 'marker-here' : 'marker-env';
-            const pm = new naver.maps.Marker({
-                position: new naver.maps.LatLng(s.lat, s.lng),
-                map: map,
-                zIndex: 310 + i,
-                clickable: false,
-                icon: {
-                    content:
-                        '<div class="custom-marker ' +
-                        cls +
-                        '" style="width:22px;height:22px;line-height:20px;font-size:12px;font-weight:bold;box-shadow:0 0 0 2px rgba(255,212,59,0.9);">' +
-                        rank +
-                        '</div>',
-                    anchor: new naver.maps.Point(11, 11)
-                }
-            });
-            neighborRankMarkers.push(pm);
+    /** TMAP 정보창: HERE 5곳(파랑)·환경부 5곳(초록) 숫자 마커를 함께 표시, 그 외 마커는 흐림 */
+    function applyTmapNeighborMapVisuals(nearestHere, nearestEnv, anchorMarker) {
+        clearNeighborMapVisuals();
+        const nearest = nearestHere.concat(nearestEnv);
+        if (nearest.length === 0) {
+            return;
         }
-
-        for (let j = 0; j < activeMarkers.length; j++) {
-            const m = activeMarkers[j];
-            if (!m.__evRow) continue;
-            if (m === anchorMarker) {
-                m.setIcon(m.__evDefaultIcon);
-                m.setZIndex(360);
-                continue;
-            }
-            if (highlightRows.has(m.__evRow)) {
-                m.setIcon(m.__evDefaultIcon);
-                m.setZIndex(150);
-                continue;
-            }
-            m.setIcon(excelMarkerIconDimmed(m.__evRow));
-            m.setZIndex(110);
-        }
+        infoWindow.__neighborTmap = nearest;
+        addNeighborRankMarkers(nearestHere, 'here');
+        addNeighborRankMarkers(nearestEnv, 'env');
+        raiseNeighborRankMarkers('here'); // 처음 열리는 탭이 HERE
+        dimExcelMarkersExcept(nearest, null);
+        anchorMarker.setZIndex(360);
         syncTmapMarkersDimWithNeighborOverlay();
     }
 
