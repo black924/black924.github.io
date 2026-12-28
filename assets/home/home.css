@@ -310,7 +310,7 @@ footer li a:hover { color: var(--ink); text-decoration: underline; }
 .koi .hint, .sunny .hint { text-shadow: 0 1px 8px rgba(0, 0, 0, .5); }
 
 /* 체험 대신 화면 사진을 쓰는 앱 */
-.stage[data-toy="dart"] { --world: #06402D url(../../dart/shots/hit.jpg) center / cover; } .stage[data-toy="shoot"] { --world: #22343C url(../../shoot/shots/fire.jpg) 56% center / cover; } .stage[data-toy="dart"] > img, .stage[data-toy="shoot"] > img { display: none; }
+.stage[data-toy="dart"] { --world: #1B1410 url(../../dart/shots/hit.jpg) center / cover; } .stage[data-toy="shoot"] { --world: #22343C url(../../shoot/shots/street.jpg) 56% center / cover; } .stage[data-toy="dart"] > img, .stage[data-toy="shoot"] > img { display: none; }
 .water { --world: linear-gradient(#FFD9D6, #FFEDEA); --on: #7A2B34; } .water canvas { cursor: grab; }
 
 /* 스쿨릿 */
